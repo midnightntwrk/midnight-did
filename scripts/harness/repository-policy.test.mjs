@@ -1453,9 +1453,9 @@ test("branch, runtime, local-validation, and exact-head review invariants stay d
   assert.match(agent, /existing PR.*actual base/i);
   assert.match(agent, /records only `requested`/);
   assert.match(agent, /audit-pr-feedback\.mjs/);
-  assert.match(agent, /verify every commit in the PR range/);
+  assert.match(agent, /check commits you authored or rewrote/);
   assert.match(agent, /GPG or SSH signature/);
-  assert.match(agent, /Policy-listed dependency bots/);
+  assert.match(agent, /GitHub branch protection enforces verified signatures and the required DCO/);
   assert.match(packageJson.scripts.verify, /coverage:all/);
   for (const runtimePath of [
     "/.pi-subagents/",
