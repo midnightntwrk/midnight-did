@@ -42,7 +42,7 @@ whose declared Effect-platform range does not include the security-fixed
 explicit, temporary parent-scoped resolution in its own `package.json`.
 
 Merge the applicable fields below with your existing application dependencies.
-Keep `effect@3.22.4` and the SDK/runtime/wallet cohort above; do not replace the
+Keep `effect@3.22.5` and the SDK/runtime/wallet cohort above; do not replace the
 SDK cohort or force unrelated Effect versions to silence an audit.
 
 For pnpm:
@@ -50,7 +50,7 @@ For pnpm:
 ```json
 {
   "dependencies": {
-    "effect": "3.22.4"
+    "effect": "3.22.5"
   },
   "pnpm": {
     "overrides": {
@@ -65,7 +65,7 @@ For npm:
 ```json
 {
   "dependencies": {
-    "effect": "3.22.4"
+    "effect": "3.22.5"
   },
   "overrides": {
     "@midnight-ntwrk/platform-js@3.0.0": {
@@ -76,7 +76,7 @@ For npm:
 ```
 
 Reinstall and inspect the application's actual lockfile: platform-js `3.0.0`
-must resolve Effect-platform `0.97.2`, with compatible `effect@3.22.4`. Run the
+must resolve Effect-platform `0.97.2`, with compatible `effect@3.22.5`. Run the
 application's audit and runtime/wallet tests against that graph. This is an
 interim compatibility choice, not an automatic downstream fix, an audit
 exemption, or a whole-application safety guarantee.
