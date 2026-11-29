@@ -106,7 +106,6 @@
       "@midnight-ntwrk/platform-js@3.0.0>@effect/platform": "0.97.2",
       "archiver-utils@5.0.2>glob": "14.0.2",
       "glob@14.0.2>minimatch": "11.0.1",
-      "@typescript-eslint/typescript-estree@8.67.0>minimatch": "11.0.1",
       "typedoc@0.28.20>minimatch": "11.0.1",
       "mermaid@12.2.0>katex": "0.18.2"
     },
