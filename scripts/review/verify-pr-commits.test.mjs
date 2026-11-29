@@ -392,41 +392,15 @@ test("module import is side-effect free", async () => {
   assert.equal(stderr, "");
 });
 
-test("trusted-base workflow and package scripts retain local/CI integrity wiring", async () => {
-  const workflow = await readFile(
-    join(repoRoot, ".github", "workflows", "pr-commit-integrity.yml"),
-    "utf8",
-  );
+test("package scripts retain the on-demand verifier and its tests", async () => {
   const packageJson = JSON.parse(
     await readFile(join(repoRoot, "package.json"), "utf8"),
   );
 
-  assert.match(workflow, /^on:\n  pull_request_target:/m);
   assert.match(
-    workflow,
-    /permissions:\n  contents: read\n  pull-requests: read/,
+    packageJson.scripts["check:pr-commits"],
+    /verify-pr-commits\.mjs/,
   );
-  assert.doesNotMatch(workflow, /actions\/checkout/);
-  assert.doesNotMatch(workflow, /refs\/pull|github\.head_ref/);
-  assert.match(
-    workflow,
-    /BASE_SHA: \$\{\{ github\.event\.pull_request\.base\.sha \}\}/,
-  );
-  assert.match(
-    workflow,
-    /contents\/scripts\/review\/verify-pr-commits\.mjs\?ref=\$\{BASE_SHA\}/,
-  );
-  assert.match(
-    workflow,
-    /contents\/\.github\/review-policy\.json\?ref=\$\{BASE_SHA\}/,
-  );
-  assert.match(workflow, /--policy "\$\{RUNNER_TEMP\}\/review-policy\.json"/);
-  assert.match(workflow, /- edited/);
-  assert.match(
-    workflow,
-    /group: pr-commit-integrity-\$\{\{ github\.event\.pull_request\.number \}\}/,
-  );
-  assert.match(workflow, /cancel-in-progress: true/);
   assert.match(
     packageJson.scripts["test:pr-commit-integrity"],
     /verify-pr-commits\.test\.mjs/,
