@@ -22,9 +22,9 @@ retained historical baselines are recorded in the
 | ------------------------------------ | --------------------------------------------------------------------------- |
 | Compact compiler                     | `0.36.0`                                                                    |
 | `compact-runtime`                    | `0.21.0`                                                                    |
-| `compact-js`                         | `3.0.0`                                                                     |
-| Ledger package                       | `@midnightntwrk/ledger-v9@1.0.0`                                            |
-| Midnight JS family                   | `5.0.0`                                                                     |
+| `compact-js`                         | `3.0.2`                                                                     |
+| Ledger package                       | `@midnightntwrk/ledger-v9@1.0.2`                                            |
+| Midnight JS family                   | `5.0.1`                                                                     |
 | Wallet SDK facade family             | facade `5.0.0`, hd/shielded/unshielded/address-format `4.0.0`, dust `5.0.0` |
 | Proof server                         | `9.0.1`                                                                     |
 | Node / indexer (standalone topology) | `2.1.101` / `4.4.101`                                                       |

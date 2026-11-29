@@ -112,9 +112,9 @@
       "didLanguagePragma": ">= 0.20",
       "jubjubLanguagePragma": ">= 0.22",
       "compactRuntime": "0.21.0",
-      "compactJs": "3.0.0",
-      "ledger": "@midnightntwrk/ledger-v9@1.0.0",
-      "midnightJsFamily": "5.0.0",
+      "compactJs": "3.0.2",
+      "ledger": "@midnightntwrk/ledger-v9@1.0.2",
+      "midnightJsFamily": "5.0.1",
       "walletSdk": {
         "abstractions": "3.0.0",
         "address-format": "4.0.0",
