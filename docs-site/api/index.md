@@ -95,7 +95,7 @@ purges relationships implicitly and throws `VerificationMethodReferencedError`
 (with `code`, `methodId`, and ordered `relations`) while references remain.
 Missing relationship removals continue to fail explicitly.
 
-`@midnight-ntwrk/midnight-js-contracts` 5.0.0 calls
+`@midnight-ntwrk/midnight-js-contracts` 5.0.1 calls
 `forContract(target).set(privateStateId, initialPrivateState)`, then awaits
 `setSigningKey(target, signingKey)` after ledger deployment success and before
 constructing the handle returned by `deployContract`. `deploy` intercepts the

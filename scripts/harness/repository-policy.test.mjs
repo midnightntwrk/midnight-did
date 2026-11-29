@@ -1383,16 +1383,6 @@ test("pnpm supply-chain policy stays strict with only reviewed exact-version exc
   assert.equal(workspace.minimumReleaseAge, 10080);
   assert.equal(workspace.trustPolicy, "no-downgrade");
   assert.deepEqual(workspace.minimumReleaseAgeExclude, [
-    "@midnight-ntwrk/compact-js@3.0.0",
-    "@midnight-ntwrk/midnight-js-contracts@5.0.0",
-    "@midnight-ntwrk/midnight-js-fetch-zk-config-provider@5.0.0",
-    "@midnight-ntwrk/midnight-js-http-client-proof-provider@5.0.0",
-    "@midnight-ntwrk/midnight-js-indexer-public-data-provider@5.0.0",
-    "@midnight-ntwrk/midnight-js-level-private-state-provider@5.0.0",
-    "@midnight-ntwrk/midnight-js-node-zk-config-provider@5.0.0",
-    "@midnight-ntwrk/midnight-js-protocol@5.0.0",
-    "@midnight-ntwrk/midnight-js-types@5.0.0",
-    "@midnight-ntwrk/midnight-js-utils@5.0.0",
     "@midnight-ntwrk/wallet-sdk-abstractions@3.0.0",
     "@midnight-ntwrk/wallet-sdk-address-format@4.0.0",
     "@midnight-ntwrk/wallet-sdk-capabilities@4.0.0",
@@ -1406,8 +1396,6 @@ test("pnpm supply-chain policy stays strict with only reviewed exact-version exc
     "@midnight-ntwrk/wallet-sdk-shielded@4.0.0",
     "@midnight-ntwrk/wallet-sdk-unshielded-wallet@4.0.0",
     "@midnight-ntwrk/wallet-sdk-utilities@1.3.0",
-    "@midnightntwrk/ledger-v9@1.0.0",
-    "@midnightntwrk/onchain-runtime-v4@4.0.0",
     "@midnightntwrk/wallet-sdk-address-format@4.0.0",
     "@midnightntwrk/zkir-v2@2.2.0",
     "brace-expansion@5.0.8",
@@ -1430,6 +1418,22 @@ test("pnpm supply-chain policy stays strict with only reviewed exact-version exc
     trustExclusions[1],
     /pino@9\.14\.0[\s\S]*already-locked[\s\S]*integrity matches npm[\s\S]*signed upstream tag commit 339f1d6c899fa584324e15c587fbd811664dd07c[\s\S]*lacks[\s\S]*trusted-publisher provenance used by pino@9\.13\.1/,
   );
+});
+
+test("Ledger 9 WASM bindings resolve to one version per package", async () => {
+  const lockfile = loadYaml(await text("pnpm-lock.yaml"));
+  const packageKeys = Object.keys(lockfile.packages);
+  for (const name of [
+    "@midnightntwrk/ledger-v9",
+    "@midnightntwrk/onchain-runtime-v4",
+  ]) {
+    const resolved = packageKeys.filter((key) => key.startsWith(`${name}@`));
+    assert.equal(
+      resolved.length,
+      1,
+      `expected one ${name} version so WASM objects can cross SDK package boundaries, found ${resolved.join(", ")}`,
+    );
+  }
 });
 
 test("the default Nix devshell provides GitHub CLI", async () => {

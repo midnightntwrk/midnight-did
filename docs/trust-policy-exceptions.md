@@ -11,6 +11,12 @@ added only after an actual pnpm failure and registry metadata review. Default
 
 ## Release-age exceptions (Ledger9/SDK5 cohort)
 
+The table records the original Ledger9 migration exceptions. The updated
+Ledger9 dependency cohort uses Ledger npm packages at 1.0.2, Compact JS
+3.0.2, Midnight JS 5.0.1, and the on-chain runtime at 4.0.2. These packages
+already satisfy the seven-day release age policy, so their retired pins
+were removed from the active exception list in `pnpm-workspace.yaml`.
+
 | Package | Version | Published (UTC) | Integrity (SHA-512) | Upstream source | Rationale |
 |---|---|---|---|---|---|
 | `@midnight-ntwrk/midnight-js-level-private-state-provider` | `5.0.0` | 2026-11-06T00:08:48.799Z | `sha512-Oic7SW8pcTV243K8eIBCyHTLN1qjWR0vIiGwue16hMSzvsh7wCmd0ujZC6kuSeXryj5liiSA+1qORM7U/HSSnQ==` | git+ssh://git@github.com/midnight-ntwrk/artifacts.git | First observed blocker; required SDK5 private-state provider. |
