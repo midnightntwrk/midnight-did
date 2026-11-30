@@ -16,3 +16,14 @@ exact existing checks for TypeDoc, glob, and legacy matcher lines.
 The frozen install, all 27 parent compatibility tests, and the harness
 contract suite passed. Follow up under #442 if another parent upgrade
 no longer needs its temporary override.
+
+The Ledger 9 update in #536 changed the same manifest and lockfile. Resolving
+against that baseline and regenerating the lockfile preserved Ledger 1.0.2,
+on-chain runtime 4.0.2, and the fetch provider 5.0.1. The KaTeX override now
+matches the Mermaid 12.3.0 parent in #511 and stays within its declared range.
+Frozen installation, parent compatibility, repository policy, and docs
+validation passed after the refresh.
+
+GitHub still ran the retired integrity workflow from the default branch.
+The workflow was disabled after confirming native DCO and verified-signature
+protection on both branches. Track fresh CI and routed review on #466.
