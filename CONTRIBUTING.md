@@ -24,10 +24,10 @@ Please do not report suspected security vulnerabilities in public issues. Follow
 
 ## Developer Certificate of Origin (DCO)
 
-All contributions must include a sign-off in every commit message, certifying that you have the right to submit the code under the project license. This is done by adding a `Signed-off-by` trailer using `git commit -s`:
+Sign off on each commit you author or rewrite to certify that you have the right to submit it under the project license. Add a `Signed-off-by` trailer with `git commit -s`. Use `-S` as well to add the verified commit signature required by this repository.
 
 ```
-git commit -s -m "feat: your commit message"
+git commit -S -s -m "feat: your commit message"
 ```
 
 This produces a commit message like:
@@ -44,13 +44,13 @@ If you have forgotten to sign off past commits in a PR, you can amend them:
 
 ```bash
 # Amend the last commit
-git commit --amend -s --no-edit
+git commit --amend -S -s --no-edit
 
 # Or rebase to sign off multiple commits (replace N with the number of commits)
-git rebase --signoff HEAD~N
+git rebase --gpg-sign --signoff HEAD~N
 ```
 
-A DCO GitHub App runs on every pull request and will block merges until all commits are signed off.
+The DCO GitHub App reports the required DCO check on every pull request. It evaluates GitHub-generated branch refresh merges and bot commits under its own rules.
 
 ### Automating sign-off
 
