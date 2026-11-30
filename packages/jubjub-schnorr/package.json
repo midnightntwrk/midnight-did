@@ -1,5 +1,5 @@
 {
-  "name": "@midnight-ntwrk/midnight-did-jubjub-schnorr",
+  "name": "@midnightntwrk/midnight-did-jubjub-schnorr",
   "version": "0.6.0",
   "license": "Apache-2.0",
   "type": "module",
@@ -47,8 +47,8 @@
     "all": "pnpm run compact && pnpm run build && pnpm run test:ci"
   },
   "dependencies": {
-    "@midnight-ntwrk/compact-runtime": "0.16.0",
-    "@midnight-ntwrk/ledger-v8": "8.1.0",
+    "@midnightntwrk/ledger-v9": "1.0.2",
+    "@midnight-ntwrk/compact-runtime": "0.21.0",
     "@noble/hashes": "^2.2.0"
   },
   "devDependencies": {

@@ -25,7 +25,7 @@ permissions:
   contents: read
 
 env:
-  COMPACT_COMPILER_VERSION: 0.31.1
+  COMPACT_COMPILER_VERSION: 0.36.0
   NPM_REGISTRY: https://registry.npmjs.org/
   ORAS_VERSION: 1.2.3
   PNPM_CONFIG_AUDIT: "false"
@@ -59,8 +59,8 @@ jobs:
               }
               ;;
             rc)
-              [[ "${DISPATCH_REF}" == "refs/heads/main" || "${DISPATCH_REF}" == "refs/heads/develop" ]] || {
-                echo "::error::RC publication may only be dispatched from refs/heads/main or refs/heads/develop."
+              [[ "${DISPATCH_REF}" == "refs/heads/main" || "${DISPATCH_REF}" == "refs/heads/develop" || "${DISPATCH_REF}" =~ ^refs/heads/milestone-[^/]+$ ]] || {
+                echo "::error::RC publication requires main, develop, or a top-level milestone-* branch with a nonempty suffix."
                 exit 1
               }
               ;;
@@ -100,7 +100,9 @@ jobs:
       github.ref_type == 'branch' &&
       ((inputs.channel == 'snapshot' && github.ref == 'refs/heads/develop') ||
        (inputs.channel == 'rc' &&
-        (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')) ||
+        (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop' ||
+         (startsWith(github.ref, 'refs/heads/milestone-') &&
+          github.ref != 'refs/heads/milestone-' && !contains(github.ref_name, '/')))) ||
        (inputs.channel == 'release' && github.ref == 'refs/heads/main')) &&
       needs.validate-dispatch-ref.result == 'success'
     timeout-minutes: 75
@@ -257,20 +259,20 @@ jobs:
           if-no-files-found: error
           path: ${{ steps.signatures.outputs.signature_assets_dir }}/*
 
-  npm-release:
-    name: Publish npm packages with Trusted Publishing
+  npm-publish-stable:
+    name: Publish @midnightntwrk packages with Trusted Publishing
     needs:
       - build-release-assets
     if: needs.build-release-assets.result == 'success'
-    environment: npm-release
+    environment: npm-publish-stable
     permissions:
       actions: read
       contents: read
       id-token: write
     runs-on: ubuntu-latest
-    # Five sequential publishes each have a five-minute read-back convergence
+    # Five sequential publishes each have a fifteen-minute read-back convergence
     # gate; retain room for bounded npm commands and the final all-five audit.
-    timeout-minutes: 75
+    timeout-minutes: 110
     steps:
       - name: Checkout immutable publisher scripts
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # ratchet:actions/checkout@v5
@@ -337,7 +339,7 @@ jobs:
 
       - name: Check npm Trusted Publishing prerequisites
         env:
-          NPM_TRUSTED_PUBLISHING_ENVIRONMENT: npm-release
+          NPM_TRUSTED_PUBLISHING_ENVIRONMENT: npm-publish-stable
         run: node scripts/check-npm-trusted-publishing.mjs
 
       - name: Publish npm packages to npmjs
@@ -353,61 +355,16 @@ jobs:
           ./scripts/release-validate-context.sh
           ./scripts/publish-npm-packages.sh
 
-
-  # Publishes the same tested tarballs as @midnightntwrk/<name> while packages
-  # move scope. It runs in its own npm-publish-stable environment, so the
-  # npm-release flow above is unchanged and nothing depends on this job. Delete
-  # it once @midnight-ntwrk is retired.
-  publish-midnightntwrk:
-    name: Publish npm packages as @midnightntwrk
-    needs:
-      - build-release-assets
-      - npm-release
-    if: needs.npm-release.result == 'success'
-    environment: npm-publish-stable
-    permissions:
-      actions: read
-      contents: read
-      id-token: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - name: Checkout publish script
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # ratchet:actions/checkout@v5
-        with:
-          persist-credentials: false
-          ref: ${{ github.sha }}
-          sparse-checkout: |
-            .nvmrc
-            scripts/publish-midnightntwrk-scope.sh
-          sparse-checkout-cone-mode: false
-
-      - name: Set up Node.js
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # ratchet:actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-
-      - name: Download npm package assets
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # ratchet:actions/download-artifact@v4
-        with:
-          name: midnight-did-npm-packages-${{ needs.build-release-assets.outputs.version }}
-          path: dist/release/npm
-
-      - name: Publish npm packages as @midnightntwrk
-        env:
-          NPM_TAG: ${{ needs.build-release-assets.outputs.npm_tag }}
-        run: ./scripts/publish-midnightntwrk-scope.sh dist/release/npm "$NPM_TAG"
-
   publish-release-assets:
     name: Publish and verify non-npm release assets
     needs:
       - build-release-assets
-      - npm-release
+      - npm-publish-stable
       - sign-release-assets
     if: >-
       always() &&
       needs.build-release-assets.result == 'success' &&
-      needs.npm-release.result == 'success' &&
+      needs.npm-publish-stable.result == 'success' &&
       (needs.build-release-assets.outputs.channel == 'snapshot' ||
        needs.sign-release-assets.result == 'success')
     permissions:

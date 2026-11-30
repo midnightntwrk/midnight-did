@@ -1,9 +1,10 @@
-import { VerificationMethodRelationType } from "@midnight-ntwrk/midnight-did-domain";
-import {
-  getNetworkId,
-  setNetworkId,
-} from "@midnight-ntwrk/midnight-js-network-id";
+import { VerificationMethodRelationType } from "@midnightntwrk/midnight-did-domain";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+import {
+  getCurrentNetworkId,
+  setCurrentNetworkId,
+} from "../network-context.js";
 
 const mocks = vi.hoisted(() => ({
   createControllerAuthorization: vi.fn(
@@ -41,7 +42,7 @@ const mocks = vi.hoisted(() => ({
   ),
 }));
 
-vi.mock("@midnight-ntwrk/midnight-did-contract", () => ({
+vi.mock("@midnightntwrk/midnight-did-contract", () => ({
   DIDContract: {
     MapMutation: { Insert: "insert", Update: "update" },
     SetMutation: { Insert: "insert", Remove: "remove" },
@@ -112,14 +113,14 @@ import {
 
 let previousNetworkId: string | undefined;
 try {
-  previousNetworkId = getNetworkId();
+  previousNetworkId = getCurrentNetworkId();
 } catch {
   previousNetworkId = undefined;
 }
-setNetworkId("undeployed");
+setCurrentNetworkId("undeployed");
 afterAll(() => {
   if (previousNetworkId !== undefined) {
-    setNetworkId(previousNetworkId);
+    setCurrentNetworkId(previousNetworkId);
   }
 });
 
@@ -151,7 +152,7 @@ const didContract = {
     })),
   },
 } as unknown as DeployedMidnightDIDContract;
-const providers = {} as any;
+const providers = { config: { networkId: "undeployed" } } as any;
 const emptySet = { member: () => false };
 const stateWithMethod = (
   methodId: string,

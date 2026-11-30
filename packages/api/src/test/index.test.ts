@@ -6,21 +6,21 @@ import type {
 } from "../index.js";
 import type { RuntimeToDomainNetworkMap as InternalRuntimeToDomainNetworkMap } from "../network-mapping.js";
 
-vi.mock("@midnight-ntwrk/midnight-js-http-client-proof-provider", () => {
+vi.mock("@midnightntwrk/midnight-js-http-client-proof-provider", () => {
   throw new Error(
-    "Barrel import loaded provider adapter @midnight-ntwrk/midnight-js-http-client-proof-provider",
+    "Barrel import loaded provider adapter @midnightntwrk/midnight-js-http-client-proof-provider",
   );
 });
 
-vi.mock("@midnight-ntwrk/midnight-js-indexer-public-data-provider", () => {
+vi.mock("@midnightntwrk/midnight-js-indexer-public-data-provider", () => {
   throw new Error(
-    "Barrel import loaded provider adapter @midnight-ntwrk/midnight-js-indexer-public-data-provider",
+    "Barrel import loaded provider adapter @midnightntwrk/midnight-js-indexer-public-data-provider",
   );
 });
 
-vi.mock("@midnight-ntwrk/midnight-js-node-zk-config-provider", () => {
+vi.mock("@midnightntwrk/midnight-js-node-zk-config-provider", () => {
   throw new Error(
-    "Barrel import loaded provider adapter @midnight-ntwrk/midnight-js-node-zk-config-provider",
+    "Barrel import loaded provider adapter @midnightntwrk/midnight-js-node-zk-config-provider",
   );
 });
 
@@ -57,6 +57,7 @@ describe("api package barrel", () => {
       "buildWalletAndWaitForFunds",
       "configureProviders",
       "createDID",
+      "createIndexerIndexedBlockTime",
       "createWalletAndMidnightProvider",
       "deactivate",
       "deploy",
@@ -146,6 +147,7 @@ describe("api package barrel", () => {
       "configureProviders",
       "contractConfig",
       "createDID",
+      "createIndexerIndexedBlockTime",
       "createLogger",
       "createMidnightDidZkArtifactFetchBaseUrl",
       "createMidnightDidZkArtifactFetchUrls",

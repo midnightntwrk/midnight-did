@@ -56,11 +56,11 @@ RC/final releases, GitHub Release assets.
 
 The workflow publishes these package workspaces in dependency order:
 
-- `@midnight-ntwrk/midnight-did-jubjub-schnorr`
-- `@midnight-ntwrk/midnight-did-contract`
-- `@midnight-ntwrk/midnight-did-domain`
-- `@midnight-ntwrk/midnight-did`
-- `@midnight-ntwrk/midnight-did-api`
+- `@midnightntwrk/midnight-did-jubjub-schnorr`
+- `@midnightntwrk/midnight-did-contract`
+- `@midnightntwrk/midnight-did-domain`
+- `@midnightntwrk/midnight-did`
+- `@midnightntwrk/midnight-did-api`
 
 The root workspace and `docs-site` remain private. The package workspaces are
 publishable and keep `publishConfig.registry` pointed at
@@ -68,7 +68,7 @@ publishable and keep `publishConfig.registry` pointed at
 
 npmjs publication uses npm Trusted Publishing. Build, dependency installation,
 packing, signing, GHCR publication, and GitHub Release work run outside the
-`npm-release` environment. Only the minimal `npm-release` job has both that
+`npm-publish-stable` environment. Only the minimal `npm-publish-stable` job has both that
 environment and `id-token: write`; it sparsely checks out only immutable
 publisher scripts plus the Node version pin, downloads the package artifact by
 immutable ID, verifies the producer archive digest and exact checksummed
@@ -83,19 +83,25 @@ Publisher to each package:
 
 | npm package                                   | Organization    | Repository     | Workflow      | Environment   |
 | --------------------------------------------- | --------------- | -------------- | ------------- | ------------- |
-| `@midnight-ntwrk/midnight-did-jubjub-schnorr` | `midnightntwrk` | `midnight-did` | `publish.yml` | `npm-release` |
-| `@midnight-ntwrk/midnight-did-contract`       | `midnightntwrk` | `midnight-did` | `publish.yml` | `npm-release` |
-| `@midnight-ntwrk/midnight-did-domain`         | `midnightntwrk` | `midnight-did` | `publish.yml` | `npm-release` |
-| `@midnight-ntwrk/midnight-did`                | `midnightntwrk` | `midnight-did` | `publish.yml` | `npm-release` |
-| `@midnight-ntwrk/midnight-did-api`            | `midnightntwrk` | `midnight-did` | `publish.yml` | `npm-release` |
+| `@midnightntwrk/midnight-did-jubjub-schnorr` | `midnightntwrk` | `midnight-did` | `publish.yml` | `npm-publish-stable` |
+| `@midnightntwrk/midnight-did-contract`       | `midnightntwrk` | `midnight-did` | `publish.yml` | `npm-publish-stable` |
+| `@midnightntwrk/midnight-did-domain`         | `midnightntwrk` | `midnight-did` | `publish.yml` | `npm-publish-stable` |
+| `@midnightntwrk/midnight-did`                | `midnightntwrk` | `midnight-did` | `publish.yml` | `npm-publish-stable` |
+| `@midnightntwrk/midnight-did-api`            | `midnightntwrk` | `midnight-did` | `publish.yml` | `npm-publish-stable` |
 
-Repository administrators must configure required `npm-release` reviewers with
-self-review prevention and exact selected deployment branches `main` and
-`develop`, excluding tags, wildcard branches, and all other branches. Repository
-code cannot inspect or prove those external settings; an environment
-administrator must attest them before a publication is dispatched. No
-additional secret is required. After confirming no other workflow depends on
-the old organization credential, it can be removed from this normal release
+Repository administrators must configure required `npm-publish-stable` reviewers with
+self-review prevention and deployment-branch restrictions that permit the exact
+intended publication branch while excluding tags and unauthorized branches.
+Milestone RC eligibility in source code is not environment authorization.
+Before an RC dispatch, verify that the environment's deployment branch rules
+include the exact source branch. The standard RC source is `develop`. For a
+milestone RC, have an environment administrator authorize and attest the exact
+milestone branch while preserving required reviewers and self-review
+prevention. This code change does not modify those settings or establish that
+npm-side Trusted Publisher mappings are configured. Repository code cannot
+inspect or prove these external settings; an administrator must attest them
+before publication. No additional secret is required. After confirming no other
+workflow depends on the old organization credential, it can be removed from this normal release
 path.
 
 The environment deployment-branch restrictions and required reviewers are the
@@ -106,11 +112,11 @@ the complete configuration before any publication is dispatched.
 
 Publication channels:
 
-| Channel  | Trigger                  | Branches          | Version shape                | npm tag    | ZK artifacts                               |
-| -------- | ------------------------ | ----------------- | ---------------------------- | ---------- | ------------------------------------------ |
-| Snapshot | Manual workflow dispatch | `develop`         | `x.y.z-snapshot.<run>.<sha>` | `snapshot` | Workflow artifact and GHCR OCI artifact    |
-| RC       | Manual workflow dispatch | `main`, `develop` | `x.y.z-rc{index}`            | `rc`       | GitHub Release asset and GHCR OCI artifact |
-| Release  | Manual workflow dispatch | `main` only       | `x.y.z`                      | `latest`   | GitHub Release asset and GHCR OCI artifact |
+| Channel  | Trigger                  | Branches                                            | Version shape                | npm tag    | ZK artifacts                               |
+| -------- | ------------------------ | --------------------------------------------------- | ---------------------------- | ---------- | ------------------------------------------ |
+| Snapshot | Manual workflow dispatch | `develop`                                           | `x.y.z-snapshot.<run>.<sha>` | `snapshot` | Workflow artifact and GHCR OCI artifact    |
+| RC       | Manual workflow dispatch | `main`, `develop`, top-level `milestone-<nonempty>` | `x.y.z-rc{index}`            | `rc`       | GitHub Release asset and GHCR OCI artifact |
+| Release  | Manual workflow dispatch | `main` only                                         | `x.y.z`                      | `latest`   | GitHub Release asset and GHCR OCI artifact |
 
 Every manual dispatch requires `version` to be exactly one stable SemVer base,
 such as `0.6.0`. Do not supply a leading `v`, prerelease/build suffix, whitespace,
@@ -135,9 +141,14 @@ re-extracts from the same immutable dispatch SHA at the privileged boundary.
 The workflow revalidates the event, exact full source ref, branch ref type,
 channel, base version, resolved version, and RC index immediately before signing
 or publishing. Snapshots require `refs/heads/develop`; RCs allow
-`refs/heads/main` or `refs/heads/develop`; final releases require
-`refs/heads/main`. A dispatch from another branch or a tag, even one named
-`main` or `develop`, fails in a checkout-free, secret-free job before environment
+`refs/heads/main`, `refs/heads/develop`, or top-level
+`refs/heads/milestone-<nonempty>` branch refs with no `/` in the suffix (for
+example, `milestone-1.0.0` and `milestone-2.0.0`); final releases require
+`refs/heads/main`. Bare `milestone-`, lookalikes such as `milestones-1.0.0`,
+nested refs such as `milestone-1.0.0/fix`, and arbitrary feature branches are
+ineligible. Milestone branches cannot publish snapshots or final releases.
+A dispatch from another branch or a tag, even one named `main`, `develop`, or
+`milestone-1.0.0`, fails in a checkout-free, secret-free job before environment
 approval or repository checkout. An eligible dispatch then checks out the
 immutable dispatch SHA rather than a later-moving branch head. These checks
 consume GitHub's full ref directly rather than trusting short ref names. A
@@ -152,14 +163,14 @@ checks above still fail closed before a build or privileged job can run.
 ## Trusted Publishing prerequisite check
 
 After the unprivileged build job has uploaded the package artifact, the separate
-`npm-release` job downloads it by immutable artifact ID and verifies the
+`npm-publish-stable` job downloads it by immutable artifact ID and verifies the
 producer's archive digest, checksum-manifest digest, exact five-tarball
 inventory, packed manifest ownership metadata, and all tarball checksums. It
 then runs a fail-closed prerequisite check directly at the publication boundary.
 It installs no repository dependencies and runs no package, Compact, or
 lifecycle build. The checker verifies the
 exact repository, `publish.yml` workflow ref, allowed branch ref, GitHub-hosted
-runner, `npm-release` environment expectation, and presence of both GitHub OIDC
+runner, `npm-publish-stable` environment expectation, and presence of both GitHub OIDC
 request-capability variables. It does not request, decode, or log an OIDC JWT or
 any environment secret. Ambient `NODE_AUTH_TOKEN`, `NPM_TOKEN`, `NPM_ID_TOKEN`,
 npm credential/client-certificate settings, registry redirects, and
@@ -236,7 +247,7 @@ The local bundle and GitHub Release asset checks do not require ORAS.
 
 ## Package Artifact Metadata
 
-`@midnight-ntwrk/midnight-did-api` embeds release-artifact metadata for the same
+`@midnightntwrk/midnight-did-api` embeds release-artifact metadata for the same
 version as the published package. Use it when a service or downstream test needs
 to derive the matching ZK artifact location instead of hard-coding URLs:
 
@@ -244,7 +255,7 @@ to derive the matching ZK artifact location instead of hard-coding URLs:
 import {
   MIDNIGHT_DID_API_VERSION,
   createMidnightDidZkArtifactLocations,
-} from "@midnight-ntwrk/midnight-did-api";
+} from "@midnightntwrk/midnight-did-api";
 
 const locations = createMidnightDidZkArtifactLocations(
   MIDNIGHT_DID_API_VERSION,
@@ -329,9 +340,10 @@ maintenance workflow is currently provided.
 
 Every npm registry command has a strict output and wall-clock bound. Fallback
 tarball identity downloads have connect/overall timeouts and a 100 MiB size
-limit. After every successful publish, payload and requested-tag read-back must
-succeed before the next dependent package can publish; a final all-five read-back
-is retained. This reduces partial-publication risk but cannot make five writes
+limit. After each successful publish, the workflow checks the exact payload and
+requested tag every 30 seconds for up to 15 minutes per package. It waits for
+verification before publishing the next dependent package and repeats the
+read-back for all five packages at the end. This reduces partial-publication risk but cannot make five writes
 transactional. If a run fails:
 
 - Record the workflow SHA, exact version, channel/tag, first failing package, and
@@ -381,7 +393,7 @@ PR CI validates package contents, ZK bundle structure, package imports, docs, an
 the normal core/API lanes. It does not publish packages or push GHCR artifacts.
 
 Merging a PR is non-publishing. After all five npm Trusted Publisher mappings
-and the protected `npm-release` environment prerequisites are configured and
+and the protected `npm-publish-stable` environment prerequisites are configured and
 attested, a release owner can later dispatch a `0.6.0` snapshot manually from
 the exact `develop` branch with:
 
@@ -405,7 +417,7 @@ pnpm run published-artifacts:smoke -- \
 For an RC or final release, smoke-test both public distribution paths:
 
 ```bash
-export VERSION="0.6.0-rc1"
+export VERSION="<published-ledger9-version>"
 export GH_TOKEN="<github-token-with-repo-read>"
 export OCI_REF="ghcr.io/midnightntwrk/midnight-did-zk-artifacts:${VERSION}"
 
@@ -429,7 +441,7 @@ validates the bundle manifest, and fetches every circuit through
 Use the `Published Release Standalone Smoke` workflow after publishing an RC or
 release when you need end-to-end confirmation that the published packages and
 GitHub Release ZK assets work together. The workflow installs the exact
-`@midnight-ntwrk/*` package version from npmjs, downloads the matching
+`@midnightntwrk` DID package version from npmjs, downloads the matching
 release archive, unpacks it, boots the standalone Midnight environment, deploys
 a DID contract, adds a verification method, adds an authentication relation,
 adds and updates a service, and resolves the updated DID document.
@@ -437,7 +449,7 @@ adds and updates a service, and resolves the updated DID document.
 Local equivalent:
 
 ```bash
-export VERSION="0.6.0-rc1"
+export VERSION="<published-ledger9-version>"
 export GH_TOKEN="<github-token-with-repo-read>"
 
 pnpm run published-standalone:smoke -- \

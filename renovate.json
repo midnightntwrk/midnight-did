@@ -14,9 +14,12 @@
       "matchPackageNames": [
         "@midnight-ntwrk/compact-js",
         "@midnight-ntwrk/compact-runtime",
-        "@midnight-ntwrk/ledger-v8",
-        "/^@midnight-ntwrk\\/midnight-js-/",
-        "/^@midnight-ntwrk\\/wallet-sdk-/"
+        "@midnight-ntwrk/onchain-runtime-v3",
+        "@midnight-ntwrk/platform-js",
+        "@midnightntwrk/ledger-v9",
+        "@midnightntwrk/onchain-runtime-v4",
+        "/^@midnightntwrk\\/midnight-js-/",
+        "/^@midnightntwrk\\/wallet-sdk-/"
       ],
       "minimumReleaseAge": "7 days",
       "semanticCommitType": "fix"

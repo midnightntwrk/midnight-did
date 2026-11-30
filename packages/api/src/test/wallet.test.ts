@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
   toHex: vi.fn(),
 }));
 
-vi.mock("@midnight-ntwrk/midnight-js-utils", () => ({
+vi.mock("@midnightntwrk/midnight-js-utils", () => ({
   toHex: mocks.toHex,
 }));
 
@@ -47,6 +47,7 @@ const walletContext = {
   wallet: { kind: "facade" },
 } as unknown as MidnightDIDWalletContext;
 const snapshot = {
+  transactionLifecycleState: "lifecycle",
   shieldedState: "shielded",
   unshieldedState: "unshielded",
   dustState: "dust",

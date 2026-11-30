@@ -22,9 +22,12 @@ updates:
       midnight-runtime:
         patterns:
           - "@midnight-ntwrk/compact-*"
-          - "@midnight-ntwrk/ledger-*"
-          - "@midnight-ntwrk/midnight-js-*"
-          - "@midnight-ntwrk/wallet-sdk-*"
+          - "@midnightntwrk/ledger-*"
+          - "@midnightntwrk/onchain-runtime-*"
+          - "@midnight-ntwrk/onchain-runtime-*"
+          - "@midnight-ntwrk/platform-js"
+          - "@midnightntwrk/midnight-js-*"
+          - "@midnightntwrk/wallet-sdk-*"
         update-types:
           - "minor"
           - "patch"
@@ -41,6 +44,7 @@ updates:
         dependency-type: "production"
         exclude-patterns:
           - "@midnight-ntwrk/*"
+          - "@midnightntwrk/*"
         update-types:
           - "minor"
           - "patch"
@@ -48,6 +52,7 @@ updates:
         dependency-type: "development"
         exclude-patterns:
           - "@midnight-ntwrk/*"
+          - "@midnightntwrk/*"
         update-types:
           - "minor"
           - "patch"

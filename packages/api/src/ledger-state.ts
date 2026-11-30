@@ -1,10 +1,11 @@
-import { LedgerToDomain } from "@midnight-ntwrk/midnight-did";
+import { ContractState } from "@midnight-ntwrk/compact-runtime";
+import { LedgerToDomain } from "@midnightntwrk/midnight-did";
 import {
   type ContractAddress,
   parseContractAddress,
-} from "@midnight-ntwrk/midnight-did/midnight";
-import { DIDContract } from "@midnight-ntwrk/midnight-did-contract";
-import { assertIsContractAddress } from "@midnight-ntwrk/midnight-js-utils";
+} from "@midnightntwrk/midnight-did/midnight";
+import { DIDContract } from "@midnightntwrk/midnight-did-contract";
+import { assertIsContractAddress } from "@midnightntwrk/midnight-js-utils";
 
 import { getLogger } from "./api-logger.js";
 import {
@@ -20,9 +21,13 @@ export const getMidnightDIDLedgerState = async (
   getLogger().info("Checking MidnightDID contract ledger state...");
   const state = await providers.publicDataProvider
     .queryContractState(contractAddress)
-    .then((contractState) =>
-      contractState != null ? DIDContract.ledger(contractState.data) : null,
-    );
+    .then((read) => {
+      if (read == null) return null;
+      const contractState = read.contractState.deserialize({
+        v9: ContractState,
+      });
+      return DIDContract.ledger(contractState.data);
+    });
   if (state != null) getLogger().info(LedgerToDomain.toJSON(state));
   return state;
 };

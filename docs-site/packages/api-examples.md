@@ -50,6 +50,26 @@ Output keystore shape:
 Use this example when a downstream issuer needs a DID plus local signing secrets
 for Ed25519 authentication and SchnorrJubjub `assertionMethod` flows.
 
+## Register For Dust Generation
+
+`registerForDustGeneration` requires indexed block time so Dust is evaluated at
+the chain tip the wallet has indexed rather than at wall-clock time:
+
+```ts
+import {
+  createIndexerIndexedBlockTime,
+  registerForDustGeneration,
+} from "@midnightntwrk/midnight-did-api";
+
+await registerForDustGeneration(wallet, unshieldedKeystore, {
+  indexedBlockTime: createIndexerIndexedBlockTime(config.indexer),
+  timeoutMs: 120_000,
+});
+```
+
+Use `INDEXER_URL`/the profile’s `indexer` endpoint for the adapter. The wait is
+bounded and cancellable; there is no implicit wall-clock fallback.
+
 ## Deploy A DID
 
 Run against a funded standalone wallet seed and local standalone network:
@@ -70,7 +90,7 @@ import {
   StandaloneConfig,
   buildFreshWallet,
   configureProviders,
-} from "@midnight-ntwrk/midnight-did-api";
+} from "@midnightntwrk/midnight-did-api";
 
 const config = new StandaloneConfig();
 const walletContext = await buildFreshWallet(config);
@@ -84,7 +104,7 @@ import {
   deploy,
   getMidnightDIDLedgerState,
   initPrivateState,
-} from "@midnight-ntwrk/midnight-did-api";
+} from "@midnightntwrk/midnight-did-api";
 
 await initPrivateState(providers);
 const didContract = await deploy(providers);
@@ -115,7 +135,7 @@ persistent network.
 ## Resolve a DID
 
 ```ts
-import { resolve } from "@midnight-ntwrk/midnight-did-api";
+import { resolve } from "@midnightntwrk/midnight-did-api";
 
 const resolution = await resolve(
   providers,
