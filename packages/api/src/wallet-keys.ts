@@ -1,8 +1,8 @@
-import { HDWallet, Roles } from "@midnight-ntwrk/wallet-sdk-hd";
+import { HDWallet, Roles } from "@midnightntwrk/wallet-sdk-hd";
 import {
   createKeystore,
   type UnshieldedKeystore,
-} from "@midnight-ntwrk/wallet-sdk-unshielded-wallet";
+} from "@midnightntwrk/wallet-sdk-unshielded-wallet";
 import { Buffer } from "buffer";
 
 import { getCurrentNetworkId } from "./network-context.js";

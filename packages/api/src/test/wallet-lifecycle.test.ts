@@ -1,29 +1,29 @@
 // SPDX-License-Identifier: Apache-2.0
-import { ProtocolVersion } from "@midnight-ntwrk/wallet-sdk-abstractions";
+import * as ledger from "@midnightntwrk/ledger-v9";
+import { ProtocolVersion } from "@midnightntwrk/wallet-sdk-abstractions";
 import {
   Lifecycle,
   TransactionLifecycleServiceImpl,
   TransactionTraits,
-} from "@midnight-ntwrk/wallet-sdk-capabilities/transactionLifecycle";
+} from "@midnightntwrk/wallet-sdk-capabilities/transactionLifecycle";
 import {
   lifecycleTransactionTraits,
   type LifecycleTx,
-} from "@midnight-ntwrk/wallet-sdk-facade";
-import { PublicKey } from "@midnight-ntwrk/wallet-sdk-unshielded-wallet";
+} from "@midnightntwrk/wallet-sdk-facade";
+import { PublicKey } from "@midnightntwrk/wallet-sdk-unshielded-wallet";
 import {
   CoreWallet,
   Serialization,
   UnshieldedState,
-} from "@midnight-ntwrk/wallet-sdk-unshielded-wallet/v2";
-import * as ledger from "@midnightntwrk/ledger-v9";
+} from "@midnightntwrk/wallet-sdk-unshielded-wallet/v2";
 import { DateTime, Either, Option } from "effect";
 import { firstValueFrom } from "rxjs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const facadeBoundary = vi.hoisted(() => ({ init: vi.fn(), start: vi.fn() }));
-vi.mock("@midnight-ntwrk/wallet-sdk-facade", async (importOriginal) => ({
+vi.mock("@midnightntwrk/wallet-sdk-facade", async (importOriginal) => ({
   ...(await importOriginal<
-    typeof import("@midnight-ntwrk/wallet-sdk-facade")
+    typeof import("@midnightntwrk/wallet-sdk-facade")
   >()),
   WalletFacade: { init: facadeBoundary.init },
 }));

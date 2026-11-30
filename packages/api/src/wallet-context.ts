@@ -1,23 +1,23 @@
+import * as ledger from "@midnightntwrk/ledger-v9";
 import {
   InMemoryTransactionHistoryStorage,
   ProtocolVersion,
-} from "@midnight-ntwrk/wallet-sdk-abstractions";
-import { TransactionLifecycleServiceImpl } from "@midnight-ntwrk/wallet-sdk-capabilities/transactionLifecycle";
-import { DustWallet } from "@midnight-ntwrk/wallet-sdk-dust-wallet";
+} from "@midnightntwrk/wallet-sdk-abstractions";
+import { TransactionLifecycleServiceImpl } from "@midnightntwrk/wallet-sdk-capabilities/transactionLifecycle";
+import { DustWallet } from "@midnightntwrk/wallet-sdk-dust-wallet";
 import {
   lifecycleTransactionTraits,
   mergeWalletEntries,
   type WalletEntry,
   WalletEntrySchema,
   WalletFacade,
-} from "@midnight-ntwrk/wallet-sdk-facade";
-import { WalletSeeds } from "@midnight-ntwrk/wallet-sdk-hd";
-import { ShieldedWallet } from "@midnight-ntwrk/wallet-sdk-shielded";
+} from "@midnightntwrk/wallet-sdk-facade";
+import { WalletSeeds } from "@midnightntwrk/wallet-sdk-hd";
+import { ShieldedWallet } from "@midnightntwrk/wallet-sdk-shielded";
 import {
   PublicKey,
   UnshieldedWallet,
-} from "@midnight-ntwrk/wallet-sdk-unshielded-wallet";
-import * as ledger from "@midnightntwrk/ledger-v9";
+} from "@midnightntwrk/wallet-sdk-unshielded-wallet";
 import type { Schema } from "effect";
 
 import { getLogger } from "./api-logger.js";

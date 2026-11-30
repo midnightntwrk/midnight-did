@@ -55,15 +55,15 @@ vi.mock("../wallet-provider.js", () => ({
     providerMocks.createWalletAndMidnightProvider,
 }));
 
-vi.mock("@midnight-ntwrk/midnight-js-http-client-proof-provider", () => ({
+vi.mock("@midnightntwrk/midnight-js-http-client-proof-provider", () => ({
   httpClientProofProvider: providerMocks.httpClientProofProvider,
 }));
 
-vi.mock("@midnight-ntwrk/midnight-js-indexer-public-data-provider", () => ({
+vi.mock("@midnightntwrk/midnight-js-indexer-public-data-provider", () => ({
   indexerPublicDataProvider: providerMocks.indexerPublicDataProvider,
 }));
 
-vi.mock("@midnight-ntwrk/midnight-js-node-zk-config-provider", () => ({
+vi.mock("@midnightntwrk/midnight-js-node-zk-config-provider", () => ({
   NodeZkConfigProvider: providerMocks.NodeZkConfigProvider,
 }));
 

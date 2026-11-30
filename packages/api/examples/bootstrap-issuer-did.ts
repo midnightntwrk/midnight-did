@@ -41,7 +41,7 @@
 //!
 //! ## Determinism
 //!
-//! Wallet HD derivation comes from `@midnight-ntwrk/wallet-sdk-hd`
+//! Wallet HD derivation comes from `@midnightntwrk/wallet-sdk-hd`
 //! (the TS source of truth — Rust's wallet-core mirrors it; the
 //! 2026-05-29 standalone bootstrap confirmed empirical parity by
 //! pulling the genesis-mint DUST from the derived address).

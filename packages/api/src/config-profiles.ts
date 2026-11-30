@@ -1,6 +1,6 @@
 import path from "node:path";
 
-import type { NetworkId } from "@midnight-ntwrk/midnight-js-types";
+import type { NetworkId } from "@midnightntwrk/midnight-js-types";
 
 import { setCurrentNetworkId } from "./network-context.js";
 

@@ -417,7 +417,7 @@ pnpm run published-artifacts:smoke -- \
 For an RC or final release, smoke-test both public distribution paths:
 
 ```bash
-export VERSION="0.6.0-rc1"
+export VERSION="<published-ledger9-version>"
 export GH_TOKEN="<github-token-with-repo-read>"
 export OCI_REF="ghcr.io/midnightntwrk/midnight-did-zk-artifacts:${VERSION}"
 
@@ -441,7 +441,7 @@ validates the bundle manifest, and fetches every circuit through
 Use the `Published Release Standalone Smoke` workflow after publishing an RC or
 release when you need end-to-end confirmation that the published packages and
 GitHub Release ZK assets work together. The workflow installs the exact
-`@midnight-ntwrk/*` package version from npmjs, downloads the matching
+`@midnightntwrk` DID package version from npmjs, downloads the matching
 release archive, unpacks it, boots the standalone Midnight environment, deploys
 a DID contract, adds a verification method, adds an authentication relation,
 adds and updates a service, and resolves the updated DID document.
@@ -449,7 +449,7 @@ adds and updates a service, and resolves the updated DID document.
 Local equivalent:
 
 ```bash
-export VERSION="0.6.0-rc1"
+export VERSION="<published-ledger9-version>"
 export GH_TOKEN="<github-token-with-repo-read>"
 
 pnpm run published-standalone:smoke -- \

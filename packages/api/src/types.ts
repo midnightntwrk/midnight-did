@@ -1,35 +1,35 @@
 import type { ProvableCircuitId } from "@midnight-ntwrk/compact-js";
 import type { JubjubPoint } from "@midnight-ntwrk/compact-runtime";
-import type {
-  DeployedContract,
-  FoundContract,
-} from "@midnight-ntwrk/midnight-js-contracts";
-import type {
-  MidnightProviders,
-  NetworkId,
-} from "@midnight-ntwrk/midnight-js-types";
-import type { InMemoryTransactionHistoryStorage } from "@midnight-ntwrk/wallet-sdk-abstractions";
-import type {
-  DustKeysByEpoch,
-  DustWalletAPI,
-} from "@midnight-ntwrk/wallet-sdk-dust-wallet";
-import type {
-  FacadeState,
-  WalletFacade,
-} from "@midnight-ntwrk/wallet-sdk-facade";
-import type {
-  ShieldedKeysByEpoch,
-  ShieldedWalletAPI,
-} from "@midnight-ntwrk/wallet-sdk-shielded";
-import type {
-  UnshieldedKeystore,
-  UnshieldedWalletAPI,
-} from "@midnight-ntwrk/wallet-sdk-unshielded-wallet";
 import * as ledger from "@midnightntwrk/ledger-v9";
 import {
   DIDContract,
   type DIDPrivateState,
 } from "@midnightntwrk/midnight-did-contract";
+import type {
+  DeployedContract,
+  FoundContract,
+} from "@midnightntwrk/midnight-js-contracts";
+import type {
+  MidnightProviders,
+  NetworkId,
+} from "@midnightntwrk/midnight-js-types";
+import type { InMemoryTransactionHistoryStorage } from "@midnightntwrk/wallet-sdk-abstractions";
+import type {
+  DustKeysByEpoch,
+  DustWalletAPI,
+} from "@midnightntwrk/wallet-sdk-dust-wallet";
+import type {
+  FacadeState,
+  WalletFacade,
+} from "@midnightntwrk/wallet-sdk-facade";
+import type {
+  ShieldedKeysByEpoch,
+  ShieldedWalletAPI,
+} from "@midnightntwrk/wallet-sdk-shielded";
+import type {
+  UnshieldedKeystore,
+  UnshieldedWalletAPI,
+} from "@midnightntwrk/wallet-sdk-unshielded-wallet";
 
 import {
   RUNTIME_TO_DOMAIN_NETWORK_MAP,

@@ -13,9 +13,10 @@ added only after an actual pnpm failure and registry metadata review. Default
 
 The table records the original Ledger9 migration exceptions. The updated
 Ledger9 dependency cohort uses Ledger npm packages at 1.0.2, Compact JS
-3.0.2, Midnight JS 5.0.1, and the on-chain runtime at 4.0.2. These packages
-already satisfy the seven-day release age policy, so their retired pins
-were removed from the active exception list in `pnpm-workspace.yaml`.
+3.0.2, Midnight JS 5.0.1, Wallet SDK, and the on-chain runtime at 4.0.2.
+The Midnight JS and Wallet SDK packages now resolve under `@midnightntwrk`.
+The candidate packages satisfy the seven-day release age policy, and the
+retired old-scope pins were removed from `pnpm-workspace.yaml`.
 
 | Package | Version | Published (UTC) | Integrity (SHA-512) | Upstream source | Rationale |
 |---|---|---|---|---|---|

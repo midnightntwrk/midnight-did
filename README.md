@@ -329,7 +329,7 @@ matching GitHub Release ZK archive, unpacks those keys for
 updated DID document:
 
 ```bash
-export VERSION="0.6.0-rc1"
+export VERSION="<published-ledger9-version>"
 export GH_TOKEN="<github-token-with-repo-read>"
 
 pnpm run published-standalone:smoke -- \

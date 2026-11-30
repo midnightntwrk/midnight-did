@@ -123,7 +123,7 @@ test("fails when duplicated authoritative current pins disagree", async (t) => {
       name: "Midnight JS package manifests",
       mutate: (root) =>
         updateManifest(root, "packages/api/package.json", (manifest) => {
-          manifest.dependencies["@midnight-ntwrk/midnight-js-contracts"] =
+          manifest.dependencies["@midnightntwrk/midnight-js-contracts"] =
             "4.0.3";
         }),
       error: /Midnight JS package family pins disagree/u,
@@ -132,11 +132,11 @@ test("fails when duplicated authoritative current pins disagree", async (t) => {
       name: "wallet SDK package manifests",
       mutate: (root) =>
         updateManifest(root, "packages/api/package.json", (manifest) => {
-          manifest.dependencies["@midnight-ntwrk/wallet-sdk-dust-wallet"] =
+          manifest.dependencies["@midnightntwrk/wallet-sdk-dust-wallet"] =
             "3.0.1";
         }),
       error:
-        /wallet SDK dependency @midnight-ntwrk\/wallet-sdk-dust-wallet pins disagree/u,
+        /wallet SDK dependency @midnightntwrk\/wallet-sdk-dust-wallet pins disagree/u,
     },
     {
       name: "Compact runtime package manifests",

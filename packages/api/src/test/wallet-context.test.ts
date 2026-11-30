@@ -63,7 +63,7 @@ vi.mock("@midnightntwrk/ledger-v9", () => ({
   DustSecretKey: { fromSeed: mocks.dustFromSeed },
 }));
 
-vi.mock("@midnight-ntwrk/wallet-sdk-abstractions", () => ({
+vi.mock("@midnightntwrk/wallet-sdk-abstractions", () => ({
   InMemoryTransactionHistoryStorage: Object.assign(
     vi.fn(function InMemoryTransactionHistoryStorage() {
       return mocks.historyConstructor();
@@ -73,27 +73,27 @@ vi.mock("@midnight-ntwrk/wallet-sdk-abstractions", () => ({
   ProtocolVersion: mocks.protocolVersion,
 }));
 
-vi.mock("@midnight-ntwrk/wallet-sdk-hd", () => ({
+vi.mock("@midnightntwrk/wallet-sdk-hd", () => ({
   Roles: { Zswap: "zswap", NightExternal: "nightExternal", Dust: "dust" },
   WalletSeeds: { fromMasterSeed: mocks.walletSeedsFromMasterSeed },
 }));
 
-vi.mock("@midnight-ntwrk/wallet-sdk-shielded", () => ({
+vi.mock("@midnightntwrk/wallet-sdk-shielded", () => ({
   ShieldedWallet: mocks.shieldedFactory,
 }));
-vi.mock("@midnight-ntwrk/wallet-sdk-unshielded-wallet", () => ({
+vi.mock("@midnightntwrk/wallet-sdk-unshielded-wallet", () => ({
   PublicKey: { fromKeyStore: mocks.publicKeyFromKeyStore },
   UnshieldedWallet: mocks.unshieldedFactory,
 }));
-vi.mock("@midnight-ntwrk/wallet-sdk-dust-wallet", () => ({
+vi.mock("@midnightntwrk/wallet-sdk-dust-wallet", () => ({
   DustWallet: mocks.dustFactory,
 }));
 
-vi.mock("@midnight-ntwrk/wallet-sdk-capabilities/transactionLifecycle", () => ({
+vi.mock("@midnightntwrk/wallet-sdk-capabilities/transactionLifecycle", () => ({
   TransactionLifecycleServiceImpl: { restore: mocks.lifecycleRestore },
 }));
 
-vi.mock("@midnight-ntwrk/wallet-sdk-facade", () => ({
+vi.mock("@midnightntwrk/wallet-sdk-facade", () => ({
   lifecycleTransactionTraits: mocks.lifecycleTraits,
   WalletFacade: { init: mocks.walletFacadeInit },
   WalletEntrySchema: { kind: "wallet-entry-schema" },

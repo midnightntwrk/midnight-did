@@ -1,11 +1,11 @@
 import { ContractState } from "@midnight-ntwrk/compact-runtime";
-import { assertIsContractAddress } from "@midnight-ntwrk/midnight-js-utils";
 import { LedgerToDomain } from "@midnightntwrk/midnight-did";
 import {
   type ContractAddress,
   parseContractAddress,
 } from "@midnightntwrk/midnight-did/midnight";
 import { DIDContract } from "@midnightntwrk/midnight-did-contract";
+import { assertIsContractAddress } from "@midnightntwrk/midnight-js-utils";
 
 import { getLogger } from "./api-logger.js";
 import {
