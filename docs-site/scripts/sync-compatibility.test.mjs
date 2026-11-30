@@ -78,7 +78,7 @@ test("extracts the current compatibility row from repository evidence", async ()
 
   assert.equal(evidence.version, "0.6.0");
   assert.equal(evidence.nodeMajor, "24");
-  assert.equal(evidence.pnpm, "10.34.5");
+  assert.equal(evidence.pnpm, "10.34.9");
   assert.equal(evidence.compactCompiler, "0.36.0");
   assert.equal(evidence.didLanguagePragma, ">= 0.20");
   assert.equal(evidence.jubjubLanguagePragma, ">= 0.22");
