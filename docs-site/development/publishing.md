@@ -93,12 +93,10 @@ Repository administrators must configure required `npm-publish-stable` reviewers
 self-review prevention and deployment-branch restrictions that permit the exact
 intended publication branch while excluding tags and unauthorized branches.
 Milestone RC eligibility in source code is not environment authorization.
-The deployment policy observed for this change permits protected branches only,
-with required `ex-identus` reviewers: `main` and `develop` are protected, but
-`milestone-1.0.0` is not. That configuration blocks milestone publication even
-when the source guards accept it. Before a milestone RC dispatch, an environment
-administrator must separately authorize and attest the intended branch under
-the deployment policy while preserving required reviewers and self-review
+Before an RC dispatch, verify that the environment's deployment branch rules
+include the exact source branch. The standard RC source is `develop`. For a
+milestone RC, have an environment administrator authorize and attest the exact
+milestone branch while preserving required reviewers and self-review
 prevention. This code change does not modify those settings or establish that
 npm-side Trusted Publisher mappings are configured. Repository code cannot
 inspect or prove these external settings; an administrator must attest them
@@ -342,9 +340,10 @@ maintenance workflow is currently provided.
 
 Every npm registry command has a strict output and wall-clock bound. Fallback
 tarball identity downloads have connect/overall timeouts and a 100 MiB size
-limit. After every successful publish, payload and requested-tag read-back must
-succeed before the next dependent package can publish; a final all-five read-back
-is retained. This reduces partial-publication risk but cannot make five writes
+limit. After each successful publish, the workflow checks the exact payload and
+requested tag every 30 seconds for up to 15 minutes per package. It waits for
+verification before publishing the next dependent package and repeats the
+read-back for all five packages at the end. This reduces partial-publication risk but cannot make five writes
 transactional. If a run fails:
 
 - Record the workflow SHA, exact version, channel/tag, first failing package, and
