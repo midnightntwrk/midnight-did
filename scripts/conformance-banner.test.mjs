@@ -28,7 +28,7 @@ const createFixture = async () => {
   );
   await writeFile(
     resolve(root, "package.json"),
-    `${JSON.stringify({ name: "fixture-root", packageManager: "pnpm@10.34.5", version: "1.2.3" }, null, 2)}\n`,
+    `${JSON.stringify({ name: "fixture-root", packageManager: "pnpm@10.34.9", version: "1.2.3" }, null, 2)}\n`,
   );
   await writeFile(
     resolve(root, "packages", "contract", "package.json"),
@@ -50,7 +50,7 @@ const createFixture = async () => {
   return root;
 };
 
-const runBanner = (root, pnpmVersion = "10.34.5") =>
+const runBanner = (root, pnpmVersion = "10.34.9") =>
   spawnSync(
     process.execPath,
     [resolve(root, "scripts", "conformance-banner.mjs")],
@@ -76,7 +76,7 @@ test("prints the exact clean HEAD and versions while ignoring untracked files", 
     assert.match(result.stdout, /  package: fixture-root@1\.2\.3/u);
     assert.match(result.stdout, /  contract: fixture-contract@4\.5\.6/u);
     assert.ok(result.stdout.includes(`  Node: ${process.version}`));
-    assert.match(result.stdout, /  pnpm: 10\.34\.5/u);
+    assert.match(result.stdout, /  pnpm: 10\.34\.9/u);
     assert.match(result.stdout, /  Nix:/u);
     assert.match(result.stdout, /  Compact compiler:/u);
   } finally {
@@ -92,7 +92,7 @@ test("fails closed when runtime pnpm drifts from package.json authority", async 
     assert.equal(result.status, 1);
     assert.match(
       result.stderr,
-      /does not match package\.json authority pnpm@10\.34\.5/u,
+      /does not match package\.json authority pnpm@10\.34\.9/u,
     );
   } finally {
     await rm(root, { force: true, recursive: true });

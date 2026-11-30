@@ -1372,7 +1372,7 @@ test("pnpm supply-chain policy stays strict with only reviewed exact-version exc
   ]);
   const workspace = loadYaml(workspaceText);
 
-  assert.equal(packageJson.packageManager, "pnpm@10.34.5");
+  assert.equal(packageJson.packageManager, "pnpm@10.34.9");
   assert.equal(packageJson.engines.node, ">=24");
   assert.equal(packageJson.devDependencies["js-yaml"], "4.3.2");
   assert.equal(packageJson.pnpm.overrides["js-yaml"], "^4.3.2");

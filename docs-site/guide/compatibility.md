@@ -34,7 +34,7 @@ hand.
 | Release tag / source commit | [`v0.5.0`](https://github.com/midnightntwrk/midnight-did/releases/tag/v0.5.0) → [`a14267cec3c1ab7e00bb0f058a54267d913a321b`](https://github.com/midnightntwrk/midnight-did/commit/a14267cec3c1ab7e00bb0f058a54267d913a321b) | [`v0.6.0`](https://github.com/midnightntwrk/midnight-did/releases/tag/v0.6.0) → [`8f788e2ef5652fa7f9cfdc71a3cac40d5f3683bf`](https://github.com/midnightntwrk/midnight-did/commit/8f788e2ef5652fa7f9cfdc71a3cac40d5f3683bf) | [`v0.7.0`](https://github.com/midnightntwrk/midnight-did/releases/tag/v0.7.0) → [`4e7f6b0f69bf4e2c8506a9693f8d0c3dfe68e550`](https://github.com/midnightntwrk/midnight-did/commit/4e7f6b0f69bf4e2c8506a9693f8d0c3dfe68e550) | Not released — candidate source `Ledger9 migration for issue #520 (unreleased)` |
 | Node CI selector | Major `24` | Major `24` | Major `24` | Major `24` |
 | Node release-tested runtime | Exact patch not retained | [`24.20.0`](https://github.com/midnightntwrk/midnight-did/actions/runs/35322501440) | Exact patch not retained | Exact patch not retained |
-| pnpm tested baseline | `10.34.1` | `10.34.5` | `10.34.5` | `10.34.5` |
+| pnpm tested baseline | `10.34.1` | `10.34.5` | `10.34.5` | `10.34.9` |
 | Compact compiler | `0.30.0` | `0.31.1` | `0.31.1` | `0.36.0` |
 | DID Compact pragma | `>= 0.20` | `>= 0.20` | `>= 0.20` | `>= 0.20` |
 | Jubjub wrapper pragma | `0.22` | `>= 0.22` | `>= 0.22` | `>= 0.22` |

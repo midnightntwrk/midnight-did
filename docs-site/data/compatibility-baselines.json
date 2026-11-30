@@ -107,7 +107,7 @@
       "nodeMajor": "24",
       "nodeTestedVersion": null,
       "nodeTestedRun": null,
-      "pnpm": "10.34.5",
+      "pnpm": "10.34.9",
       "compactCompiler": "0.36.0",
       "didLanguagePragma": ">= 0.20",
       "jubjubLanguagePragma": ">= 0.22",
