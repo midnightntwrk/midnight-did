@@ -75,7 +75,7 @@ After installing the hook, every `git commit` in this repo will include a `Signe
 - **Follow existing style:** Use the repository's TypeScript, Compact, linting, and formatting conventions.
 - **Write tests:** Include unit tests, integration tests, or documented validation evidence appropriate to the change.
 - **Use clear commits:** Prefer Conventional Commit style messages, for example `fix(api): handle invalid DID resolution`.
-- **Sign and sign off every commit:** Every human-authored PR commit must have a GitHub-verified GPG or SSH signature and a terminal DCO trailer matching the commit author (`Signed-off-by: Name <email>`). Repository-policy-listed dependency bots must still have a valid accepted signature, but are exempt from the human DCO author/trailer match because their GitHub-generated trailers do not consistently use the bot account email.
+- **Sign and sign off your commits:** Use a GitHub-verifiable GPG or SSH signature and a terminal DCO trailer matching the author (`Signed-off-by: Name <email>`) on every commit you author or rewrite. GitHub's protected branches require a verified signature and a passing DCO status. That DCO status handles GitHub-generated branch refresh merges and bot commits under the DCO app's own rules.
 - **Open a PR to the right branch:** Most PRs target `develop`; release-promotion PRs target `main`.
 - **Respond to review:** Maintainers may request changes, additional tests, documentation updates, or downstream-impact notes.
 

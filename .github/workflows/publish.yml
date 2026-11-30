@@ -259,20 +259,20 @@ jobs:
           if-no-files-found: error
           path: ${{ steps.signatures.outputs.signature_assets_dir }}/*
 
-  npm-release:
-    name: Publish npm packages with Trusted Publishing
+  npm-publish-stable:
+    name: Publish @midnightntwrk packages with Trusted Publishing
     needs:
       - build-release-assets
     if: needs.build-release-assets.result == 'success'
-    environment: npm-release
+    environment: npm-publish-stable
     permissions:
       actions: read
       contents: read
       id-token: write
     runs-on: ubuntu-latest
-    # Five sequential publishes each have a five-minute read-back convergence
+    # Five sequential publishes each have a fifteen-minute read-back convergence
     # gate; retain room for bounded npm commands and the final all-five audit.
-    timeout-minutes: 75
+    timeout-minutes: 110
     steps:
       - name: Checkout immutable publisher scripts
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # ratchet:actions/checkout@v5
@@ -339,7 +339,7 @@ jobs:
 
       - name: Check npm Trusted Publishing prerequisites
         env:
-          NPM_TRUSTED_PUBLISHING_ENVIRONMENT: npm-release
+          NPM_TRUSTED_PUBLISHING_ENVIRONMENT: npm-publish-stable
         run: node scripts/check-npm-trusted-publishing.mjs
 
       - name: Publish npm packages to npmjs
@@ -359,12 +359,12 @@ jobs:
     name: Publish and verify non-npm release assets
     needs:
       - build-release-assets
-      - npm-release
+      - npm-publish-stable
       - sign-release-assets
     if: >-
       always() &&
       needs.build-release-assets.result == 'success' &&
-      needs.npm-release.result == 'success' &&
+      needs.npm-publish-stable.result == 'success' &&
       (needs.build-release-assets.outputs.channel == 'snapshot' ||
        needs.sign-release-assets.result == 'success')
     permissions:

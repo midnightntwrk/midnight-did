@@ -684,7 +684,7 @@ test("uses OIDC Trusted Publishing without npm token secrets on the normal path"
   ]);
   const workflow = loadYaml(workflowText);
   const buildJob = workflow.jobs["build-release-assets"];
-  const npmReleaseJob = workflow.jobs["npm-release"];
+  const npmReleaseJob = workflow.jobs["npm-publish-stable"];
   const releaseJob = workflow.jobs["publish-release-assets"];
   const buildSteps = buildJob.steps;
   const npmSteps = npmReleaseJob.steps;
@@ -712,8 +712,8 @@ test("uses OIDC Trusted Publishing without npm token secrets on the normal path"
         ({ name }) => name === "Build packages and managed artifacts",
       ),
   );
-  assert.equal(npmReleaseJob.environment, "npm-release");
-  assert.equal(npmReleaseJob["timeout-minutes"], 75);
+  assert.equal(npmReleaseJob.environment, "npm-publish-stable");
+  assert.equal(npmReleaseJob["timeout-minutes"], 110);
   assert.deepEqual(npmReleaseJob.permissions, {
     actions: "read",
     contents: "read",
@@ -743,7 +743,7 @@ test("uses OIDC Trusted Publishing without npm token secrets on the normal path"
   );
   assert.equal(
     npmSteps[preflightIndex].env.NPM_TRUSTED_PUBLISHING_ENVIRONMENT,
-    "npm-release",
+    "npm-publish-stable",
   );
   assert.equal(
     npmSteps[preflightIndex].run,
@@ -852,8 +852,8 @@ test("allows only manual dispatch to reach publication jobs and protects Trusted
   assert.equal(Object.hasOwn(publish.on, "push"), false);
 
   const buildJob = publish.jobs["build-release-assets"];
-  const npmReleaseJob = publish.jobs["npm-release"];
-  assert.equal(npmReleaseJob.environment, "npm-release");
+  const npmReleaseJob = publish.jobs["npm-publish-stable"];
+  assert.equal(npmReleaseJob.environment, "npm-publish-stable");
   assert.deepEqual(npmReleaseJob.permissions, {
     actions: "read",
     contents: "read",
@@ -862,8 +862,8 @@ test("allows only manual dispatch to reach publication jobs and protects Trusted
   assert.equal(Object.hasOwn(buildJob, "environment"), false);
   assert.equal(Object.hasOwn(buildJob.permissions, "id-token"), false);
   for (const [jobName, job] of Object.entries(publish.jobs)) {
-    if (jobName === "npm-release") continue;
-    assert.notEqual(job.environment, "npm-release");
+    if (jobName === "npm-publish-stable") continue;
+    assert.notEqual(job.environment, "npm-publish-stable");
   }
   assert.deepEqual(buildJob.needs, ["validate-dispatch-ref"]);
 
@@ -912,7 +912,7 @@ test("allows only manual dispatch to reach publication jobs and protects Trusted
   };
   for (const jobName of [
     "sign-release-assets",
-    "npm-release",
+    "npm-publish-stable",
     "publish-release-assets",
     "validate-github-release-context",
     "github-release-provenance",
@@ -954,11 +954,11 @@ test("allows only manual dispatch to reach publication jobs and protects Trusted
   assert.match(publishText, /Check npm Trusted Publishing prerequisites/u);
   assert.ok(
     publish.jobs["sign-release-assets"],
-    "signing must not share the npm-release job/environment",
+    "signing must not share the npm-publish-stable job/environment",
   );
   assert.ok(
     publish.jobs["publish-release-assets"],
-    "GHCR publication must not share the npm-release job/environment",
+    "GHCR publication must not share the npm-publish-stable job/environment",
   );
 });
 
@@ -1146,7 +1146,7 @@ test("revalidates release context at every privileged publication boundary", asy
     "./scripts/release-sign-assets.sh",
   );
   assertPrivilegedReleaseBoundary(
-    workflow.jobs["npm-release"].steps.find(
+    workflow.jobs["npm-publish-stable"].steps.find(
       ({ name }) => name === "Publish npm packages to npmjs",
     ),
     "./scripts/publish-npm-packages.sh",
@@ -1383,16 +1383,6 @@ test("pnpm supply-chain policy stays strict with only reviewed exact-version exc
   assert.equal(workspace.minimumReleaseAge, 10080);
   assert.equal(workspace.trustPolicy, "no-downgrade");
   assert.deepEqual(workspace.minimumReleaseAgeExclude, [
-    "@midnight-ntwrk/compact-js@3.0.0",
-    "@midnight-ntwrk/midnight-js-contracts@5.0.0",
-    "@midnight-ntwrk/midnight-js-fetch-zk-config-provider@5.0.0",
-    "@midnight-ntwrk/midnight-js-http-client-proof-provider@5.0.0",
-    "@midnight-ntwrk/midnight-js-indexer-public-data-provider@5.0.0",
-    "@midnight-ntwrk/midnight-js-level-private-state-provider@5.0.0",
-    "@midnight-ntwrk/midnight-js-node-zk-config-provider@5.0.0",
-    "@midnight-ntwrk/midnight-js-protocol@5.0.0",
-    "@midnight-ntwrk/midnight-js-types@5.0.0",
-    "@midnight-ntwrk/midnight-js-utils@5.0.0",
     "@midnight-ntwrk/wallet-sdk-abstractions@3.0.0",
     "@midnight-ntwrk/wallet-sdk-address-format@4.0.0",
     "@midnight-ntwrk/wallet-sdk-capabilities@4.0.0",
@@ -1406,8 +1396,6 @@ test("pnpm supply-chain policy stays strict with only reviewed exact-version exc
     "@midnight-ntwrk/wallet-sdk-shielded@4.0.0",
     "@midnight-ntwrk/wallet-sdk-unshielded-wallet@4.0.0",
     "@midnight-ntwrk/wallet-sdk-utilities@1.3.0",
-    "@midnightntwrk/ledger-v9@1.0.0",
-    "@midnightntwrk/onchain-runtime-v4@4.0.0",
     "@midnightntwrk/wallet-sdk-address-format@4.0.0",
     "@midnightntwrk/zkir-v2@2.2.0",
     "brace-expansion@5.0.8",
@@ -1432,6 +1420,22 @@ test("pnpm supply-chain policy stays strict with only reviewed exact-version exc
   );
 });
 
+test("Ledger 9 WASM bindings resolve to one version per package", async () => {
+  const lockfile = loadYaml(await text("pnpm-lock.yaml"));
+  const packageKeys = Object.keys(lockfile.packages);
+  for (const name of [
+    "@midnightntwrk/ledger-v9",
+    "@midnightntwrk/onchain-runtime-v4",
+  ]) {
+    const resolved = packageKeys.filter((key) => key.startsWith(`${name}@`));
+    assert.equal(
+      resolved.length,
+      1,
+      `expected one ${name} version so WASM objects can cross SDK package boundaries, found ${resolved.join(", ")}`,
+    );
+  }
+});
+
 test("the default Nix devshell provides GitHub CLI", async () => {
   const devshell = await text("nix/devshells/default.nix");
   const packages = devshell.match(
@@ -1453,9 +1457,9 @@ test("branch, runtime, local-validation, and exact-head review invariants stay d
   assert.match(agent, /existing PR.*actual base/i);
   assert.match(agent, /records only `requested`/);
   assert.match(agent, /audit-pr-feedback\.mjs/);
-  assert.match(agent, /verify every commit in the PR range/);
+  assert.match(agent, /check commits you authored or rewrote/);
   assert.match(agent, /GPG or SSH signature/);
-  assert.match(agent, /Policy-listed dependency bots/);
+  assert.match(agent, /GitHub branch protection enforces verified signatures and the required DCO/);
   assert.match(packageJson.scripts.verify, /coverage:all/);
   for (const runtimePath of [
     "/.pi-subagents/",

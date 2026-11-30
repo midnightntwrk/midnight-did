@@ -11,7 +11,7 @@ resolutions do **not** replace that cohort or change DID authorization behavior.
 | archiver-utils 5.0.2 → glob          | 14.0.2, with glob's minimatch 11.0.1    | Parent declares glob 10. The used synchronous expansion API is retained; fixture expansion/filter/mapping, archive output and abort behavior are regression-tested. Remove when an adopted parent supports the fixed chain.                                                                                                                                                                                                                              |
 | typescript-estree 8.67.0 → minimatch | 11.0.1                                  | Parent declares 10; named `minimatch()` remains the used API. Project-service allowed/rejected input behavior is tested. Remove after an adopted supported parent release.                                                                                                                                                                                                                                                                               |
 | TypeDoc 0.28.20 → minimatch          | 11.0.1 plus a version-pinned pnpm patch | Public `matchOne` was removed. Only directory-recursion matching is adapted to public partial matching, with parsed-pattern negation disabled; original file inclusion, empty/comment handling, node_modules and symlink/directory controls remain. Explicit fixtures were established on the original graph and compared with the patched graph. Remove the patch and override together after a supported upstream equivalent passes those regressions. |
-| platform-js 3.0.0 → Effect platform  | 0.97.2, with effect 3.22.4              | The parent declares ^0.96.1. Prior static inspection found only its Error import, whose ESM/CJS/declarations matched the fixed version. This is limited compatibility evidence, **not** whole-program safety or exploitability proof. Remove after adopting a supported parent/cohort release and revalidating.                                                                                                                                          |
+| platform-js 3.0.0 → Effect platform  | 0.97.2, with effect 3.22.5              | The parent declares ^0.96.1. Prior static inspection found only its Error import, whose ESM/CJS/declarations matched the fixed version. This is limited compatibility evidence, **not** whole-program safety or exploitability proof. Remove after adopting a supported parent/cohort release and revalidating.                                                                                                                                          |
 
 Overrides are exact and parent-scoped. Unaffected minimatch 3/5 consumers and
 Archiver's separate readdir-glob path are not forced onto minimatch 11. A
@@ -63,7 +63,7 @@ For npm:
 }
 ```
 
-Keep compatible effect 3.22.4 and the approved SDK/runtime/wallet cohort; inspect
+Keep compatible effect 3.22.5 and the approved SDK/runtime/wallet cohort; inspect
 the application's actual resolved graph and audit it. Validate application
 behavior, wallet persistence, signing and submission against that graph. This
 configuration is not an automatic downstream fix, an audit exemption, or a
