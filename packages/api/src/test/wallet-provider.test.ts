@@ -11,9 +11,9 @@ const ledgerTransactionMock = vi.hoisted(() => ({
   ),
 }));
 
-vi.mock("@midnight-ntwrk/midnight-js-types", async (importOriginal) => {
+vi.mock("@midnightntwrk/midnight-js-types", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("@midnight-ntwrk/midnight-js-types")>();
+    await importOriginal<typeof import("@midnightntwrk/midnight-js-types")>();
   return {
     ...actual,
     LedgerTransaction: { seal: ledgerTransactionMock.seal },

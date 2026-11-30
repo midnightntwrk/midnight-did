@@ -9,7 +9,7 @@ import os from "node:os";
 import path from "node:path";
 import { setTimeout } from "node:timers/promises";
 
-import { FetchZkConfigProvider } from "@midnight-ntwrk/midnight-js-fetch-zk-config-provider";
+import { FetchZkConfigProvider } from "@midnightntwrk/midnight-js-fetch-zk-config-provider";
 
 import {
   packageManifestCatalog,

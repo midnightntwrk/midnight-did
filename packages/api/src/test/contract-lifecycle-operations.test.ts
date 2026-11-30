@@ -2,7 +2,7 @@ import {
   deployContract,
   findDeployedContract,
   TxFailedError,
-} from "@midnight-ntwrk/midnight-js-contracts";
+} from "@midnightntwrk/midnight-js-contracts";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -22,9 +22,9 @@ import {
 } from "../private-state.js";
 import { MidnightDIDPrivateStateId } from "../types.js";
 
-vi.mock("@midnight-ntwrk/midnight-js-contracts", async (importOriginal) => ({
+vi.mock("@midnightntwrk/midnight-js-contracts", async (importOriginal) => ({
   ...(await importOriginal<
-    typeof import("@midnight-ntwrk/midnight-js-contracts")
+    typeof import("@midnightntwrk/midnight-js-contracts")
   >()),
   deployContract: vi.fn(),
   findDeployedContract: vi.fn(),

@@ -1,7 +1,7 @@
-import { ProtocolVersion } from "@midnight-ntwrk/wallet-sdk-abstractions";
-import { DustWallet } from "@midnight-ntwrk/wallet-sdk-dust-wallet";
-import { ShieldedWallet } from "@midnight-ntwrk/wallet-sdk-shielded";
-import { UnshieldedWallet } from "@midnight-ntwrk/wallet-sdk-unshielded-wallet";
+import { ProtocolVersion } from "@midnightntwrk/wallet-sdk-abstractions";
+import { DustWallet } from "@midnightntwrk/wallet-sdk-dust-wallet";
+import { ShieldedWallet } from "@midnightntwrk/wallet-sdk-shielded";
+import { UnshieldedWallet } from "@midnightntwrk/wallet-sdk-unshielded-wallet";
 
 type ShieldedConfig = Parameters<typeof ShieldedWallet>[0];
 type UnshieldedConfig = Parameters<typeof UnshieldedWallet>[0];

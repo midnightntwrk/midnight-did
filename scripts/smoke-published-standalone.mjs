@@ -347,8 +347,7 @@ const mountReleaseZkAssetsForPublishedPackage = ({
   const contractPackageRoot = path.join(
     consumerRoot,
     "node_modules",
-    "@midnight-ntwrk",
-    "midnight-did-contract",
+    packageManifestCatalog.get("packages/contract").name,
   );
   if (!fs.existsSync(contractPackageRoot)) {
     throw new Error(
@@ -802,7 +801,7 @@ try {
   );
 
   console.log(
-    `[smoke-published-standalone] installing @midnight-ntwrk packages ${options.version} from ${options.registry}`,
+    `[smoke-published-standalone] installing DID packages at ${options.version} from ${options.registry}`,
   );
   consumerRoot = await installPublishedPackages(options);
 

@@ -468,7 +468,7 @@ test("validateReleaseDocExamples accepts the published source baseline and badge
         "[![Latest Release](https://img.shields.io/badge/release-v0.6.0-blue)](https://example.test)",
         'export VERSION="0.6.0-snapshot.local"',
         'export ZK_ARCHIVE="artifacts/zk/midnight-did-zk-artifacts-${VERSION}.tar.gz"',
-        'export VERSION="0.6.0-rc1"',
+        'export VERSION="<published-ledger9-version>"',
         "",
       ].join("\n"),
     );
@@ -479,7 +479,7 @@ test("validateReleaseDocExamples accepts the published source baseline and badge
         'export ZK_ARCHIVE="artifacts/zk/midnight-did-zk-artifacts-${VERSION}.tar.gz"',
         'export VERSION="0.6.0-snapshot.<run>.<sha>"',
         'export OCI_REF="ghcr.io/midnightntwrk/midnight-did-zk-artifacts:${VERSION}"',
-        'export VERSION="0.6.0-rc1"',
+        'export VERSION="<published-ledger9-version>"',
         "",
       ].join("\n"),
     );

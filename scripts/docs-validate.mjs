@@ -443,7 +443,7 @@ const releaseDocFiles = [
       examples.latestReleaseBadge,
       `export VERSION="${examples.snapshotLocalVersion}"`,
       "midnight-did-zk-artifacts-${VERSION}.tar.gz",
-      `export VERSION="${examples.rcVersion}"`,
+      'export VERSION="<published-ledger9-version>"',
     ],
   },
   {
@@ -453,7 +453,7 @@ const releaseDocFiles = [
       "midnight-did-zk-artifacts-${VERSION}.tar.gz",
       `export VERSION="${examples.snapshotWorkflowVersion}"`,
       "midnight-did-zk-artifacts:${VERSION}",
-      `export VERSION="${examples.rcVersion}"`,
+      'export VERSION="<published-ledger9-version>"',
     ],
   },
 ];

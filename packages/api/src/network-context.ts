@@ -1,4 +1,4 @@
-import type { NetworkId } from "@midnight-ntwrk/midnight-js-types";
+import type { NetworkId } from "@midnightntwrk/midnight-js-types";
 
 // SDK5 removes the upstream process-global network id. The CLI-style API keeps
 // one local default per process so config profiles can initialize wallet and

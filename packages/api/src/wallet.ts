@@ -1,6 +1,6 @@
 import "./polyfills.js";
 
-import { toHex } from "@midnight-ntwrk/midnight-js-utils";
+import { toHex } from "@midnightntwrk/midnight-js-utils";
 
 import { type Config } from "./config.js";
 import { randomBytes } from "./lightweight.js";

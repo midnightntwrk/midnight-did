@@ -1383,19 +1383,6 @@ test("pnpm supply-chain policy stays strict with only reviewed exact-version exc
   assert.equal(workspace.minimumReleaseAge, 10080);
   assert.equal(workspace.trustPolicy, "no-downgrade");
   assert.deepEqual(workspace.minimumReleaseAgeExclude, [
-    "@midnight-ntwrk/wallet-sdk-abstractions@3.0.0",
-    "@midnight-ntwrk/wallet-sdk-address-format@4.0.0",
-    "@midnight-ntwrk/wallet-sdk-capabilities@4.0.0",
-    "@midnight-ntwrk/wallet-sdk-dust-wallet@5.0.0",
-    "@midnight-ntwrk/wallet-sdk-facade@5.0.0",
-    "@midnight-ntwrk/wallet-sdk-hd@4.0.0",
-    "@midnight-ntwrk/wallet-sdk-indexer-client@2.0.0",
-    "@midnight-ntwrk/wallet-sdk-node-client@2.0.0",
-    "@midnight-ntwrk/wallet-sdk-prover-client@2.0.0",
-    "@midnight-ntwrk/wallet-sdk-runtime@2.0.0",
-    "@midnight-ntwrk/wallet-sdk-shielded@4.0.0",
-    "@midnight-ntwrk/wallet-sdk-unshielded-wallet@4.0.0",
-    "@midnight-ntwrk/wallet-sdk-utilities@1.3.0",
     "@midnightntwrk/wallet-sdk-address-format@4.0.0",
     "@midnightntwrk/zkir-v2@2.2.0",
     "brace-expansion@5.0.8",

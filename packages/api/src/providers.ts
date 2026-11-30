@@ -16,9 +16,9 @@ const loadProviderAdapters = async () => {
     { indexerPublicDataProvider },
     { NodeZkConfigProvider },
   ] = await Promise.all([
-    import("@midnight-ntwrk/midnight-js-http-client-proof-provider"),
-    import("@midnight-ntwrk/midnight-js-indexer-public-data-provider"),
-    import("@midnight-ntwrk/midnight-js-node-zk-config-provider"),
+    import("@midnightntwrk/midnight-js-http-client-proof-provider"),
+    import("@midnightntwrk/midnight-js-indexer-public-data-provider"),
+    import("@midnightntwrk/midnight-js-node-zk-config-provider"),
   ]);
 
   return {

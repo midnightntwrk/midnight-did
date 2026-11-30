@@ -7,7 +7,7 @@ const providerMocks = vi.hoisted(() => ({
   })),
 }));
 
-vi.mock("@midnight-ntwrk/midnight-js-level-private-state-provider", () => ({
+vi.mock("@midnightntwrk/midnight-js-level-private-state-provider", () => ({
   levelPrivateStateProvider: providerMocks.levelPrivateStateProvider,
 }));
 

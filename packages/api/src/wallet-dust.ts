@@ -1,5 +1,5 @@
-import { type WalletFacade } from "@midnight-ntwrk/wallet-sdk-facade";
-import { type UnshieldedKeystore } from "@midnight-ntwrk/wallet-sdk-unshielded-wallet";
+import { type WalletFacade } from "@midnightntwrk/wallet-sdk-facade";
+import { type UnshieldedKeystore } from "@midnightntwrk/wallet-sdk-unshielded-wallet";
 import * as Rx from "rxjs";
 
 import { getLogger } from "./api-logger.js";

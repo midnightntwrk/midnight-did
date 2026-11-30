@@ -1,8 +1,8 @@
+import { parseContractAddress } from "@midnightntwrk/midnight-did/midnight";
 import {
   deployContract,
   findDeployedContract,
-} from "@midnight-ntwrk/midnight-js-contracts";
-import { parseContractAddress } from "@midnightntwrk/midnight-did/midnight";
+} from "@midnightntwrk/midnight-js-contracts";
 
 import { MidnightDidApiError } from "./api-errors.js";
 import { getLogger } from "./api-logger.js";

@@ -162,12 +162,12 @@ const readCurrentCompatibilityEvidence = async (root = repoRoot) => {
 
   const midnightJsFamily = exactDependencyFamily(
     manifests,
-    "@midnight-ntwrk/midnight-js-",
+    "@midnightntwrk/midnight-js-",
     "Midnight JS package family",
   );
   const walletSdk = exactDependencyMap(
     manifests,
-    "@midnight-ntwrk/wallet-sdk-",
+    "@midnightntwrk/wallet-sdk-",
     "wallet SDK",
   );
   const proofServer = consistentPin(
@@ -277,6 +277,7 @@ const readCurrentCompatibilityEvidence = async (root = repoRoot) => {
     )}`,
     midnightJsFamily,
     walletSdk,
+    walletSdkScope: "@midnightntwrk",
     proofServer,
     nodeImage,
     indexerImage,
@@ -297,6 +298,7 @@ const currentEvidenceFields = [
   "ledger",
   "midnightJsFamily",
   "walletSdk",
+  "walletSdkScope",
   "proofServer",
   "nodeImage",
   "indexerImage",
@@ -348,10 +350,11 @@ const coordinatedPackages = (baseline) =>
     })
     .join("<br>");
 
-const walletSdkCell = (walletSdk) =>
+const walletSdkCell = ({ walletSdk, walletSdkScope = "@midnight-ntwrk" }) =>
   Object.entries(walletSdk)
     .map(
-      ([name, version]) => `\`@midnight-ntwrk/wallet-sdk-${name}@${version}\``,
+      ([name, version]) =>
+        `\`${walletSdkScope}/wallet-sdk-${name}@${version}\``,
     )
     .join("<br>");
 
@@ -445,9 +448,7 @@ const generateCompatibilityMarkdown = (baselines, currentRelease) => {
       baselines,
       (item) => `\`${item.midnightJsFamily}\``,
     ),
-    matrixRow("Wallet SDK baseline", baselines, (item) =>
-      walletSdkCell(item.walletSdk),
-    ),
+    matrixRow("Wallet SDK baseline", baselines, (item) => walletSdkCell(item)),
     matrixRow(
       "Proof-server source image",
       baselines,

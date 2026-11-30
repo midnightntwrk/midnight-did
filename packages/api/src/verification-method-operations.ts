@@ -1,9 +1,9 @@
-import { type Ledger9FinalizedCallTxPublicData } from "@midnight-ntwrk/midnight-js-contracts";
 import { DIDContract } from "@midnightntwrk/midnight-did-contract";
 import {
   VerificationMethod,
   VerificationMethodRelationType,
 } from "@midnightntwrk/midnight-did-domain";
+import { type Ledger9FinalizedCallTxPublicData } from "@midnightntwrk/midnight-js-contracts";
 
 import { registeredContractProviders } from "./contract-provider-registry.js";
 import {

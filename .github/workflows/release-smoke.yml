@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Published package and ZK artifact version, for example 0.6.0-rc1"
+        description: "Published Ledger9 package and matching ZK artifact version"
         required: true
         type: string
       release_tag:

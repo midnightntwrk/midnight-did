@@ -1,9 +1,9 @@
-import { type Ledger9FinalizedCallTxPublicData } from "@midnight-ntwrk/midnight-js-contracts";
 import {
   deriveControllerPublicKey,
   DIDContract,
   signControllerAuthorization,
 } from "@midnightntwrk/midnight-did-contract";
+import { type Ledger9FinalizedCallTxPublicData } from "@midnightntwrk/midnight-js-contracts";
 
 import { getLogger } from "./api-logger.js";
 import {

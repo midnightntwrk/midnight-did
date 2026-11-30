@@ -5,8 +5,8 @@ import {
   ProviderEraUnsupportedError,
   type UnboundTx,
   type WalletProvider,
-} from "@midnight-ntwrk/midnight-js-types";
-import { ProtocolVersion } from "@midnight-ntwrk/wallet-sdk-abstractions";
+} from "@midnightntwrk/midnight-js-types";
+import { ProtocolVersion } from "@midnightntwrk/wallet-sdk-abstractions";
 import * as Rx from "rxjs";
 
 import { type MidnightDIDWalletContext } from "./types.js";

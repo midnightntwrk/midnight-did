@@ -1,5 +1,5 @@
-import { type FacadeState } from "@midnight-ntwrk/wallet-sdk-facade";
 import { unshieldedToken } from "@midnightntwrk/ledger-v9";
+import { type FacadeState } from "@midnightntwrk/wallet-sdk-facade";
 import * as Rx from "rxjs";
 
 import { getLogger } from "./api-logger.js";
