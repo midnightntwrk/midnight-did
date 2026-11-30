@@ -12,3 +12,9 @@ unchanged.
 
 Verify frozen installation and docs validation after refresh. Use #538 for
 the fresh hosted integration run and routed review before merging.
+
+After #466 merged, the only conflict was in the lockfile. The merged
+develop tree matched the #466 head used for the merge rehearsal, so the
+regenerated lockfile from that rehearsal applied unchanged. The resulting
+tree passed frozen installation, security-parent compatibility, repository
+policy, and docs validation. Track fresh hosted integration on #538.
