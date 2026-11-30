@@ -230,12 +230,16 @@ Commit form:
 git commit -S --signoff -m "<type>: <subject>"
 ```
 
-Before pushing, verify every commit in the PR range against repository policy.
-Each human-authored commit needs a valid GitHub-verifiable GPG or SSH signature
-and a terminal `Signed-off-by` trailer. Policy-listed dependency bots retain the
-signature requirement but are exempt from the human author/trailer match. After push, run the GitHub-backed
-all-commit verifier for the exact head; latest-commit-only checks are
-insufficient.
+Before pushing, check commits you authored or rewrote for a valid
+GitHub-verifiable GPG or SSH signature and a terminal `Signed-off-by` trailer.
+GitHub branch protection enforces verified signatures and the required DCO
+status on `main` and `develop`. GitHub's web **Update branch** action generates
+its own signed merge commit and manages its merge eligibility through those
+checks.
+
+Use the local all-commit verifier to diagnose source commit signing and
+sign-off problems. Its strict terminal-trailer check can flag GitHub-generated
+branch refresh commits even when GitHub's required DCO status passes.
 
 ```bash
 git log --show-signature --pretty=fuller origin/<actual-base>..HEAD

@@ -1383,16 +1383,6 @@ test("pnpm supply-chain policy stays strict with only reviewed exact-version exc
   assert.equal(workspace.minimumReleaseAge, 10080);
   assert.equal(workspace.trustPolicy, "no-downgrade");
   assert.deepEqual(workspace.minimumReleaseAgeExclude, [
-    "@midnight-ntwrk/compact-js@3.0.0",
-    "@midnight-ntwrk/midnight-js-contracts@5.0.0",
-    "@midnight-ntwrk/midnight-js-fetch-zk-config-provider@5.0.0",
-    "@midnight-ntwrk/midnight-js-http-client-proof-provider@5.0.0",
-    "@midnight-ntwrk/midnight-js-indexer-public-data-provider@5.0.0",
-    "@midnight-ntwrk/midnight-js-level-private-state-provider@5.0.0",
-    "@midnight-ntwrk/midnight-js-node-zk-config-provider@5.0.0",
-    "@midnight-ntwrk/midnight-js-protocol@5.0.0",
-    "@midnight-ntwrk/midnight-js-types@5.0.0",
-    "@midnight-ntwrk/midnight-js-utils@5.0.0",
     "@midnight-ntwrk/wallet-sdk-abstractions@3.0.0",
     "@midnight-ntwrk/wallet-sdk-address-format@4.0.0",
     "@midnight-ntwrk/wallet-sdk-capabilities@4.0.0",
@@ -1406,8 +1396,6 @@ test("pnpm supply-chain policy stays strict with only reviewed exact-version exc
     "@midnight-ntwrk/wallet-sdk-shielded@4.0.0",
     "@midnight-ntwrk/wallet-sdk-unshielded-wallet@4.0.0",
     "@midnight-ntwrk/wallet-sdk-utilities@1.3.0",
-    "@midnightntwrk/ledger-v9@1.0.0",
-    "@midnightntwrk/onchain-runtime-v4@4.0.0",
     "@midnightntwrk/wallet-sdk-address-format@4.0.0",
     "@midnightntwrk/zkir-v2@2.2.0",
     "brace-expansion@5.0.8",
@@ -1432,6 +1420,22 @@ test("pnpm supply-chain policy stays strict with only reviewed exact-version exc
   );
 });
 
+test("Ledger 9 WASM bindings resolve to one version per package", async () => {
+  const lockfile = loadYaml(await text("pnpm-lock.yaml"));
+  const packageKeys = Object.keys(lockfile.packages);
+  for (const name of [
+    "@midnightntwrk/ledger-v9",
+    "@midnightntwrk/onchain-runtime-v4",
+  ]) {
+    const resolved = packageKeys.filter((key) => key.startsWith(`${name}@`));
+    assert.equal(
+      resolved.length,
+      1,
+      `expected one ${name} version so WASM objects can cross SDK package boundaries, found ${resolved.join(", ")}`,
+    );
+  }
+});
+
 test("the default Nix devshell provides GitHub CLI", async () => {
   const devshell = await text("nix/devshells/default.nix");
   const packages = devshell.match(
@@ -1453,9 +1457,9 @@ test("branch, runtime, local-validation, and exact-head review invariants stay d
   assert.match(agent, /existing PR.*actual base/i);
   assert.match(agent, /records only `requested`/);
   assert.match(agent, /audit-pr-feedback\.mjs/);
-  assert.match(agent, /verify every commit in the PR range/);
+  assert.match(agent, /check commits you authored or rewrote/);
   assert.match(agent, /GPG or SSH signature/);
-  assert.match(agent, /Policy-listed dependency bots/);
+  assert.match(agent, /GitHub branch protection enforces verified signatures and the required DCO/);
   assert.match(packageJson.scripts.verify, /coverage:all/);
   for (const runtimePath of [
     "/.pi-subagents/",
