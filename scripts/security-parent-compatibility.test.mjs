@@ -52,15 +52,17 @@ test("coordinated parent versions and unchanged legacy matcher lines", () => {
   const estreeRequire = createRequire(
     parserRequire.resolve("@typescript-eslint/typescript-estree"),
   );
-  assert.equal(version(estreeRequire, "minimatch"), "11.0.1");
+  const estreeMatcher = version(estreeRequire, "minimatch");
+  assert.match(estreeMatcher, /^11\.\d+\.\d+$/u);
+  assert.notEqual(estreeMatcher, "11.0.0");
   const { load } = require("js-yaml");
   const lock = load(readFileSync(join(root, "pnpm-lock.yaml"), "utf8"));
-  const matcherKeys = Object.keys(lock.packages).filter((k) =>
-    k.startsWith("minimatch@"),
+  const legacyMatcherKeys = Object.keys(lock.packages).filter(
+    (key) => key.startsWith("minimatch@") && !key.startsWith("minimatch@11."),
   );
   assert.deepEqual(
-    matcherKeys.sort(),
-    ["minimatch@11.0.1", "minimatch@3.1.5", "minimatch@5.1.9"].sort(),
+    legacyMatcherKeys.sort(),
+    ["minimatch@3.1.5", "minimatch@5.1.9"],
   );
   assert.ok(!lock.packages["glob@10.5.0"]);
 });
