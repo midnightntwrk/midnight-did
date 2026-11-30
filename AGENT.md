@@ -421,7 +421,7 @@ npm minimum at the publication boundary, publishes prepacked tarballs with a
 narrowly allowlisted environment, disabled lifecycle scripts, provenance, and
 public access, and never runs
 npm access or dist-tag mutations. After a successful `npm publish`, exact-version
-metadata and the requested dist-tag are allowed up to five minutes to converge,
+metadata and the requested dist-tag are allowed up to fifteen minutes per package to converge,
 with read-only checks every 30 seconds; the mutation itself is never retried and
 the next dependent package remains blocked until immutable payload and tag
 verification succeeds. Existing exact versions are recoverable only when their

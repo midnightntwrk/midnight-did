@@ -38,7 +38,7 @@ packages and the matching ZK archive together; do not mix runtime cohorts.
 - Allow RC publication from `main`, `develop`, and top-level `milestone-*`
   branches with a nonempty slash-free suffix. Snapshots remain `develop`-only
   and final releases `main`-only; milestone publication still requires separately
-  authorized `npm-release` branch/reviewer controls and all five npm Trusted
+  authorized `npm-publish-stable` branch and reviewer controls and all five npm Trusted
   Publisher mappings.
 
 ### Fixed
