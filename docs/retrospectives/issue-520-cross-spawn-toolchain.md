@@ -14,3 +14,9 @@ The existing lint warnings were unchanged.
 
 Verify the exact hosted checks and remove the exception after its documented
 maturity date. Carry the reviewed fix into the stable `main` promotion.
+
+Hosted Quality checks also reported [GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c)
+through testcontainers and archiver-utils. The existing scoped glob override
+now selects 14.0.6 with its supported minimatch 11.0.5. The separate TypeDoc
+matcher remains on its reviewed patch. The full low-severity audit and all
+27 parent-compatibility tests passed on the updated lock.

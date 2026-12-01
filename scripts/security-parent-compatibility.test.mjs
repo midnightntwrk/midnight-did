@@ -40,10 +40,10 @@ test("coordinated parent versions and unchanged legacy matcher lines", () => {
     /pnpm run test:security-parent-compatibility/u,
   );
   assert.match(scripts.verify, /\.\/run\.sh core --strict/u);
-  assert.equal(version(utilsRequire, "glob"), "14.0.2");
+  assert.equal(version(utilsRequire, "glob"), "14.0.6");
   assert.equal(
     version(createRequire(utilsRequire.resolve("glob")), "minimatch"),
-    "11.0.1",
+    "11.0.5",
   );
   assert.equal(version(typedocRequire, "minimatch"), "11.0.1");
   const parserRequire = createRequire(
