@@ -95,7 +95,7 @@ The evidence retains all compatibility rules landed by #434:
 - historical foreign-DID service IDs remain read-compatible, while new foreign-DID service writes are rejected;
 - network-path verification-method IDs resolve as structured `invalidDid` errors;
 - service endpoint arrays are non-empty and unique after normalization; and
-- API-created handles use state-aware lookup in the deprecated four-argument Schnorr verifier, while unregistered third-party handles retain only the documented legacy fragment fallback.
+- API-created handles use state-aware lookup in the deprecated four-argument Schnorr verifier. As of 1.0, verification requires explicit providers for handles created outside the DID API.
 
 ## Explicit residual limitations
 
