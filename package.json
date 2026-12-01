@@ -108,7 +108,7 @@
       "@midnight-ntwrk/platform-js@3.0.0>@effect/platform": "0.97.2",
       "archiver-utils@5.0.2>glob": "14.0.6",
       "glob@14.0.6>minimatch": "11.0.5",
-      "typedoc@0.28.20>minimatch": "11.0.1",
+      "typedoc@0.28.20>minimatch": "11.0.8",
       "mermaid@12.3.0>katex": "0.18.2"
     },
     "patchedDependencies": {
