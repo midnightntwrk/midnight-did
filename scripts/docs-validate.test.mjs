@@ -465,7 +465,7 @@ test("validateReleaseDocExamples accepts the published source baseline and badge
     await writeFile(
       resolve(root, "README.md"),
       [
-        "[![Latest Release](https://img.shields.io/badge/release-v0.6.0-blue)](https://example.test)",
+        "[![Latest Release](https://img.shields.io/github/v/release/midnightntwrk/midnight-did?display_name=tag)](https://github.com/midnightntwrk/midnight-did/releases/latest)",
         'export VERSION="0.6.0-snapshot.local"',
         'export ZK_ARCHIVE="artifacts/zk/midnight-did-zk-artifacts-${VERSION}.tar.gz"',
         'export VERSION="<published-ledger9-version>"',
