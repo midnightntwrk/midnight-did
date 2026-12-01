@@ -4,6 +4,7 @@
   "baselines": [
     {
       "version": "0.5.0",
+      "packageScope": "@midnight-ntwrk",
       "status": "Compatibility reference / legacy; no continuing-support implication",
       "releaseTag": "v0.5.0",
       "sourceCommit": "a14267cec3c1ab7e00bb0f058a54267d913a321b",
@@ -36,6 +37,7 @@
     },
     {
       "version": "0.6.0",
+      "packageScope": "@midnight-ntwrk",
       "status": "Published historical baseline \u2014 no continuing Ledger8 support",
       "releaseTag": "v0.6.0",
       "sourceCommit": "8f788e2ef5652fa7f9cfdc71a3cac40d5f3683bf",
@@ -68,6 +70,7 @@
     },
     {
       "version": "0.7.0",
+      "packageScope": "@midnight-ntwrk",
       "status": "Published historical baseline \u2014 no continuing Ledger8 support",
       "releaseTag": "v0.7.0",
       "sourceRef": "v0.7.0",
@@ -100,7 +103,44 @@
       "nodeLocalTestedVersion": null
     },
     {
+      "version": "1.0.0-rc3",
+      "packageScope": "@midnightntwrk",
+      "status": "Published release candidate \u2014 [standalone deploy and update verified](https://github.com/midnightntwrk/midnight-did/actions/runs/46623034379)",
+      "releaseTag": "v1.0.0-rc3",
+      "sourceCommit": "008a8aba720d6e973bb318958c84b6676f689271",
+      "sourceManifestVersion": "0.6.0",
+      "nodeMajor": "24",
+      "nodeTestedVersion": "24.22.3",
+      "nodeTestedRun": "46436906219",
+      "pnpm": "10.34.9",
+      "compactCompiler": "0.36.0",
+      "didLanguagePragma": ">= 0.20",
+      "jubjubLanguagePragma": ">= 0.22",
+      "compactRuntime": "0.21.0",
+      "compactJs": "3.0.2",
+      "ledger": "@midnightntwrk/ledger-v9@1.0.2",
+      "midnightJsFamily": "5.0.1",
+      "walletSdkScope": "@midnightntwrk",
+      "walletSdk": {
+        "abstractions": "3.0.0",
+        "address-format": "4.0.1",
+        "capabilities": "4.0.1",
+        "dust-wallet": "5.1.0",
+        "facade": "5.0.1",
+        "hd": "4.0.0",
+        "shielded": "4.0.1",
+        "unshielded-wallet": "4.0.1"
+      },
+      "proofServer": "midnightntwrk/proof-server:9.0.1",
+      "nodeImage": "midnightntwrk/midnight-node:2.1.101",
+      "indexerImage": "midnightntwrk/indexer-standalone:4.4.101",
+      "testedTopology": "Disposable GitHub-hosted standalone (node + indexer + proof server)",
+      "testedNetwork": "undeployed",
+      "nodeLocalTestedVersion": null
+    },
+    {
       "version": "1.0.0",
+      "packageScope": "@midnightntwrk",
       "status": "Candidate \u2014 local Ledger9 integration validated; not published",
       "sourceRef": "Ledger9 migration for issue #520 (unreleased)",
       "sourceManifestVersion": "0.6.0",
