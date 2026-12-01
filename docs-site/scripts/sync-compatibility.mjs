@@ -6,12 +6,13 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(scriptPath), "..", "..");
+const currentPackageScope = "@midnightntwrk";
 const packageWorkspaces = [
-  ["api", "@midnightntwrk/midnight-did-api"],
-  ["domain", "@midnightntwrk/midnight-did-domain"],
-  ["did", "@midnightntwrk/midnight-did"],
-  ["jubjub-schnorr", "@midnightntwrk/midnight-did-jubjub-schnorr"],
-  ["contract", "@midnightntwrk/midnight-did-contract"],
+  ["api", "midnight-did-api"],
+  ["domain", "midnight-did-domain"],
+  ["did", "midnight-did"],
+  ["jubjub-schnorr", "midnight-did-jubjub-schnorr"],
+  ["contract", "midnight-did-contract"],
 ];
 
 const readJson = async (filePath) =>
@@ -85,7 +86,8 @@ const exactDependencyMap = (manifests, prefix, label) => {
 const readCurrentCompatibilityEvidence = async (root = repoRoot) => {
   const rootPackage = await readJson(resolve(root, "package.json"));
   const workspaceManifests = await Promise.all(
-    packageWorkspaces.map(async ([workspace, expectedName]) => {
+    packageWorkspaces.map(async ([workspace, name]) => {
+      const expectedName = `${currentPackageScope}/${name}`;
       const source = `packages/${workspace}/package.json`;
       const manifest = await readJson(resolve(root, source));
       if (manifest.name !== expectedName) {
@@ -249,6 +251,7 @@ const readCurrentCompatibilityEvidence = async (root = repoRoot) => {
 
   return {
     version: rootPackage.version,
+    packageScope: currentPackageScope,
     nodeMajor: nodeVersion.trim(),
     pnpm: requiredMatch(
       rootPackage.packageManager ?? "",
@@ -288,6 +291,7 @@ const readCurrentCompatibilityEvidence = async (root = repoRoot) => {
 };
 
 const currentEvidenceFields = [
+  "packageScope",
   "nodeMajor",
   "pnpm",
   "compactCompiler",
@@ -340,15 +344,21 @@ const isCandidate = (baseline) =>
   typeof baseline.status === "string" &&
   baseline.status.startsWith("Candidate");
 
-const coordinatedPackages = (baseline) =>
-  packageWorkspaces
-    .map(([, name]) => {
-      const version = isCandidate(baseline)
-        ? `source ${baseline.sourceManifestVersion}`
-        : baseline.version;
-      return `\`${name}@${version}\``;
-    })
+const coordinatedPackages = (baseline) => {
+  const { packageScope } = baseline;
+  if (
+    typeof packageScope !== "string" ||
+    !/^@[a-z0-9][a-z0-9._-]*$/u.test(packageScope)
+  ) {
+    throw new Error(`Invalid npm package scope for baseline ${baseline.version}`);
+  }
+  const version = isCandidate(baseline)
+    ? `source ${baseline.sourceManifestVersion}`
+    : baseline.version;
+  return packageWorkspaces
+    .map(([, name]) => `\`${packageScope}/${name}@${version}\``)
     .join("<br>");
+};
 
 const walletSdkCell = ({ walletSdk, walletSdkScope = "@midnight-ntwrk" }) =>
   Object.entries(walletSdk)
@@ -477,15 +487,13 @@ const generateCompatibilityMarkdown = (baselines, currentRelease) => {
 
   return `# Compatibility and Release Baselines
 
-This page records **tested release baselines** and, separately, an explicitly
-labelled **candidate** row for an unpublished migration. The candidate records
-local Ledger9 integration evidence; it is not a published support claim. It is
-not an open-ended compatibility range. A **published historical baseline**
-records the exact DID package and ZK artifact set this repository release-tested;
-it is superseded and does not imply continuing Ledger8 support. A **Candidate**
-row records the pins and local integration evidence for an unreleased migration;
-it must not be read as published support or as a published artifact set. **Compatibility reference** records a legacy release for migration
-comparison only; it does not imply continuing support.
+Use one row's exact DID package versions and matching ZK artifacts together.
+A **published release candidate** records an installable prerelease and its
+validation evidence. A **Candidate** row records the repository pins and local
+validation for a planned stable version. A **published historical baseline**
+records the exact DID package and ZK artifact set this repository release-tested
+before the Ledger 9 migration. **Compatibility reference** records a
+legacy release for migration comparison.
 
 Published npm manifests and matching release artifacts are authoritative for
 published package identities. Manifest \`engines\`, Compact language pragmas,

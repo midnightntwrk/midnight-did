@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import {
   assertCurrentBaselineMatchesEvidence,
   buildCompatibilityPage,
+  generateCompatibilityMarkdown,
   loadCompatibilityBaselines,
   readCurrentCompatibilityEvidence,
 } from "./sync-compatibility.mjs";
@@ -264,6 +265,10 @@ test("generated compatibility page records status semantics and 0.5 manifest cav
   assert.match(content, /no continuing-support implication/u);
   assert.match(content, /v0\.5\.0.*a14267cec3c1ab7e00bb0f058a54267d913a321b/u);
   assert.match(content, /v0\.6\.0.*8f788e2ef5652fa7f9cfdc71a3cac40d5f3683bf/u);
+  assert.match(content, /@midnight-ntwrk\/midnight-did@0\.5\.0/u);
+  assert.match(content, /@midnight-ntwrk\/midnight-did@0\.6\.0/u);
+  assert.match(content, /@midnight-ntwrk\/midnight-did@0\.7\.0/u);
+  assert.doesNotMatch(content, /@midnightntwrk\/midnight-did@0\.[567]\.0/u);
   assert.match(
     content,
     /v0\.7\.0.*commit\/4e7f6b0f69bf4e2c8506a9693f8d0c3dfe68e550/u,
@@ -277,6 +282,19 @@ test("generated compatibility page records status semantics and 0.5 manifest cav
     /Candidate — local Ledger9 integration validated; not published/u,
   );
   assert.match(content, /Not published \(candidate artifacts only\)/u);
+  assert.match(content, /@midnightntwrk\/midnight-did@1\.0\.0-rc3/u);
+  assert.match(
+    content,
+    /v1\.0\.0-rc3.*commit\/008a8aba720d6e973bb318958c84b6676f689271/u,
+  );
+  assert.match(
+    content,
+    /releases\/download\/v1\.0\.0-rc3\/midnight-did-zk-artifacts-1\.0\.0-rc3\.tar\.gz/u,
+  );
+  assert.match(
+    content,
+    /standalone deploy and update verified.*\/actions\/runs\/46623034379/u,
+  );
   assert.match(content, /Exact patch not retained/u);
   assert.match(content, /24\.20\.0.*35322501440/u);
   assert.match(content, /major-only Node CI selector is not an exact/u);
@@ -291,6 +309,27 @@ test("generated compatibility page records status semantics and 0.5 manifest cav
   assert.match(content, /Local Node runtime evidence/u);
   assert.match(content, /24\.18\.1.*local/u);
   assert.match(content, /Not retained/u);
+});
+
+test("rejects missing and malformed scopes in historical and prerelease rows", async () => {
+  const source = await loadCompatibilityBaselines();
+  for (const version of ["0.6.0", "1.0.0-rc3"]) {
+    for (const packageScope of [
+      undefined,
+      null,
+      "",
+      "midnightntwrk",
+      "@midnightntwrk/extra",
+    ]) {
+      const baselines = source.baselines.map((baseline) =>
+        baseline.version === version ? { ...baseline, packageScope } : baseline,
+      );
+      assert.throws(
+        () => generateCompatibilityMarkdown(baselines, source.currentRelease),
+        { message: `Invalid npm package scope for baseline ${version}` },
+      );
+    }
+  }
 });
 
 test("committed compatibility page matches generated repository evidence", async () => {

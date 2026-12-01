@@ -1,11 +1,9 @@
 # Adopt and migrate to 0.6
 
-Version `0.6.0` is the current published release. Keep every Midnight DID
-package and the ZK artifact bundle on that same exact version; do not combine
-`0.5.0`, snapshots, RCs, or final releases in one runtime. See the
-[compatibility matrix](/guide/compatibility) for exact release-tested toolchain
-and runtime baselines. Those baselines do not imply compatibility with newer
-upstream versions.
+This guide covers the published Ledger 8 release `0.6.0`. Use the
+[compatibility matrix](/guide/compatibility) to select a Ledger 9 baseline.
+When reproducing the `0.6.0` baseline, keep all five DID packages and the
+matching ZK artifact bundle pinned to that version.
 
 The 0.6 evidence is bounded to the repository's DID Core 1.0 profile. It is not
 W3C certification and does not establish DID Core 1.1 or DID Resolution
