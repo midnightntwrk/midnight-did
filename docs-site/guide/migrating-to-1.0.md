@@ -22,7 +22,8 @@ pnpm add --save-exact "@midnightntwrk/midnight-did-api@$DID_VERSION" \
 To prepare the ZK bundle, run the bootstrap in a separate process:
 
 ```bash
-DID_VERSION="$DID_VERSION" node --input-type=module <<'EOF'
+zk_config_path="$(
+  DID_VERSION="$DID_VERSION" node --input-type=module <<'EOF'
 import { downloadMidnightDidGithubReleaseZkArtifacts } from "@midnightntwrk/midnight-did-api";
 
 const version = process.env.DID_VERSION;
@@ -32,7 +33,7 @@ const bundle = await downloadMidnightDidGithubReleaseZkArtifacts({
 });
 console.log(bundle.zkConfigPath);
 EOF
-export MIDNIGHT_DID_ZK_CONFIG_PATH="$PWD/.midnight-did-zk/$DID_VERSION"
+)" && export MIDNIGHT_DID_ZK_CONFIG_PATH="$zk_config_path"
 ```
 
 The helper verifies the release checksum and each circuit file. Set
