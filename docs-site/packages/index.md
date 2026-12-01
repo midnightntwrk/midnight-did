@@ -1,10 +1,10 @@
 # Libs
 
 Use these packages when integrating or extending the Midnight DID reference
-implementation. Before installing them, follow [Adopt and migrate to
-0.6](/guide/migrating-to-0.6) for exact published versions and the matching ZK
-bundle. Use the [compatibility matrix](/guide/compatibility) for the exact
-release-tested toolchain and runtime baselines.
+implementation. Follow the [1.0 installation
+guide](/guide/migrating-to-1.0#install-the-packages-and-matching-zk-bundle) for
+the published packages and matching ZK bundle. See the [compatibility
+matrix](/guide/compatibility) for tested toolchain and runtime versions.
 
 | Package                                       | Use when                                                        | Responsibility                                                    |
 | --------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -18,5 +18,4 @@ Secret storage moved to
 [`midnight-did-resolver`](https://github.com/midnightntwrk/midnight-did-resolver)
 because it is service/runtime key-custody infrastructure, not DID method state.
 
-Start with [API Reference](/api/) for the main exported API surface. Consumer
-setup starts with [the 0.6 adoption guide](/guide/migrating-to-0.6).
+See the [API Reference](/api/) for the main exported API surface.
