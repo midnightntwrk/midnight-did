@@ -341,7 +341,7 @@ Defaults:
 - constructing any profile config calls `applyMidnightNetworkProfile()`, which updates this API's process-local construction default through `setCurrentNetworkId()`, not an upstream global SDK setter.
 - wallet initialization snapshots that local default before its first await and retains it as `ctx.networkId`. `configureProviders(ctx, config)` uses that snapshot for the provider set's explicit `config.networkId`.
 - select the profile before initializing the wallet. A later profile change does not retarget an initialized wallet or its provider set.
-- provider-backed resolution, mapping, mutations, relations and signature lookups capture that provider network once per operation, even across ledger awaits. Registered contract handles use their associated providers for the deprecated verifier overload; only truly unregistered handles retain its historical construction-default fallback. Pure `getMidnightNetwork()`/subject helpers without an explicit network still follow the construction default.
+- provider-backed resolution, mapping, mutations, relations and signature lookups capture that provider network once per operation, even across ledger awaits. Registered contract handles use their associated providers for the deprecated verifier overload; handles created outside the API require explicit providers for signature verification. Pure `getMidnightNetwork()`/subject helpers without an explicit network still follow the construction default.
 
 The docs site publishes the generated endpoint matrix at
 <https://midnightntwrk.github.io/midnight-did/guide/network-endpoints>; it is

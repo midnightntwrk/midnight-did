@@ -205,7 +205,11 @@ const isBase64UrlCoordinate = (
   }
 };
 
-// The MOD1 transport codec must retain byte and hash compatibility.
+/**
+ * Structural JWK encoding rules for the MOD1 wire codec.
+ * Use PublicKeyJwkSchema to validate a verification key for a DID Document.
+ * @internal
+ */
 export const PublicKeyJwkEncodingSchema = z
   .looseObject({
     kty: KeyTypeSchema,

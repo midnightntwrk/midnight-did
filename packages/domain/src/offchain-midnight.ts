@@ -653,6 +653,7 @@ export const createOffchainMidnightDIDString = (
 ): MidnightDIDString =>
   createMidnightDIDString(stateHash as never, MidnightNetwork.Offchain);
 
+/** Computes the identifier from the MOD1 wire state. Resolve to a DID Document to validate its keys. */
 export const createOffchainMidnightDIDStringFromState = (
   state: OffchainMidnightDIDState,
 ): MidnightDIDString => {
@@ -660,6 +661,7 @@ export const createOffchainMidnightDIDStringFromState = (
   return createOffchainMidnightDIDString(stateHash);
 };
 
+/** Serializes the MOD1 wire state. Resolve to a DID Document to validate its keys. */
 export const createLongFormOffchainMidnightDIDString = (
   state: OffchainMidnightDIDState,
 ): MidnightDIDString => {

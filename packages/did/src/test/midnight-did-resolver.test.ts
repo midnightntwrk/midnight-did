@@ -497,6 +497,13 @@ describe("MidnightDIDResolver", () => {
       },
     },
     {
+      name: "unusable recovery authority key",
+      error: "invalidPublicKey",
+      mutate: (ledger: any): void => {
+        ledger.recoveryAuthorityPublicKey = { x: 0n, y: 1n };
+      },
+    },
+    {
       name: "out-of-range native Jubjub coordinate",
       error: "invalidPublicKey",
       mutate: (ledger: any): void => {
