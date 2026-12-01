@@ -9,10 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0] - Unreleased
 
-These notes cover the Ledger9 release candidate train, beginning with
-`1.0.0-rc1`. Historical published versions, including the source manifest's
-`0.6.0`, are not evidence of published Ledger9 support. Upgrade all five DID
-packages and the matching ZK archive together; do not mix runtime cohorts.
+Midnight DID 1.0.0 moves to Ledger 9 and publishes all five packages
+under `@midnightntwrk`. Upgrade all five DID packages and the matching ZK
+archive together.
 
 ### Changed
 
@@ -63,9 +62,8 @@ packages and the matching ZK archive together; do not mix runtime cohorts.
 ### Known limitations
 
 - Strict downstream TypeScript checks encounter existing upstream SDK,
-  Polkadot, and supporting dependency declaration errors. Candidate consumer
-  checks pass with `skipLibCheck`; this is not full dependency-declaration
-  compatibility.
+  Polkadot, and supporting dependency declaration errors. Consumer checks
+  pass with `skipLibCheck`, which skips checking those declarations.
 
 ## [0.7.0] - 2026-09-21
 
