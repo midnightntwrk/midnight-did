@@ -45,6 +45,13 @@ packages and the matching ZK archive together; do not mix runtime cohorts.
 
 ### Fixed
 
+- Require non-identity prime-subgroup Jubjub points for controller, recovery,
+  verification-method and Schnorr announcement keys. Reject a Schnorr response
+  outside the canonical group-order range in the SDK and contract. Valid
+  signatures and the existing JWK coordinate encoding are preserved.
+  Signature verification requires explicit providers for handles created
+  outside the DID API so the SDK can validate the current ledger key.
+
 - Bind provider-backed DID resolution, identifier mapping, mutations, relations
   and signature lookup to one captured provider network rather than a later
   construction default. Preserve live wallet input reservations across snapshot

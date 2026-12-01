@@ -96,5 +96,5 @@ ledger state instead of a caller-supplied public key.
 Use the provider-aware overload so the SDK can fail closed while selecting the
 sole canonical or compatible legacy ledger key. The deprecated four-argument
 overload performs the same state-aware lookup for contract handles returned by
-`deploy`, `createDID`, or `joinContract`; unregistered handles retain only the
-historical fragment-key fallback.
+`deploy`, `createDID`, or `joinContract`. Pass providers explicitly for handles
+created outside those functions so the SDK can validate the stored public key.

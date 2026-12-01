@@ -12,6 +12,7 @@ import {
   assertOffchainMidnightDID,
   resolveLongFormOffchainMidnightDID,
 } from "../offchain-midnight-did.js";
+import { jubjubCoordinates } from "./jubjub-fixture.js";
 
 const state: OffchainMidnightDIDState = {
   version: 1,
@@ -22,8 +23,7 @@ const state: OffchainMidnightDIDState = {
       publicKeyJwk: {
         kty: KeyType.EC,
         crv: CurveType.Jubjub,
-        x: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-        y: "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+        ...jubjubCoordinates,
       },
       relationships: {
         authentication: true,

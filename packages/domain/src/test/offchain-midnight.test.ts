@@ -1,5 +1,7 @@
+import { deriveJubjubPublicKey } from "@midnightntwrk/midnight-did-jubjub-schnorr";
 import { describe, expect, it } from "vitest";
 
+import { encodeJubjubJwkCoordinate } from "../crypto-codecs.js";
 import { CurveType, KeyType, parseDIDDocument } from "../did-document.js";
 import {
   createLongFormOffchainMidnightDIDString,
@@ -41,6 +43,15 @@ const sampleState: OffchainMidnightDIDState = {
       serviceEndpoint: "https://example.org/profile/alice",
     },
   ],
+};
+
+const validPoint = deriveJubjubPublicKey(1n);
+const usableKeyState = structuredClone(sampleState);
+usableKeyState.verificationMethod[0]!.publicKeyJwk = {
+  kty: KeyType.EC,
+  crv: CurveType.Jubjub,
+  x: encodeJubjubJwkCoordinate(validPoint.x),
+  y: encodeJubjubJwkCoordinate(validPoint.y),
 };
 
 const toBase64Url = (bytes: Uint8Array): string =>
@@ -98,6 +109,18 @@ describe("offchain Midnight DID helpers", () => {
     );
   });
 
+  it("rejects an invalid historical Jubjub key on DID document projection", () => {
+    const historical = decodeOffchainMidnightDIDState({
+      encoding: "midnight-offchain-did-state-v1.base64url",
+      payload: sampleVector.encodedState,
+    });
+    const did = parseLongFormOffchainMidnightDIDString(sampleLongFormDid).did;
+    expect(historical).toEqual(sampleState);
+    expect(() => offchainStateToDidDocument(did, historical)).toThrow(
+      /Jubjub public key must be a non-identity point/,
+    );
+  });
+
   it("normalizes uppercase offchain state hashes", () => {
     const longForm = createLongFormOffchainMidnightDIDString(sampleState);
     const parts = longForm.split(":");
@@ -113,12 +136,12 @@ describe("offchain Midnight DID helpers", () => {
   });
 
   it("canonicalizes offchain DID document subjects", () => {
-    const did = createOffchainMidnightDIDStringFromState(sampleState);
+    const did = createOffchainMidnightDIDStringFromState(usableKeyState);
     const parts = did.split(":");
     const uppercaseDid = `${parts.slice(0, 3).join(":")}:${parts[3]?.toUpperCase()}`;
     const document = offchainStateToDidDocument(
       uppercaseDid as never,
-      sampleState,
+      usableKeyState,
     );
 
     expect(document.id).toBe(did);
@@ -179,7 +202,7 @@ describe("offchain Midnight DID helpers", () => {
   });
 
   it("creates and parses a self-contained long-form offchain Midnight DID", () => {
-    const longForm = createLongFormOffchainMidnightDIDString(sampleState);
+    const longForm = createLongFormOffchainMidnightDIDString(usableKeyState);
     const parsed = parseLongFormOffchainMidnightDIDString(longForm);
     const decoded = decodeOffchainMidnightDIDState(parsed.encodedState);
     const document = offchainStateToDidDocument(parsed.did, decoded);
@@ -188,10 +211,10 @@ describe("offchain Midnight DID helpers", () => {
     expect(longForm).not.toContain("?state=");
     expect(parsed.did).toBe(longForm);
     expect(parsed.did).toBe(
-      createLongFormOffchainMidnightDIDString(sampleState),
+      createLongFormOffchainMidnightDIDString(usableKeyState),
     );
     expect(parsed.encodedState.payload.length).toBeGreaterThan(20);
-    expect(decoded).toEqual(sampleState);
+    expect(decoded).toEqual(usableKeyState);
     expect(document.id).toBe(longForm);
   });
 
@@ -260,7 +283,7 @@ describe("offchain Midnight DID helpers", () => {
 
   it("omits absent optional members from an offchain DID document", () => {
     const state = {
-      ...sampleState,
+      ...usableKeyState,
       alsoKnownAs: [],
       service: [],
     };
@@ -274,8 +297,8 @@ describe("offchain Midnight DID helpers", () => {
   });
 
   it("derives a DID document from the offchain state", () => {
-    const did = createOffchainMidnightDIDStringFromState(sampleState);
-    const doc = offchainStateToDidDocument(did, sampleState);
+    const did = createOffchainMidnightDIDStringFromState(usableKeyState);
+    const doc = offchainStateToDidDocument(did, usableKeyState);
     expect(doc.id).toBe(did);
     expect(doc.authentication).toEqual([`${did}#holder-key-1`]);
     expect(doc.assertionMethod).toEqual([`${did}#holder-key-1`]);
@@ -303,7 +326,7 @@ describe("offchain Midnight DID helpers", () => {
   });
 
   it("resolves relative path identifiers in the projected document", () => {
-    const state = structuredClone(sampleState);
+    const state = structuredClone(usableKeyState);
     state.verificationMethod[0]!.id = "/keys/holder#holder-key-1";
     state.service[0]!.id = "/services/profile";
 

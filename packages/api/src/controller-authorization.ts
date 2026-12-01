@@ -2,6 +2,7 @@ import {
   DIDContract,
   signControllerAuthorization,
 } from "@midnightntwrk/midnight-did-contract";
+import { isUsableJubjubPoint } from "@midnightntwrk/midnight-did-jubjub-schnorr";
 
 import { requireDeployedMidnightDIDLedgerState } from "./ledger-state.js";
 import { requirePrivateState } from "./private-state.js";
@@ -44,6 +45,9 @@ export const createControllerAuthorization = async (
     knownLedgerState ??
       requireDeployedMidnightDIDLedgerState(providers, didContract),
   ]);
+  if (!isUsableJubjubPoint(ledgerState.controllerPublicKey)) {
+    throw new Error("Invalid on-ledger DID controller public key");
+  }
   return [
     signControllerAuthorization(
       privateState.secretKey,

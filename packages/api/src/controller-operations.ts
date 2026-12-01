@@ -3,6 +3,7 @@ import {
   DIDContract,
   signControllerAuthorization,
 } from "@midnightntwrk/midnight-did-contract";
+import { isUsableJubjubPoint } from "@midnightntwrk/midnight-did-jubjub-schnorr";
 import { type Ledger9FinalizedCallTxPublicData } from "@midnightntwrk/midnight-js-contracts";
 
 import { getLogger } from "./api-logger.js";
@@ -257,6 +258,11 @@ export const recoverControllerKey = async (
       );
     }
     const recoveryAuthorityPublicKey = ledgerState.recoveryAuthorityPublicKey;
+    if (!isUsableJubjubPoint(recoveryAuthorityPublicKey)) {
+      throw new Error(
+        "DID contract has an invalid recovery authority public key",
+      );
+    }
     const activeRecoveryPublicKey = deriveControllerPublicKey(
       activeRecoverySecretKey,
     );

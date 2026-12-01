@@ -1,3 +1,4 @@
+import { deriveJubjubPublicKey } from "@midnightntwrk/midnight-did-jubjub-schnorr";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -38,7 +39,11 @@ describe("controller authorization", () => {
     const { signControllerAuthorization } =
       await import("@midnightntwrk/midnight-did-contract");
     const privateState = { secretKey: new Uint8Array([7, 8, 9]) };
-    const ledgerState = { id: "did-id", version: 12n };
+    const ledgerState = {
+      id: "did-id",
+      version: 12n,
+      controllerPublicKey: deriveJubjubPublicKey(1n),
+    };
     const digest = [1n, 2n, 3n, 4n] as const;
     const signature = { r: 5n, s: 6n };
     vi.mocked(requirePrivateState).mockResolvedValue(privateState as any);
@@ -71,7 +76,11 @@ describe("controller authorization", () => {
     const { signControllerAuthorization } =
       await import("@midnightntwrk/midnight-did-contract");
     const privateState = { secretKey: new Uint8Array([7, 8, 9]) };
-    const ledgerState = { id: "did-id", version: 12n };
+    const ledgerState = {
+      id: "did-id",
+      version: 12n,
+      controllerPublicKey: deriveJubjubPublicKey(1n),
+    };
     const digest = [1n, 2n, 3n, 4n] as const;
     vi.mocked(requirePrivateState).mockResolvedValue(privateState as any);
 
@@ -93,7 +102,11 @@ describe("controller authorization", () => {
     const { signControllerAuthorization } =
       await import("@midnightntwrk/midnight-did-contract");
     const privateState = { secretKey: new Uint8Array([7, 8, 9]) };
-    const ledgerState = { id: "did-id", version: 12n };
+    const ledgerState = {
+      id: "did-id",
+      version: 12n,
+      controllerPublicKey: deriveJubjubPublicKey(1n),
+    };
     const digest = [1n, 2n, 3n, 4n] as const;
 
     await createControllerAuthorization(
@@ -110,6 +123,25 @@ describe("controller authorization", () => {
       privateState.secretKey,
       digest,
     );
+  });
+
+  it("rejects an invalid on-ledger key before signing", async () => {
+    const { signControllerAuthorization } =
+      await import("@midnightntwrk/midnight-did-contract");
+    const digestFactory = vi.fn(
+      () => [1n, 2n, 3n, 4n] as [bigint, bigint, bigint, bigint],
+    );
+    await expect(
+      createControllerAuthorization(
+        {} as any,
+        {} as any,
+        digestFactory,
+        { controllerPublicKey: { x: 0n, y: 1n } } as any,
+        { secretKey: new Uint8Array(32).fill(1) },
+      ),
+    ).rejects.toThrow(/Invalid on-ledger DID controller public key/);
+    expect(digestFactory).not.toHaveBeenCalled();
+    expect(signControllerAuthorization).not.toHaveBeenCalled();
   });
 
   it("propagates missing private state without signing", async () => {

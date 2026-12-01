@@ -29,11 +29,19 @@ const ledgerDefinition = Object.freeze({
   authenticationRelation: Object.freeze(["key-1"]),
   capabilityDelegationRelation: Object.freeze(["key-1"]),
   capabilityInvocationRelation: Object.freeze(["key-1"]),
+  controllerPublicKey: Object.freeze({
+    x: "28336281903124990867587793011069573392383982287722241916350956173377953689573",
+    y: "39385640392217313770878525135509063452020585410343666726093009378539878503883",
+  }),
   created: "1700000000000",
   deactivated: false,
   idByte: 170,
   keyAgreementRelation: Object.freeze([]),
   operationCount: "3",
+  recoveryAuthorityPublicKey: Object.freeze({
+    x: "28470720865600895264575250048565445848783776096727055802752773414594395577565",
+    y: "22436823168302830732060329876357833227584559018655015131868680653136578255473",
+  }),
   schnorrJubjubVerificationMethods: Object.freeze([]),
   services: Object.freeze([
     Object.freeze([
@@ -73,6 +81,14 @@ const iterable = (items) => ({
 const ledgerState = () => ({
   id: { bytes: new Uint8Array(32).fill(ledgerDefinition.idByte) },
   version: BigInt(ledgerDefinition.version),
+  controllerPublicKey: {
+    x: BigInt(ledgerDefinition.controllerPublicKey.x),
+    y: BigInt(ledgerDefinition.controllerPublicKey.y),
+  },
+  recoveryAuthorityPublicKey: {
+    x: BigInt(ledgerDefinition.recoveryAuthorityPublicKey.x),
+    y: BigInt(ledgerDefinition.recoveryAuthorityPublicKey.y),
+  },
   active: ledgerDefinition.active,
   created: BigInt(ledgerDefinition.created),
   updated: BigInt(ledgerDefinition.updated),

@@ -51,6 +51,7 @@
   "dependencies": {
     "@midnightntwrk/midnight-did-contract": "workspace:*",
     "@midnightntwrk/midnight-did-domain": "workspace:*",
+    "@midnightntwrk/midnight-did-jubjub-schnorr": "workspace:*",
     "zod": "^4.6.6"
   },
   "devDependencies": {

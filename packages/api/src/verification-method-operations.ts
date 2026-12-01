@@ -3,6 +3,10 @@ import {
   VerificationMethod,
   VerificationMethodRelationType,
 } from "@midnightntwrk/midnight-did-domain";
+import {
+  isCanonicalJubjubResponse,
+  isUsableJubjubPoint,
+} from "@midnightntwrk/midnight-did-jubjub-schnorr";
 import { type Ledger9FinalizedCallTxPublicData } from "@midnightntwrk/midnight-js-contracts";
 
 import { registeredContractProviders } from "./contract-provider-registry.js";
@@ -11,7 +15,6 @@ import {
   createControllerAuthorization,
 } from "./controller-authorization.js";
 import {
-  getMidnightNetwork,
   getProviderMidnightNetwork,
   normalizeBoundFragmentId,
 } from "./did-subject.js";
@@ -356,8 +359,8 @@ type VerifySchnorrJubjubDigestSignature = {
   /**
    * @deprecated Pass `providers` as the second argument. Contract handles
    * created by `deploy`, `createDID`, or `joinContract` retain their providers
-   * and resolve canonical/legacy keys from current state; unregistered handles
-   * preserve the historical fragment-keyed fallback.
+   * and resolve canonical/legacy keys from current state. Pass providers
+   * explicitly for handles created outside those functions.
    */
   (
     didContract: DeployedMidnightDIDContract,
@@ -388,11 +391,12 @@ export const verifySchnorrJubjubDigestSignature: VerifySchnorrJubjubDigestSignat
     const providers = stateAware
       ? providersOrMethodId
       : registeredContractProviders(didContract);
-    // Only truly unregistered legacy handles retain construction-default semantics.
-    const network =
-      providers === undefined
-        ? getMidnightNetwork()
-        : getProviderMidnightNetwork(providers);
+    if (providers === undefined) {
+      throw new Error(
+        "Pass providers to verify a signature for an unregistered DID contract",
+      );
+    }
+    const network = getProviderMidnightNetwork(providers);
     const canonicalMethodId = normalizeBoundFragmentId(
       didContract,
       methodId,
@@ -404,19 +408,25 @@ export const verifySchnorrJubjubDigestSignature: VerifySchnorrJubjubDigestSignat
       canonicalMethodId,
       network,
     );
-    let normalizedMethodId: string;
-    if (providers !== undefined) {
-      const didState = await requireDeployedMidnightDIDLedgerState(
-        providers,
-        didContract,
-      );
-      normalizedMethodId = requireExistingVerificationMethodLedgerId(
-        didState,
-        identifier,
-        "schnorrJubjub",
-      );
-    } else {
-      normalizedMethodId = identifier.legacy ?? identifier.canonical;
+    const didState = await requireDeployedMidnightDIDLedgerState(
+      providers,
+      didContract,
+    );
+    const normalizedMethodId = requireExistingVerificationMethodLedgerId(
+      didState,
+      identifier,
+      "schnorrJubjub",
+    );
+    const method =
+      didState.schnorrJubjubVerificationMethods.lookup(normalizedMethodId);
+    if (!isUsableJubjubPoint(method.publicKey)) {
+      throw new Error("Invalid on-ledger SchnorrJubjub public key");
+    }
+    if (!isUsableJubjubPoint(signature.announcement)) {
+      throw new Error("Invalid Jubjub Schnorr announcement point");
+    }
+    if (!isCanonicalJubjubResponse(signature.response)) {
+      throw new Error("Non-canonical Jubjub Schnorr response");
     }
     const result = await didContract.callTx.verifySchnorrJubjubDigestSignature(
       normalizedMethodId,
