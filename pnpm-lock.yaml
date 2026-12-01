@@ -45,26 +45,26 @@ importers:
         specifier: 1.0.2
         version: 1.0.2
       '@midnightntwrk/midnight-js-contracts':
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.3
+        version: 5.0.3
       '@midnightntwrk/midnight-js-http-client-proof-provider':
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.3
+        version: 5.0.3
       '@midnightntwrk/midnight-js-indexer-public-data-provider':
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.3
+        version: 5.0.3
       '@midnightntwrk/midnight-js-level-private-state-provider':
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.3
+        version: 5.0.3
       '@midnightntwrk/midnight-js-node-zk-config-provider':
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.3
+        version: 5.0.3
       '@midnightntwrk/midnight-js-types':
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.3
+        version: 5.0.3
       '@midnightntwrk/midnight-js-utils':
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.3
+        version: 5.0.3
       '@midnightntwrk/wallet-sdk-address-format':
         specifier: 4.0.1
         version: 4.0.1
@@ -100,8 +100,8 @@ importers:
         specifier: 9.39.5
         version: 9.39.5
       '@midnightntwrk/midnight-js-fetch-zk-config-provider':
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.3
+        version: 5.0.3
       '@playwright/test':
         specifier: 1.65.1
         version: 1.65.1
@@ -202,26 +202,26 @@ importers:
         specifier: workspace:*
         version: link:../jubjub-schnorr
       '@midnightntwrk/midnight-js-contracts':
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.3
+        version: 5.0.3
       '@midnightntwrk/midnight-js-http-client-proof-provider':
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.3
+        version: 5.0.3
       '@midnightntwrk/midnight-js-indexer-public-data-provider':
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.3
+        version: 5.0.3
       '@midnightntwrk/midnight-js-level-private-state-provider':
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.3
+        version: 5.0.3
       '@midnightntwrk/midnight-js-node-zk-config-provider':
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.3
+        version: 5.0.3
       '@midnightntwrk/midnight-js-types':
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.3
+        version: 5.0.3
       '@midnightntwrk/midnight-js-utils':
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.3
+        version: 5.0.3
       '@midnightntwrk/wallet-sdk-abstractions':
         specifier: 3.0.0
         version: 3.0.0
@@ -447,8 +447,8 @@ packages:
   '@antfu/install-pkg@1.1.0':
     resolution: {integrity: sha512-MGQsmw10ZyI+EJo45CdSER4zEb+p31LpDAFp2Z3gkSd1yqVZGi0Ebx++YTEMonJy4oChEMLsxZ64j8FH6sSqtQ==}
 
-  '@apollo/client@4.3.6':
-    resolution: {integrity: sha512-hGpMGPur4S5KJlWakVIKo5ly7Sp0dx+2yOiVz+gIG8S+D+deZO/Xi9mhSsdMTiGF2q1rAg5nymnQUJsctEAkKg==}
+  '@apollo/client@4.3.8':
+    resolution: {integrity: sha512-g04oCNYjbbjpecZmcUOE0fZLt3vMFwoZJ+o4iu0N3bDDhMR95/ZVzWL9v3mM7WDSPxI0++P2348yAbSWceLoZA==}
     peerDependencies:
       graphql: ^16.0.0 || ^17.0.0
       graphql-ws: ^5.5.5 || ^6.0.3
@@ -1014,40 +1014,40 @@ packages:
   '@midnightntwrk/ledger-v9@1.0.2':
     resolution: {integrity: sha512-rj4SBGSwFtNbVTi9GG+V7XV4FB5rm0pFiSAmQFamcubNHRChfSNzhCNbrDlOyoa3XLCrwldtcA9kU0Wd7D8JCg==}
 
-  '@midnightntwrk/midnight-js-contracts@5.0.1':
-    resolution: {integrity: sha512-+gEHM+NGu6ICy0KXm2byx0h7mW5CPclUzudBA4aXFTXPRzjJYgUwl4r8FFv805elbjDvTRo2MnF4j1shSL+ocw==}
+  '@midnightntwrk/midnight-js-contracts@5.0.3':
+    resolution: {integrity: sha512-OSo1Tzo/FkjfmQKMqxVAhwjiLZUF2C8h/CWeMZ8OSs0nVSMQmOvDkyloRk68G+4d1zt18ZejnzzWo4wEwUPz1A==}
     engines: {node: '>=22.12'}
 
-  '@midnightntwrk/midnight-js-fetch-zk-config-provider@5.0.1':
-    resolution: {integrity: sha512-EvN6CDirMm2/BrEyLt09HrM8YQZTduHQ+AmdqxeHh1o1cN/Jao71nbDJRgc8VFzSwxri0g46ewpMnukaXvHS2A==}
+  '@midnightntwrk/midnight-js-fetch-zk-config-provider@5.0.3':
+    resolution: {integrity: sha512-GqgPivTq/lK8pGlAzhJKAhVj5xvjqyUEIT5ZFuCfz+JNdAQZgcfg7CGv26wFgEBaeo3tqwhI5BH9BhKUXzExEg==}
     engines: {node: '>=22.12'}
 
-  '@midnightntwrk/midnight-js-http-client-proof-provider@5.0.1':
-    resolution: {integrity: sha512-bHg5i+HC1EdlSxW41oFkLkwW8MqDTrfMhqSWJM0w9MtxcsHKFA/Y8TkDqpxc0FPtpibTY65S0Chry7TGYH9DjQ==}
+  '@midnightntwrk/midnight-js-http-client-proof-provider@5.0.3':
+    resolution: {integrity: sha512-omAXq+/9XekqfiRw1qm/mvv2+HqHFB3DhEmeDiWZimHUQgkUhBspGvPS2gfa/yohlpzbJSWnH4ace/FmurqTuA==}
     engines: {node: '>=22.12'}
 
-  '@midnightntwrk/midnight-js-indexer-public-data-provider@5.0.1':
-    resolution: {integrity: sha512-AzsqCcNAQ1VmNQ8GSonfN9HCP8WDiSriGwBHUY934hQvajUICUpgvQen307+WlTsrVBG+AFAprMBu4lxkAicEA==}
+  '@midnightntwrk/midnight-js-indexer-public-data-provider@5.0.3':
+    resolution: {integrity: sha512-ra+J8nuSdCps/o4posONY/7zFOYr0jldqU/9nyWjEyJCtd/XJfeLNblVBT7QUgZC4PecsATkrZMWh1oF2z/5Jg==}
     engines: {node: '>=22.12'}
 
-  '@midnightntwrk/midnight-js-level-private-state-provider@5.0.1':
-    resolution: {integrity: sha512-erHxs+gVOInA2dQSJCTKpq+/fu84x7iky75cwEDNKS7Gp285On3LHrT8zLgWbRsggd3icxcOqa9gOBx4spAhLA==}
+  '@midnightntwrk/midnight-js-level-private-state-provider@5.0.3':
+    resolution: {integrity: sha512-XuIwSDSl1UNmcqdtJKxCgBUMqBxHJNstaTPDFEgQLTtQUZnR8/7MhlzBEL264LihzQthdmrZP/RmcJGcHj6YpA==}
     engines: {node: '>=22.12'}
 
-  '@midnightntwrk/midnight-js-node-zk-config-provider@5.0.1':
-    resolution: {integrity: sha512-fkiAfVuPxQ2OufANdub0xNpycHTmFdxVbU+6hAa2jhFSQg3nQRqix30HR7Ij0v+QYmHVgH/5/YSehrGKwUUbPg==}
+  '@midnightntwrk/midnight-js-node-zk-config-provider@5.0.3':
+    resolution: {integrity: sha512-5L3Bph3cZtGbWlYlagOexKqvyz8TPsOjOUfKbvwYgdsQVXcTeP8fqTWc4+vhU2jlHtOU4y4tTnmE5aHN6kndBA==}
     engines: {node: '>=22.12'}
 
-  '@midnightntwrk/midnight-js-protocol@5.0.1':
-    resolution: {integrity: sha512-IebO+/LtBwnzPbYI5YAqOVUzjZ6UrF9C5NxE5CQJcFIit84V5jprqtXHxN6rB8YYcwjRao6Y7mms4dnHx6xxuA==}
+  '@midnightntwrk/midnight-js-protocol@5.0.3':
+    resolution: {integrity: sha512-+N5g98LB3cVavGuwzIBTPBONeqBcsLCDH6VM/cvvT6KivlQPaKBDUzA3bhClNv1bh4C1kCo7U6F3ZMyqO41FnQ==}
     engines: {node: '>=22.12'}
 
-  '@midnightntwrk/midnight-js-types@5.0.1':
-    resolution: {integrity: sha512-S2ELGn7Ep1EFyBmrz0kpCeqjI7H6886yDW5qw2QQWEd3AD7dEf7Mb9TLamoHn+ouhZq/o31yAsoP+qrsZBNPlA==}
+  '@midnightntwrk/midnight-js-types@5.0.3':
+    resolution: {integrity: sha512-R/HNf5BJ6/dhLADasMDywOXTdI4OH6IktB9XPRav/i2K7IlNp7+rshO9wWaLa/bilGwgEZiP4BgglLgDl1HXsQ==}
     engines: {node: '>=22.12'}
 
-  '@midnightntwrk/midnight-js-utils@5.0.1':
-    resolution: {integrity: sha512-70ZobRfUpbFxIJ0WXEoBzvyMsvgivE4YcRA1jkGv0jPjZMAGbvBiS954+tsB9Rn1c22xErbf7oHSl0tJv6JtcQ==}
+  '@midnightntwrk/midnight-js-utils@5.0.3':
+    resolution: {integrity: sha512-cYL4cDk6tV3oBRGlIezYkvH2mjVTX0eS4MATjoy1y/hlYFUHs12SdUejr4Tkqj/MZbBGWGLqcHit+UPkAXFCcw==}
     engines: {node: '>=22.12'}
 
   '@midnightntwrk/onchain-runtime-v4@4.0.2':
@@ -2421,8 +2421,8 @@ packages:
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
 
-  copy-anything@4.0.5:
-    resolution: {integrity: sha512-7Vv6asjS4gMOuILabD3l739tsaxFQmC+a7pLZm02zyvs8p977bL3zEgq3yDk5rn9B0PbYgIv++jmHcuUab4RhA==}
+  copy-anything@4.1.5:
+    resolution: {integrity: sha512-vePst2VLTSqPglW7Q98VwFpGiGpOHTyXIo81MO5VyLecA5zMbZw/P/V1vmwD1jksa2iJpn/YkDrJ3XhTfzUyhQ==}
     engines: {node: '>=18'}
 
   core-util-is@1.0.3:
@@ -2949,9 +2949,6 @@ packages:
     resolution: {integrity: sha512-7yAQpD2UMJzLi1Dqv7qFYnPbaPx7ZfFK6PiIxQ4PfkGPyNyl2Ugx+a/umUonmKqjhM4DnfbMvdX6otXq83soQQ==}
     engines: {node: ^12.20 || >= 14.13}
 
-  fetch-retry@6.0.0:
-    resolution: {integrity: sha512-BUFj1aMubgib37I3v4q78fYo63Po7t4HUPTpQ6/QE6yK6cIQrP+W43FYToeTEyg5m2Y7eFUtijUuAv/PDlWuag==}
-
   fflate@0.8.3:
     resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
 
@@ -3058,11 +3055,11 @@ packages:
     peerDependencies:
       graphql: '>=0.11 <=17'
 
-  graphql-tag@2.12.6:
-    resolution: {integrity: sha512-FdSNcu2QQcWnM2VNvSCCDCVS5PpPqpzgFT8+GXzqJuoDd0CBncxCY278u4mhRO7tMgo2JjgJA5aZ+nWSQ/Z+xg==}
+  graphql-tag@2.12.7:
+    resolution: {integrity: sha512-xnE/NFzy+0eIesvAsREJZ284zTl/wYuBAvpsFSDhRGRdRHdnE90M21Q3xAWyYInb0J756c6x0pIQ62+vtvOs1Q==}
     engines: {node: '>=10'}
     peerDependencies:
-      graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0
+      graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
   graphql-ws@6.4.3:
     resolution: {integrity: sha512-wdnv6+iQF0U3rPeaoCALqyFHLE7zansTAqBnsrbwyzgj/Iu0kaglAsA8k3nGDHu9AmeGOQI3uH6C+ojz3DO9AA==}
@@ -3282,10 +3279,6 @@ packages:
   is-weakset@2.0.4:
     resolution: {integrity: sha512-mfcwb6IzQyOKTs84CQMrOwW4gQcaTOAWJ0zzJCl2WSPDrWk/OzDaImWFH3djXhb24g4eudZfLRozAvPGw4d9hQ==}
     engines: {node: '>= 0.4'}
-
-  is-what@5.5.0:
-    resolution: {integrity: sha512-oG7cgbmg5kLYae2N5IVd3jm2s+vldjxJzK1pcu9LfpGuQ93MQSzo0okvRna+7y5ifrD+20FE8FvjusyGaz14fw==}
-    engines: {node: '>=18'}
 
   isarray@1.0.0:
     resolution: {integrity: sha512-VLghIWNM6ELQzo7zwmcg0NmTVyWKYjvIeM83yjp0wRDTmUnrM678fQbcKBo6n2CJEF0szoG//ytg+TKla89ALQ==}
@@ -3754,6 +3747,9 @@ packages:
   process-warning@5.0.0:
     resolution: {integrity: sha512-a39t9ApHNx2L4+HBnQKqxxHNs1r7KF+Intd8Q/g1bUh6q0WIp9voPXJ/x0j+ZL45KF1pJd9+q2jLIRMfvEshkA==}
 
+  process-warning@5.1.1:
+    resolution: {integrity: sha512-oCkNVj4OKnKEcocVBcDfiIugN1/cE6rgfT3nCtzeqZPA8+rIxMaQ0xXzIkGP8Gj2qUaP1UR7uhJ1VD8lUCpzCg==}
+
   process@0.11.10:
     resolution: {integrity: sha512-cdGef/drWFoydD1JsMzuFf8100nZl+GT+yacc2bEced5f9Rjk4z+WtFUTBu9PhOi9j/jfmBPu0mMEY4wIdAF8A==}
     engines: {node: '>= 0.6.0'}
@@ -4058,8 +4054,8 @@ packages:
   stylis@4.4.0:
     resolution: {integrity: sha512-5Z9ZpRzfuH6l/UAvCPAPUo3665Nk2wLaZU3x+TLHKVzIz33+sbJqbtrYoC3KD4/uVOr2Zp+L0LySezP9OHV9yA==}
 
-  superjson@2.2.6:
-    resolution: {integrity: sha512-H+ue8Zo4vJmV2nRjpx86P35lzwDT3nItnIsocgumgr0hHMQ+ZGq5vrERg9kJBo5AWGmxZDhzDo+WVIJqkB0cGA==}
+  superjson@2.2.7:
+    resolution: {integrity: sha512-QK/H+tosbovdRvIuGqcWn8g3IxPZY7B8ZPowCAmWsV8bPvCk+bGMlZt90C4AxZjnzMO2WBRDacr1+0i1AOy/5g==}
     engines: {node: '>=16'}
 
   supports-color@7.2.0:
@@ -4630,14 +4626,14 @@ snapshots:
       package-manager-detector: 1.6.0
       tinyexec: 1.2.2
 
-  '@apollo/client@4.3.6(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.0))(graphql@17.1.0)(rxjs@7.8.2)':
+  '@apollo/client@4.3.8(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.0))(graphql@17.1.0)(rxjs@7.8.2)':
     dependencies:
       '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
       '@wry/caches': 1.0.1
       '@wry/equality': 0.5.7
       '@wry/trie': 0.5.0
       graphql: 17.1.0
-      graphql-tag: 2.12.6(graphql@17.1.0)
+      graphql-tag: 2.12.7(graphql@17.1.0)
       optimism: 0.18.1
       rxjs: 7.8.2
       tslib: 2.9.1
@@ -5067,44 +5063,43 @@ snapshots:
     dependencies:
       '@effect/platform': 0.97.2(effect@3.22.5)
       effect: 3.22.5
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@midnightntwrk/ledger-v8@8.1.3': {}
 
   '@midnightntwrk/ledger-v9@1.0.2': {}
 
-  '@midnightntwrk/midnight-js-contracts@5.0.1':
+  '@midnightntwrk/midnight-js-contracts@5.0.3':
     dependencies:
-      '@midnightntwrk/midnight-js-protocol': 5.0.1
-      '@midnightntwrk/midnight-js-types': 5.0.1
-      '@midnightntwrk/midnight-js-utils': 5.0.1
+      '@midnightntwrk/midnight-js-protocol': 5.0.3
+      '@midnightntwrk/midnight-js-types': 5.0.3
+      '@midnightntwrk/midnight-js-utils': 5.0.3
       effect: 3.22.5
 
-  '@midnightntwrk/midnight-js-fetch-zk-config-provider@5.0.1':
+  '@midnightntwrk/midnight-js-fetch-zk-config-provider@5.0.3':
     dependencies:
-      '@midnightntwrk/midnight-js-types': 5.0.1
-      '@midnightntwrk/midnight-js-utils': 5.0.1
+      '@midnightntwrk/midnight-js-types': 5.0.3
+      '@midnightntwrk/midnight-js-utils': 5.0.3
       cross-fetch: 4.1.0
     transitivePeerDependencies:
       - encoding
 
-  '@midnightntwrk/midnight-js-http-client-proof-provider@5.0.1':
+  '@midnightntwrk/midnight-js-http-client-proof-provider@5.0.3':
     dependencies:
-      '@midnightntwrk/midnight-js-protocol': 5.0.1
-      '@midnightntwrk/midnight-js-types': 5.0.1
-      '@midnightntwrk/midnight-js-utils': 5.0.1
+      '@midnightntwrk/midnight-js-protocol': 5.0.3
+      '@midnightntwrk/midnight-js-types': 5.0.3
+      '@midnightntwrk/midnight-js-utils': 5.0.3
       cross-fetch: 4.1.0
-      fetch-retry: 6.0.0
     transitivePeerDependencies:
       - encoding
 
-  '@midnightntwrk/midnight-js-indexer-public-data-provider@5.0.1':
+  '@midnightntwrk/midnight-js-indexer-public-data-provider@5.0.3':
     dependencies:
-      '@apollo/client': 4.3.6(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.0))(graphql@17.1.0)(rxjs@7.8.2)
+      '@apollo/client': 4.3.8(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.0))(graphql@17.1.0)(rxjs@7.8.2)
       '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
-      '@midnightntwrk/midnight-js-protocol': 5.0.1
-      '@midnightntwrk/midnight-js-types': 5.0.1
-      '@midnightntwrk/midnight-js-utils': 5.0.1
+      '@midnightntwrk/midnight-js-protocol': 5.0.3
+      '@midnightntwrk/midnight-js-types': 5.0.3
+      '@midnightntwrk/midnight-js-utils': 5.0.3
       buffer: 6.0.3
       cross-fetch: 4.1.0
       graphql: 17.1.0
@@ -5122,25 +5117,25 @@ snapshots:
       - subscriptions-transport-ws
       - utf-8-validate
 
-  '@midnightntwrk/midnight-js-level-private-state-provider@5.0.1':
+  '@midnightntwrk/midnight-js-level-private-state-provider@5.0.3':
     dependencies:
-      '@midnightntwrk/midnight-js-protocol': 5.0.1
-      '@midnightntwrk/midnight-js-types': 5.0.1
-      '@midnightntwrk/midnight-js-utils': 5.0.1
+      '@midnightntwrk/midnight-js-protocol': 5.0.3
+      '@midnightntwrk/midnight-js-types': 5.0.3
+      '@midnightntwrk/midnight-js-utils': 5.0.3
       '@noble/ciphers': 2.4.0
       '@noble/hashes': 2.4.0
       abstract-level: 3.1.1
       buffer: 6.0.3
       level: 10.0.0
-      superjson: 2.2.6
+      superjson: 2.2.7
 
-  '@midnightntwrk/midnight-js-node-zk-config-provider@5.0.1':
+  '@midnightntwrk/midnight-js-node-zk-config-provider@5.0.3':
     dependencies:
-      '@midnightntwrk/midnight-js-protocol': 5.0.1
-      '@midnightntwrk/midnight-js-types': 5.0.1
-      '@midnightntwrk/midnight-js-utils': 5.0.1
+      '@midnightntwrk/midnight-js-protocol': 5.0.3
+      '@midnightntwrk/midnight-js-types': 5.0.3
+      '@midnightntwrk/midnight-js-utils': 5.0.3
 
-  '@midnightntwrk/midnight-js-protocol@5.0.1':
+  '@midnightntwrk/midnight-js-protocol@5.0.3':
     dependencies:
       '@midnight-ntwrk/compact-js': 3.0.2
       '@midnight-ntwrk/compact-runtime': 0.21.0
@@ -5152,17 +5147,17 @@ snapshots:
       compact-runtime-ledger8: '@midnight-ntwrk/compact-runtime@0.16.0'
       effect: 3.22.5
 
-  '@midnightntwrk/midnight-js-types@5.0.1':
+  '@midnightntwrk/midnight-js-types@5.0.3':
     dependencies:
-      '@midnightntwrk/midnight-js-protocol': 5.0.1
+      '@midnightntwrk/midnight-js-protocol': 5.0.3
       effect: 3.22.5
       pino: 10.4.0
       rxjs: 7.8.2
 
-  '@midnightntwrk/midnight-js-utils@5.0.1':
+  '@midnightntwrk/midnight-js-utils@5.0.3':
     dependencies:
-      '@midnightntwrk/midnight-js-protocol': 5.0.1
-      '@midnightntwrk/midnight-js-types': 5.0.1
+      '@midnightntwrk/midnight-js-protocol': 5.0.3
+      '@midnightntwrk/midnight-js-types': 5.0.3
       '@midnightntwrk/wallet-sdk-address-format': 4.0.1
       '@noble/hashes': 2.4.0
 
@@ -6452,7 +6447,7 @@ snapshots:
       mitt: 3.0.1
       perfect-debounce: 1.0.0
       speakingurl: 14.0.1
-      superjson: 2.2.6
+      superjson: 2.2.7
 
   '@vue/devtools-shared@7.7.9':
     dependencies:
@@ -6838,9 +6833,7 @@ snapshots:
 
   convert-source-map@2.0.0: {}
 
-  copy-anything@4.0.5:
-    dependencies:
-      is-what: 5.5.0
+  copy-anything@4.1.5: {}
 
   core-util-is@1.0.3: {}
 
@@ -7518,8 +7511,6 @@ snapshots:
       node-domexception: 1.0.0
       web-streams-polyfill: 3.3.3
 
-  fetch-retry@6.0.0: {}
-
   fflate@0.8.3: {}
 
   file-entry-cache@8.0.0:
@@ -7629,7 +7620,7 @@ snapshots:
     dependencies:
       graphql: 17.1.0
 
-  graphql-tag@2.12.6(graphql@17.1.0):
+  graphql-tag@2.12.7(graphql@17.1.0):
     dependencies:
       graphql: 17.1.0
       tslib: 2.9.1
@@ -7838,8 +7829,6 @@ snapshots:
     dependencies:
       call-bound: 1.0.4
       get-intrinsic: 1.3.0
-
-  is-what@5.5.0: {}
 
   isarray@1.0.0: {}
 
@@ -8288,7 +8277,7 @@ snapshots:
       on-exit-leak-free: 2.1.2
       pino-abstract-transport: 3.0.0
       pino-std-serializers: 7.1.0
-      process-warning: 5.0.0
+      process-warning: 5.1.1
       quick-format-unescaped: 4.0.4
       real-require: 1.0.0
       safe-stable-stringify: 2.5.0
@@ -8339,6 +8328,8 @@ snapshots:
   process-nextick-args@2.0.1: {}
 
   process-warning@5.0.0: {}
+
+  process-warning@5.1.1: {}
 
   process@0.11.10: {}
 
@@ -8736,9 +8727,9 @@ snapshots:
 
   stylis@4.4.0: {}
 
-  superjson@2.2.6:
+  superjson@2.2.7:
     dependencies:
-      copy-anything: 4.0.5
+      copy-anything: 4.1.5
 
   supports-color@7.2.0:
     dependencies:
