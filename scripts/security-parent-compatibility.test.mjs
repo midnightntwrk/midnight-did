@@ -43,27 +43,25 @@ test("coordinated parent versions and unchanged legacy matcher lines", () => {
   assert.equal(version(utilsRequire, "glob"), "14.0.6");
   assert.equal(
     version(createRequire(utilsRequire.resolve("glob")), "minimatch"),
-    "11.0.5",
+    "11.0.8",
   );
-  assert.equal(version(typedocRequire, "minimatch"), "11.0.1");
+  assert.equal(version(typedocRequire, "minimatch"), "11.0.8");
   const parserRequire = createRequire(
     require.resolve("@typescript-eslint/parser"),
   );
   const estreeRequire = createRequire(
     parserRequire.resolve("@typescript-eslint/typescript-estree"),
   );
-  const estreeMatcher = version(estreeRequire, "minimatch");
-  assert.match(estreeMatcher, /^11\.\d+\.\d+$/u);
-  assert.notEqual(estreeMatcher, "11.0.0");
+  assert.equal(version(estreeRequire, "minimatch"), "11.0.8");
   const { load } = require("js-yaml");
   const lock = load(readFileSync(join(root, "pnpm-lock.yaml"), "utf8"));
   const legacyMatcherKeys = Object.keys(lock.packages).filter(
     (key) => key.startsWith("minimatch@") && !key.startsWith("minimatch@11."),
   );
-  assert.deepEqual(
-    legacyMatcherKeys.sort(),
-    ["minimatch@3.1.5", "minimatch@5.1.9"],
-  );
+  assert.deepEqual(legacyMatcherKeys.sort(), [
+    "minimatch@3.1.5",
+    "minimatch@5.1.9",
+  ]);
   assert.ok(!lock.packages["glob@10.5.0"]);
 });
 
