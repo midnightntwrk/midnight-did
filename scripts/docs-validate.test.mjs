@@ -280,16 +280,23 @@ test("validateConformanceClaim rejects the legacy CCG and unqualified wording", 
       ),
     );
 
-    await writeFile(
-      resolve(root, "w3c-spec", "midnight-method.md"),
-      "Version 0.6 conforms to [W3C Decentralized Identifiers (DID) v1.0 Recommendation](https://www.w3.org/TR/2022/REC-did-core-20220719/).\n",
-    );
-    const rephrasedFailures = await validateConformanceClaim(root);
-    assert.ok(
-      rephrasedFailures.some(({ message }) =>
-        message.includes("unqualified DID Core conformance claim is forbidden"),
-      ),
-    );
+    for (const claim of [
+      "Version 0.6 conforms to [W3C Decentralized Identifiers (DID) v1.0 Recommendation](https://www.w3.org/TR/2022/REC-did-core-20220719/).",
+      "Midnight DID is generated in conformity with [W3C-DID].",
+    ]) {
+      await writeFile(
+        resolve(root, "w3c-spec", "midnight-method.md"),
+        claim + "\n",
+      );
+      const rephrasedFailures = await validateConformanceClaim(root);
+      assert.ok(
+        rephrasedFailures.some(({ message }) =>
+          message.includes(
+            "unqualified DID Core conformance claim is forbidden",
+          ),
+        ),
+      );
+    }
 
     await writeFile(
       resolve(root, "w3c-spec", "midnight-method.md"),
@@ -490,23 +497,42 @@ test("validateReleaseDocExamples accepts the published source baseline and badge
   }
 });
 
-test("0.6 adoption guidance preserves consumer release boundaries", async () => {
-  const [guide, quickstart, packagesIndex, vitepressConfig] = await Promise.all(
-    [
-      readFile(resolve("docs-site/guide/migrating-to-0.6.md"), "utf8"),
-      readFile(resolve("docs-site/guide/quickstart.md"), "utf8"),
-      readFile(resolve("docs-site/packages/index.md"), "utf8"),
-      readFile(resolve("docs-site/.vitepress/config.ts"), "utf8"),
-    ],
+test("Ledger 9 consumer entry points use the 1.0 installation guide", async () => {
+  const [quickstart, packagesIndex, migrationGuide] = await Promise.all([
+    readFile(resolve("docs-site/guide/quickstart.md"), "utf8"),
+    readFile(resolve("docs-site/packages/index.md"), "utf8"),
+    readFile(resolve("docs-site/guide/migrating-to-1.0.md"), "utf8"),
+  ]);
+  const installRoute =
+    "/guide/migrating-to-1.0#install-the-packages-and-matching-zk-bundle";
+
+  for (const entryPoint of [quickstart, packagesIndex]) {
+    assert.ok(entryPoint.includes(`](${installRoute})`));
+  }
+  assert.match(migrationGuide, /pnpm add --save-exact/u);
+  for (const name of [
+    "midnight-did",
+    "midnight-did-api",
+    "midnight-did-contract",
+    "midnight-did-domain",
+    "midnight-did-jubjub-schnorr",
+  ]) {
+    assert.ok(migrationGuide.includes(`"@midnightntwrk/${name}@$DID_VERSION"`));
+  }
+  assert.ok(
+    migrationGuide.includes(
+      'import { downloadMidnightDidGithubReleaseZkArtifacts } from "@midnightntwrk/midnight-did-api";',
+    ),
   );
+});
+
+test("0.6 adoption guidance preserves consumer release boundaries", async () => {
+  const [guide, vitepressConfig] = await Promise.all([
+    readFile(resolve("docs-site/guide/migrating-to-0.6.md"), "utf8"),
+    readFile(resolve("docs-site/.vitepress/config.ts"), "utf8"),
+  ]);
   const adoptionRoute = "/guide/migrating-to-0.6";
 
-  assert.ok(
-    quickstart.includes(`[Adopt and migrate to\n0.6](${adoptionRoute})`),
-  );
-  assert.ok(
-    packagesIndex.includes(`[Adopt and migrate to\n0.6](${adoptionRoute})`),
-  );
   assert.ok(
     vitepressConfig.includes(
       `{ text: "Migrate to 0.6", link: "${adoptionRoute}" }`,
