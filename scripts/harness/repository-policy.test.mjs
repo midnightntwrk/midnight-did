@@ -1385,6 +1385,7 @@ test("pnpm supply-chain policy stays strict with only reviewed exact-version exc
   assert.deepEqual(workspace.minimumReleaseAgeExclude, [
     "@midnightntwrk/wallet-sdk-address-format@4.0.0",
     "@midnightntwrk/zkir-v2@2.2.0",
+    "cross-spawn@7.1.2",
     "brace-expansion@5.0.8",
     "mermaid@11.16.1",
     "pnpm@10.34.4",
