@@ -14,12 +14,17 @@ cleanup() {
 }
 trap cleanup EXIT
 
-curl --fail --silent --show-error --location \
-  "${download_root}/${asset_name}" \
-  --output "${work_dir}/${asset_name}"
-curl --fail --silent --show-error --location \
-  "${download_root}/oras_${oras_version}_checksums.txt" \
-  --output "${work_dir}/checksums.txt"
+download() {
+  # GitHub release assets can temporarily return HTTP 618, which curl's
+  # default retry policy does not cover.
+  curl --fail --silent --show-error --location \
+    --connect-timeout 15 --max-time 90 \
+    --retry 4 --retry-all-errors --retry-max-time 300 \
+    "${download_root}/$1" --output "${work_dir}/$2"
+}
+
+download "${asset_name}" "${asset_name}"
+download "oras_${oras_version}_checksums.txt" checksums.txt
 
 (
   cd "${work_dir}"
