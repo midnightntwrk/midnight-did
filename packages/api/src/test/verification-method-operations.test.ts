@@ -793,6 +793,27 @@ describe("verification method operations", () => {
     ).not.toHaveBeenCalled();
   });
 
+  it("rejects an unusable stored Jubjub key without submitting a call", async () => {
+    const ledgerState = stateWithMethod("#key-1");
+    ledgerState.schnorrJubjubVerificationMethods.lookup = () => ({
+      publicKey: { x: 0n, y: 1n },
+    });
+    mocks.requireDeployedMidnightDIDLedgerState.mockResolvedValue(ledgerState);
+
+    await expect(
+      verifySchnorrJubjubDigestSignature(
+        didContract,
+        providers,
+        "#key-1",
+        [1n, 2n, 3n, 4n],
+        { announcement: jubjubPoint, response: 7n },
+      ),
+    ).rejects.toThrow(/Invalid on-ledger SchnorrJubjub public key/);
+    expect(
+      didContract.callTx.verifySchnorrJubjubDigestSignature,
+    ).not.toHaveBeenCalled();
+  });
+
   it("rejects malformed signatures before submitting a call", async () => {
     mocks.requireDeployedMidnightDIDLedgerState.mockResolvedValue(
       stateWithMethod("#key-1"),
