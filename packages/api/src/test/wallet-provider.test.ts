@@ -143,15 +143,13 @@ describe("wallet and midnight provider wiring", () => {
 
   it("rejects pre-v9 wallet protocol before signing or submitting", async () => {
     const { ctx, wallet, unshieldedKeystore } = makeWalletContext();
-    const provider = await createWalletAndMidnightProvider(ctx);
-    Object.defineProperty(wallet.state, "mock", { value: wallet.state.mock });
     const v9 = {
       era: "v9",
       stage: "Finalized",
       serialize: () => new Uint8Array([1]),
     };
-    // The provider captured the synced state at construction; use a separate
-    // context whose synced state reports an old protocol version.
+    // The provider captures synced state at construction, so supply the old
+    // protocol version in the context before creating it.
     const oldCtx = {
       ...ctx,
       wallet: {
