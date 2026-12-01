@@ -1,22 +1,49 @@
 # Migrating to 1.0
 
-> **Local migration candidate.** This document records the approved
-> Ledger9-only policy, the required replacement-deployment procedure, and local
-> Ledger9 integration evidence. The candidate is **not published** and is not a
-> 1.0 release claim; see the compatibility matrix for the current candidate
-> status and retained historical baselines.
+Midnight DID 1.0 targets **Ledger 9** and the Midnight JS 5 family. Existing
+Ledger 8 DIDs require a replacement deployment under a new DID.
 
-Midnight DID 1.0 targets **midnight-ledger v9** and the Midnight JS 5 family. It is
-a toolchain and runtime migration, not a transparent contract upgrade.
+## Install the packages and matching ZK bundle
 
-This release is Ledger9-only. It does not retain a dual-era API or an
-original-artifact operating path for Ledger8 DIDs.
+Choose a published 1.0 version from the [compatibility matrix](./compatibility.md).
+In your consumer project, [configure the SDK resolution](#temporary-sdk-resolution-for-consumer-applications)
+before installing. Set `DID_VERSION` to the chosen version and use it for all
+DID packages and the ZK bundle.
+
+```bash
+: "${DID_VERSION:?Set DID_VERSION to a published 1.0 version}"
+pnpm add --save-exact "@midnightntwrk/midnight-did-api@$DID_VERSION" \
+  "@midnightntwrk/midnight-did-domain@$DID_VERSION" \
+  "@midnightntwrk/midnight-did@$DID_VERSION" \
+  "@midnightntwrk/midnight-did-jubjub-schnorr@$DID_VERSION" \
+  "@midnightntwrk/midnight-did-contract@$DID_VERSION"
+```
+
+To prepare the ZK bundle, run the bootstrap in a separate process:
+
+```bash
+zk_config_path="$(
+  DID_VERSION="$DID_VERSION" node --input-type=module <<'EOF'
+import { downloadMidnightDidGithubReleaseZkArtifacts } from "@midnightntwrk/midnight-did-api";
+
+const version = process.env.DID_VERSION;
+const bundle = await downloadMidnightDidGithubReleaseZkArtifacts({
+  version,
+  outputDir: `.midnight-did-zk/${version}`,
+});
+console.log(bundle.zkConfigPath);
+EOF
+)" && export MIDNIGHT_DID_ZK_CONFIG_PATH="$zk_config_path"
+```
+
+The helper verifies the release checksum and each circuit file. Set
+`MIDNIGHT_DID_ZK_CONFIG_PATH` before your application first imports the API.
 
 ## Compatibility cohort
 
-The repository pins one coordinated cohort. Candidate local evidence and
-retained historical baselines are recorded in the
-[compatibility matrix](./compatibility.md); the candidate remains unpublished.
+The table shows the Ledger 9 runtime cohort. The
+[compatibility matrix](./compatibility.md) records package versions, artifact
+locations, and the evidence for each version.
 
 | Component                            | 1.0 cohort                                                                  |
 | ------------------------------------ | --------------------------------------------------------------------------- |
@@ -25,7 +52,7 @@ retained historical baselines are recorded in the
 | `compact-js`                         | `3.0.2`                                                                     |
 | Ledger package                       | `@midnightntwrk/ledger-v9@1.0.2`                                            |
 | Midnight JS family                   | `5.0.1`                                                                     |
-| Wallet SDK facade family             | facade `5.0.0`, hd/shielded/unshielded/address-format `4.0.0`, dust `5.0.0` |
+| Wallet SDK facade family             | facade `5.0.1`, hd `4.0.0`, shielded/unshielded/address-format `4.0.1`, dust `5.1.0` |
 | Proof server                         | `9.0.1`                                                                     |
 | Node / indexer (standalone topology) | `2.1.101` / `4.4.101`                                                       |
 
