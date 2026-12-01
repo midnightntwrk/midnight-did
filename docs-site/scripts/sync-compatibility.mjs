@@ -344,15 +344,21 @@ const isCandidate = (baseline) =>
   typeof baseline.status === "string" &&
   baseline.status.startsWith("Candidate");
 
-const coordinatedPackages = (baseline) =>
-  packageWorkspaces
-    .map(([, name]) => {
-      const version = isCandidate(baseline)
-        ? `source ${baseline.sourceManifestVersion}`
-        : baseline.version;
-      return `\`${baseline.packageScope}/${name}@${version}\``;
-    })
+const coordinatedPackages = (baseline) => {
+  const { packageScope } = baseline;
+  if (
+    typeof packageScope !== "string" ||
+    !/^@[a-z0-9][a-z0-9._-]*$/u.test(packageScope)
+  ) {
+    throw new Error(`Invalid npm package scope for baseline ${baseline.version}`);
+  }
+  const version = isCandidate(baseline)
+    ? `source ${baseline.sourceManifestVersion}`
+    : baseline.version;
+  return packageWorkspaces
+    .map(([, name]) => `\`${packageScope}/${name}@${version}\``)
     .join("<br>");
+};
 
 const walletSdkCell = ({ walletSdk, walletSdkScope = "@midnight-ntwrk" }) =>
   Object.entries(walletSdk)

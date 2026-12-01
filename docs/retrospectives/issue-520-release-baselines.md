@@ -17,3 +17,7 @@ The planned stable 1.0.0 row continues to check the current workspace pins.
 Record the final 1.0.0 tag, package and ZK evidence in the matrix after stable
 publication and readback. Track promotion in
 [PR #543](https://github.com/midnightntwrk/midnight-did/pull/543).
+
+The draft gate caught a gap for later historical and prerelease rows. A
+missing or malformed npm package scope now stops generation, with regression
+coverage on a historical release and RC3.

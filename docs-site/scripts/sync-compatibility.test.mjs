@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import {
   assertCurrentBaselineMatchesEvidence,
   buildCompatibilityPage,
+  generateCompatibilityMarkdown,
   loadCompatibilityBaselines,
   readCurrentCompatibilityEvidence,
 } from "./sync-compatibility.mjs";
@@ -308,6 +309,27 @@ test("generated compatibility page records status semantics and 0.5 manifest cav
   assert.match(content, /Local Node runtime evidence/u);
   assert.match(content, /24\.18\.1.*local/u);
   assert.match(content, /Not retained/u);
+});
+
+test("rejects missing and malformed scopes in historical and prerelease rows", async () => {
+  const source = await loadCompatibilityBaselines();
+  for (const version of ["0.6.0", "1.0.0-rc3"]) {
+    for (const packageScope of [
+      undefined,
+      null,
+      "",
+      "midnightntwrk",
+      "@midnightntwrk/extra",
+    ]) {
+      const baselines = source.baselines.map((baseline) =>
+        baseline.version === version ? { ...baseline, packageScope } : baseline,
+      );
+      assert.throws(
+        () => generateCompatibilityMarkdown(baselines, source.currentRelease),
+        { message: `Invalid npm package scope for baseline ${version}` },
+      );
+    }
+  }
 });
 
 test("committed compatibility page matches generated repository evidence", async () => {
