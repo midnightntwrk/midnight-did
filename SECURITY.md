@@ -83,6 +83,13 @@ resolvers or consumers. Production clients should use the SDK validation path an
 should treat malformed on-ledger DID state as a security-relevant interoperability
 failure.
 
+### Jubjub key and signature validation
+
+Enrollment and authorization require usable Jubjub points in the prime-order
+subgroup for public keys and Schnorr announcements. The TypeScript and Compact
+verifiers enforce the same canonical response range. Use the matched package
+and verifier artifacts for these checks.
+
 ### ZK artifact supply chain
 
 ZK prover, verifier, and ZKIR artifacts are part of the release supply chain.

@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { jubjubPoint } from "./jubjub-fixture.js";
+
 type ContractModule = typeof import("@midnightntwrk/midnight-did-contract");
 
 vi.mock("@midnightntwrk/midnight-did-contract", () => {
@@ -64,6 +66,8 @@ describe("MidnightDIDResolver", () => {
     ledgerState = {
       id: { bytes: new Uint8Array(32).fill(0xaa) },
       version: 1n,
+      controllerPublicKey: jubjubPoint,
+      recoveryAuthorityPublicKey: jubjubPoint,
       active: true,
       created: 1n,
       updated: 2n,

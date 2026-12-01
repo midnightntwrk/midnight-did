@@ -1007,6 +1007,17 @@ Ledger normalization note:
 - `addSchnorrJubjubVerificationMethod` and `updateSchnorrJubjubVerificationMethod` call the contract's `setSchnorrJubjubVerificationMethod` circuit and store the entry in `schnorrJubjubVerificationMethods`, avoiding duplicate opaque/native Jubjub key storage.
 - `verifySchnorrJubjubDigestSignature` verifies SchnorrJubjub signatures by method id. It looks up the native public key in `schnorrJubjubVerificationMethods`, so the verification proof is tied to the current ledger state.
 
+A Jubjub public key used for controller authorization, recovery, or a
+verification method MUST be an on-curve, non-identity point in the prime-order
+subgroup. These requirements also apply to Schnorr announcement points.
+A Schnorr response MUST be a scalar in the range from zero (inclusive) to the
+Jubjub subgroup order (exclusive). The 96-byte signature encoding uses three
+32-byte unsigned big-endian values for announcement `x`, announcement `y`,
+and response. Verifiers MUST reject non-canonical responses before use.
+The JWK coordinate encoding and MOD1 wire encoding retain their existing
+formats. A resolver MUST fail DID Document construction if a verification
+method contains an invalid Jubjub point.
+
 Example (SchnorrJubjub):
 ```typescript
 await addSchnorrJubjubVerificationMethod(didContract, providers, {
@@ -1446,8 +1457,8 @@ A simple example of a Midnight DID Document is as follows:
       "publicKeyJwk": {
         "kty": "EC",
         "crv": "Jubjub",
-        "x": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACo",
-        "y": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFQ"
+        "x": "PqXEZzoSHKNe037jsXL17gQxXGV_vjdfUS3-oxjVb-U",
+        "y": "VxN7g-pu209499MNP2Fss7mqbo5AgIQTwQzqONUMVcs"
       }
     }
   ],

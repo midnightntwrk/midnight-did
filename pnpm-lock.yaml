@@ -197,6 +197,9 @@ importers:
       '@midnightntwrk/midnight-did-domain':
         specifier: workspace:*
         version: link:../domain
+      '@midnightntwrk/midnight-did-jubjub-schnorr':
+        specifier: workspace:*
+        version: link:../jubjub-schnorr
       '@midnightntwrk/midnight-js-contracts':
         specifier: 5.0.1
         version: 5.0.1
@@ -261,9 +264,6 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
-      '@midnightntwrk/midnight-did-jubjub-schnorr':
-        specifier: workspace:*
-        version: link:../jubjub-schnorr
       '@vitest/coverage-v8':
         specifier: 4.1.12
         version: 4.1.12(vitest@4.1.12)
@@ -298,6 +298,9 @@ importers:
       '@midnightntwrk/midnight-did-domain':
         specifier: workspace:*
         version: link:../domain
+      '@midnightntwrk/midnight-did-jubjub-schnorr':
+        specifier: workspace:*
+        version: link:../jubjub-schnorr
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -320,6 +323,9 @@ importers:
       '@midnight-ntwrk/compact-runtime':
         specifier: 0.21.0
         version: 0.21.0
+      '@midnightntwrk/midnight-did-jubjub-schnorr':
+        specifier: workspace:*
+        version: link:../jubjub-schnorr
       '@noble/hashes':
         specifier: ^2.2.0
         version: 2.4.0

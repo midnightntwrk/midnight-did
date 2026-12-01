@@ -237,6 +237,14 @@ that a topology is compatible; only the integration run is.
 - Assuming that a recompiled 1.0 artifact set fits a contract deployed with
   earlier verifier keys.
 
+## Deployments created with earlier 1.0 candidates
+
+The Jubjub validation update changes the DID verifier keys. For a DID deployed
+with earlier 1.0 candidate artifacts, use the matching packages and ZK bundle
+when inspecting the previous deployment. Deploy with the updated package and
+artifact set to use the new validation rules. The supported replacement
+procedure above creates a new DID.
+
 ## Rollback
 
 There is no in-place rollback. Keep the previous release's package/artifact set

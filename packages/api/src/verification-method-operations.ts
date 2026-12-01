@@ -3,6 +3,10 @@ import {
   VerificationMethod,
   VerificationMethodRelationType,
 } from "@midnightntwrk/midnight-did-domain";
+import {
+  isCanonicalJubjubResponse,
+  isUsableJubjubPoint,
+} from "@midnightntwrk/midnight-did-jubjub-schnorr";
 import { type Ledger9FinalizedCallTxPublicData } from "@midnightntwrk/midnight-js-contracts";
 
 import { registeredContractProviders } from "./contract-provider-registry.js";
@@ -415,8 +419,19 @@ export const verifySchnorrJubjubDigestSignature: VerifySchnorrJubjubDigestSignat
         identifier,
         "schnorrJubjub",
       );
+      const method =
+        didState.schnorrJubjubVerificationMethods.lookup(normalizedMethodId);
+      if (!isUsableJubjubPoint(method.publicKey)) {
+        throw new Error("Invalid on-ledger SchnorrJubjub public key");
+      }
     } else {
       normalizedMethodId = identifier.legacy ?? identifier.canonical;
+    }
+    if (!isUsableJubjubPoint(signature.announcement)) {
+      throw new Error("Invalid Jubjub Schnorr announcement point");
+    }
+    if (!isCanonicalJubjubResponse(signature.response)) {
+      throw new Error("Non-canonical Jubjub Schnorr response");
     }
     const result = await didContract.callTx.verifySchnorrJubjubDigestSignature(
       normalizedMethodId,

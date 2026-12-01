@@ -17,6 +17,7 @@ import { Buffer } from "node:buffer";
 
 import {
   deriveJubjubPublicKeyFromSeed,
+  JUBJUB_ORDER,
   payloadToJubjubDigest,
   pureCircuits as schnorrPureCircuits,
   signJubjubPayloadFromSeed,
@@ -139,6 +140,56 @@ describe("DID smart contract", () => {
         ]
       })
     ).rejects.toThrow(/New controller key matches recovery authority key/);
+  });
+
+  it("rejects invalid controller, recovery, and native method points", async () => {
+    const identity = { x: 0n, y: 1n };
+    for (const witness of [
+      "localControllerPublicKey",
+      "localRecoveryAuthorityPublicKey"
+    ] as const) {
+      await expect(
+        DIDSimulator.create({
+          ...witnesses,
+          [witness]: ({
+            privateState
+          }: Parameters<typeof witnesses.localControllerPublicKey>[0]) => [
+            privateState,
+            identity
+          ]
+        })
+      ).rejects.toThrow(/must not be the identity/);
+    }
+
+    const simulator = await DIDSimulator.create();
+    await expect(simulator.rotateControllerPublicKey(identity)).rejects.toThrow(
+      /must not be the identity/
+    );
+    await expect(
+      simulator.addSchnorrJubjubVerificationMethod({
+        id: "#invalid",
+        publicKey: identity
+      })
+    ).rejects.toThrow(/must not be the identity/);
+    expect(simulator.getLedger().version).toBe(0n);
+  });
+
+  it("rejects a non-canonical Schnorr response before mutating state", async () => {
+    const simulator = await DIDSimulator.create();
+    const [signature, version] =
+      simulator.controllerAuthorizationForAddAlsoKnownAs(
+        "did:example:canonical-response"
+      );
+    await expect(
+      simulator.contract.impureCircuits.setAlsoKnownAs(
+        simulator.circuitContext,
+        "did:example:canonical-response",
+        SetMutation.Insert,
+        { ...signature, response: JUBJUB_ORDER },
+        version
+      )
+    ).rejects.toThrow(/Non-canonical Jubjub Schnorr response/);
+    expect(simulator.getLedger().version).toBe(0n);
   });
 
   it("rejects constructor private state without a recovery authority secret", async () => {

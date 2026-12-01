@@ -5,6 +5,7 @@
 import { Buffer } from "node:buffer";
 import { readFile } from "node:fs/promises";
 
+import { FIELD_MODULUS, MAX_FIELD } from "@midnight-ntwrk/compact-runtime";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -13,8 +14,12 @@ import {
   deriveJubjubPublicKey,
   deriveJubjubPublicKeyFromSeed,
   encodeJubjubSignature,
+  isCanonicalJubjubResponse,
+  isUsableJubjubPoint,
+  JUBJUB_ORDER,
   JUBJUB_SIGNATURE_LENGTH_BYTES,
   payloadToJubjubDigest,
+  pureCircuits,
   signJubjubDigest,
   signJubjubPayloadFromSeed,
   verifyJubjubPayload,
@@ -110,6 +115,62 @@ describe("jubjub-schnorr", () => {
     );
 
     expect(challenge1).toEqual(challenge2);
+  });
+
+  it("rejects malformed, identity and non-prime-subgroup points at both boundaries", () => {
+    const publicKey = deriveJubjubPublicKeyFromSeed(seed);
+    const signature = signJubjubPayloadFromSeed(seed, payload);
+    const torsion = { x: 0n, y: MAX_FIELD };
+    // Adding the order-two point negates both affine coordinates.
+    const mixed = {
+      x: FIELD_MODULUS - publicKey.x,
+      y: FIELD_MODULUS - publicKey.y,
+    };
+
+    expect(isUsableJubjubPoint(publicKey)).toBe(true);
+    expect(() => pureCircuits.assertUsableJubjubPoint(publicKey)).not.toThrow();
+    for (const invalid of [
+      { x: 0n, y: 1n },
+      { x: 1n, y: 2n },
+      torsion,
+      mixed,
+    ]) {
+      expect(isUsableJubjubPoint(invalid)).toBe(false);
+      expect(() => pureCircuits.assertUsableJubjubPoint(invalid)).toThrow();
+      expect(verifyJubjubPayload(invalid, payload, signature)).toBe(false);
+      expect(
+        verifyJubjubPayload(publicKey, payload, {
+          ...signature,
+          announcement: invalid,
+        }),
+      ).toBe(false);
+    }
+    expect(() => deriveJubjubPublicKey(0n)).toThrow(/nonzero/);
+  });
+
+  it("preserves the canonical response range and rejects invalid wire responses", () => {
+    const publicKey = deriveJubjubPublicKeyFromSeed(seed);
+    const signature = signJubjubPayloadFromSeed(seed, payload);
+    expect(isCanonicalJubjubResponse(0n)).toBe(true);
+    expect(isCanonicalJubjubResponse(JUBJUB_ORDER - 1n)).toBe(true);
+    expect(isCanonicalJubjubResponse(-1n)).toBe(false);
+
+    for (const response of [JUBJUB_ORDER, MAX_FIELD]) {
+      const malformed = { ...signature, response };
+      expect(verifyJubjubPayload(publicKey, payload, malformed)).toBe(false);
+      expect(() => encodeJubjubSignature(malformed)).toThrow(/Non-canonical/);
+      const encoded = encodeJubjubSignature(signature);
+      encoded.set(
+        Buffer.from(response.toString(16).padStart(64, "0"), "hex"),
+        64,
+      );
+      expect(() => decodeJubjubSignature(encoded)).toThrow(/Non-canonical/);
+    }
+
+    const encoded = encodeJubjubSignature(signature);
+    encoded.fill(0, 0, 64);
+    encoded[63] = 1;
+    expect(() => decodeJubjubSignature(encoded)).toThrow(/announcement/);
   });
 
   it("uses runtime-agnostic noble hashes instead of node:crypto", async () => {

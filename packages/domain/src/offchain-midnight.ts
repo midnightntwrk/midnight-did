@@ -22,7 +22,7 @@ import {
   type DIDDocumentMetadata,
   KeyType,
   type PublicKeyJwk,
-  PublicKeyJwkSchema,
+  PublicKeyJwkEncodingSchema,
   RelativeURLSchema,
   type Service,
   type VerificationMethod,
@@ -82,7 +82,7 @@ export const OffchainVerificationMethodSchema = z.object({
       );
     }, "Verification method id must be a relative DID URL with a fragment"),
   ),
-  publicKeyJwk: PublicKeyJwkSchema,
+  publicKeyJwk: PublicKeyJwkEncodingSchema,
   relationships: OffchainVerificationRelationshipsSchema,
 });
 
@@ -361,7 +361,7 @@ const jwkFromKeyKind = (
   y: string,
 ): PublicKeyJwk => {
   if (keyKind === OffchainKeyKind.Jubjub) {
-    return PublicKeyJwkSchema.parse({
+    return PublicKeyJwkEncodingSchema.parse({
       kty: KeyType.EC,
       crv: CurveType.Jubjub,
       x: reverseJubjubJwkCoordinate(x, "offchain publicKeyJwk.x"),
@@ -369,7 +369,7 @@ const jwkFromKeyKind = (
     });
   }
   if (keyKind === OffchainKeyKind.P256) {
-    return PublicKeyJwkSchema.parse({
+    return PublicKeyJwkEncodingSchema.parse({
       kty: KeyType.EC,
       crv: CurveType.P256,
       x,
@@ -377,7 +377,7 @@ const jwkFromKeyKind = (
     });
   }
   if (keyKind === OffchainKeyKind.Secp256k1) {
-    return PublicKeyJwkSchema.parse({
+    return PublicKeyJwkEncodingSchema.parse({
       kty: KeyType.EC,
       crv: CurveType.Secp256k1,
       x,
@@ -385,28 +385,28 @@ const jwkFromKeyKind = (
     });
   }
   if (keyKind === OffchainKeyKind.Ed25519) {
-    return PublicKeyJwkSchema.parse({
+    return PublicKeyJwkEncodingSchema.parse({
       kty: KeyType.OKP,
       crv: CurveType.Ed25519,
       x,
     });
   }
   if (keyKind === OffchainKeyKind.X25519) {
-    return PublicKeyJwkSchema.parse({
+    return PublicKeyJwkEncodingSchema.parse({
       kty: KeyType.OKP,
       crv: CurveType.X25519,
       x,
     });
   }
   if (keyKind === OffchainKeyKind.BLS12381G1) {
-    return PublicKeyJwkSchema.parse({
+    return PublicKeyJwkEncodingSchema.parse({
       kty: KeyType.OKP,
       crv: CurveType.BLS12381G1,
       x,
     });
   }
   if (keyKind === OffchainKeyKind.BLS12381G2) {
-    return PublicKeyJwkSchema.parse({
+    return PublicKeyJwkEncodingSchema.parse({
       kty: KeyType.OKP,
       crv: CurveType.BLS12381G2,
       x,

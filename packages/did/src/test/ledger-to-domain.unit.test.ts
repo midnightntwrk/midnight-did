@@ -3,6 +3,8 @@ import { Buffer } from "node:buffer";
 // moved from domain to did package
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { jubjubCoordinates, jubjubPoint } from "./jubjub-fixture.js";
+
 type ContractModule = typeof import("@midnightntwrk/midnight-did-contract");
 
 vi.mock("@midnightntwrk/midnight-did-contract", () => {
@@ -126,6 +128,8 @@ describe("LedgerToDomain (unit, mocked managed runtime)", () => {
     stubLedger = {
       id: { bytes: idBytes },
       version: 1n,
+      controllerPublicKey: jubjubPoint,
+      recoveryAuthorityPublicKey: jubjubPoint,
       active: true,
       created: 1n,
       updated: 2n,
@@ -224,12 +228,12 @@ describe("LedgerToDomain (unit, mocked managed runtime)", () => {
   it("publicKeyJwk retains y for non-OKP keys", () => {
     const out = LedgerToDomain.publicKeyJwk({
       kty: DIDContract.KeyType.EC,
-      crv: DIDContract.CurveType.Jubjub,
+      crv: DIDContract.CurveType.P256,
       x: keyString(5),
       y: keyString(9),
     } as any);
     expect(out.kty).toBe("EC");
-    expect(out.crv).toBe("Jubjub");
+    expect(out.crv).toBe("P-256");
     expect(out.x).toBe("BQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU");
     expect(out.y).toBe("CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk");
   });
@@ -259,13 +263,12 @@ describe("LedgerToDomain (unit, mocked managed runtime)", () => {
   it("schnorrJubjubPublicKeyJwk projects native Jubjub points to canonical JWK", () => {
     const out = LedgerToDomain.schnorrJubjubPublicKeyJwk({
       id: "key-native",
-      publicKey: { x: 1n, y: 256n },
+      publicKey: jubjubPoint,
     } as any);
     expect(out).toEqual({
       kty: "EC",
       crv: "Jubjub",
-      x: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE",
-      y: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQA",
+      ...jubjubCoordinates,
     });
     expect(out.x).not.toBe("AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
     expect(out.y).not.toBe("AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
@@ -450,7 +453,7 @@ describe("LedgerToDomain (unit, mocked managed runtime)", () => {
       stubLedger[field] = makeIterable(["key-1"]);
     }
     stubLedger.schnorrJubjubVerificationMethods = makeIterablePairs([
-      ["schnorr-1", { publicKey: { x: 1n, y: 2n } }],
+      ["schnorr-1", { publicKey: jubjubPoint }],
     ]);
 
     const json = LedgerToDomain.toJSON(stubLedger) as any;
@@ -586,7 +589,7 @@ describe("LedgerToDomain (unit, mocked managed runtime)", () => {
         "key-schnorr-jubjub",
         {
           id: "key-schnorr-jubjub",
-          publicKey: { x: 1n, y: 256n },
+          publicKey: jubjubPoint,
         },
       ],
     ]);
@@ -608,13 +611,28 @@ describe("LedgerToDomain (unit, mocked managed runtime)", () => {
     expect(nativeMethod?.publicKeyJwk).toEqual({
       kty: "EC",
       crv: "Jubjub",
-      x: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE",
-      y: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQA",
+      ...jubjubCoordinates,
     });
     expect(doc.assertionMethod).toEqual([`${didSubject}#key-schnorr-jubjub`]);
   });
 
   it.each([
+    {
+      name: "unusable controller key",
+      resolutionCode: "invalidPublicKey" as const,
+      mutate: (ledger: any): void => {
+        ledger.controllerPublicKey = { x: 0n, y: 1n };
+      },
+    },
+    {
+      name: "unusable native verification method key",
+      resolutionCode: "invalidPublicKey" as const,
+      mutate: (ledger: any): void => {
+        ledger.schnorrJubjubVerificationMethods = makeIterablePairs([
+          ["#malformed-native", { publicKey: { x: 1n, y: 2n } }],
+        ]);
+      },
+    },
     {
       name: "malformed supported-profile JWK material",
       resolutionCode: "invalidPublicKey" as const,
@@ -691,7 +709,7 @@ describe("LedgerToDomain (unit, mocked managed runtime)", () => {
       resolutionCode: "notAllowedLocalDuplicateKey" as const,
       mutate: (ledger: any): void => {
         ledger.schnorrJubjubVerificationMethods = makeIterablePairs([
-          ["#key-1", { publicKey: { x: 1n, y: 256n } }],
+          ["#key-1", { publicKey: jubjubPoint }],
         ]);
       },
     },
