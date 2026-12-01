@@ -65,7 +65,7 @@ const createFixture = async () => {
   );
   await writeFile(
     resolve(root, "package.json"),
-    `${JSON.stringify({ name: "fixture-root", packageManager: "pnpm@10.34.5", type: "module", version: "1.2.3" }, null, 2)}\n`,
+    `${JSON.stringify({ name: "fixture-root", packageManager: "pnpm@10.34.9", type: "module", version: "1.2.3" }, null, 2)}\n`,
   );
   await writeFile(
     resolve(root, "packages", "contract", "package.json"),
@@ -102,7 +102,7 @@ const runConformance = (root, mutation) =>
         ...process.env,
         CONFORMANCE_FIXTURE_MUTATION: mutation,
         PATH: `${resolve(root, "bin")}${delimiter}${process.env.PATH ?? ""}`,
-        npm_config_user_agent: "pnpm/10.34.5 npm/? node/v24",
+        npm_config_user_agent: "pnpm/10.34.9 npm/? node/v24",
       },
     },
   );

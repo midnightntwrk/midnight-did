@@ -1,14 +1,10 @@
-import { DIDContract } from "@midnight-ntwrk/midnight-did-contract";
+import { DIDContract } from "@midnightntwrk/midnight-did-contract";
 import {
   createVerificationMethod,
   CurveType,
   KeyType,
   VerificationMethodType,
-} from "@midnight-ntwrk/midnight-did-domain";
-import {
-  getNetworkId,
-  setNetworkId,
-} from "@midnight-ntwrk/midnight-js-network-id";
+} from "@midnightntwrk/midnight-did-domain";
 import { afterAll, describe, expect, it } from "vitest";
 
 import { getDidSubject } from "../did-subject.js";
@@ -16,18 +12,22 @@ import {
   serviceToLedger,
   verificationMethodToLedger,
 } from "../ledger-mappers.js";
+import {
+  getCurrentNetworkId,
+  setCurrentNetworkId,
+} from "../network-context.js";
 import { type DeployedMidnightDIDContract } from "../types.js";
 
 let previousNetworkId: string | undefined;
 try {
-  previousNetworkId = getNetworkId();
+  previousNetworkId = getCurrentNetworkId();
 } catch {
   previousNetworkId = undefined;
 }
-setNetworkId("undeployed");
+setCurrentNetworkId("undeployed");
 afterAll(() => {
   if (previousNetworkId !== undefined) {
-    setNetworkId(previousNetworkId);
+    setCurrentNetworkId(previousNetworkId);
   }
 });
 

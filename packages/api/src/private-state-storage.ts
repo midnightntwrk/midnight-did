@@ -1,8 +1,8 @@
 import {
   levelPrivateStateProvider,
   type LevelPrivateStateProviderConfig,
-} from "@midnight-ntwrk/midnight-js-level-private-state-provider";
-import { toHex } from "@midnight-ntwrk/midnight-js-utils";
+} from "@midnightntwrk/midnight-js-level-private-state-provider";
+import { toHex } from "@midnightntwrk/midnight-js-utils";
 
 import { type Config, contractConfig } from "./config.js";
 import {

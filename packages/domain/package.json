@@ -1,5 +1,5 @@
 {
-  "name": "@midnight-ntwrk/midnight-did-domain",
+  "name": "@midnightntwrk/midnight-did-domain",
   "version": "0.6.0",
   "license": "Apache-2.0",
   "type": "module",
@@ -45,9 +45,9 @@
     "test:fuzz": "vitest run --config vitest.fuzz.config.ts"
   },
   "dependencies": {
-    "@midnight-ntwrk/compact-runtime": "0.16.0",
+    "@midnight-ntwrk/compact-runtime": "0.21.0",
     "@noble/hashes": "^2.2.0",
-    "zod": "^4.1.0"
+    "zod": "^4.6.6"
   },
   "files": [
     "dist/**",

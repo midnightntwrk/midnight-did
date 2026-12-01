@@ -10,9 +10,6 @@ const repoRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
 const stableSemverPattern = "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)";
 
-// Update only after the corresponding GitHub and npm release is published.
-export const latestPublishedReleaseVersion = "0.6.0";
-
 export const releaseTrainVersionFromPackageVersion = (version) => {
   const match = new RegExp(`${stableSemverPattern}(?:-.+)?$`, "u").exec(
     version ?? "",
@@ -25,22 +22,16 @@ export const releaseTrainVersionFromPackageVersion = (version) => {
   return `${match[1]}.${match[2]}.${match[3]}`;
 };
 
-export const releaseDocExamplesForVersion = (
-  packageVersion,
-  publishedReleaseVersion = latestPublishedReleaseVersion,
-) => {
+export const releaseDocExamplesForVersion = (packageVersion) => {
   const releaseTrain = releaseTrainVersionFromPackageVersion(packageVersion);
-  const publishedReleaseTrain = releaseTrainVersionFromPackageVersion(
-    publishedReleaseVersion,
-  );
   const snapshotLocalVersion = `${releaseTrain}-snapshot.local`;
   const snapshotWorkflowVersion = `${releaseTrain}-snapshot.<run>.<sha>`;
   const rcVersion = `${releaseTrain}-rc1`;
 
   return {
     releaseTrain,
-    publishedReleaseTrain,
-    latestReleaseBadge: `release-v${publishedReleaseTrain}-blue`,
+    latestReleaseBadge:
+      "[![Latest Release](https://img.shields.io/github/v/release/midnightntwrk/midnight-did?display_name=tag)](https://github.com/midnightntwrk/midnight-did/releases/latest)",
     snapshotLocalVersion,
     snapshotWorkflowVersion,
     snapshotLocalArchive: `artifacts/zk/midnight-did-zk-artifacts-${snapshotLocalVersion}.tar.gz`,
@@ -59,10 +50,7 @@ export const readRootPackageVersion = (root = repoRoot) => {
 };
 
 export const releaseDocExamplesFromRoot = (root = repoRoot) =>
-  releaseDocExamplesForVersion(
-    readRootPackageVersion(root),
-    latestPublishedReleaseVersion,
-  );
+  releaseDocExamplesForVersion(readRootPackageVersion(root));
 
 if (
   process.argv[1] &&

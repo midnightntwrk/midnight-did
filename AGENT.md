@@ -29,7 +29,7 @@ Then run repository setup from inside the Nix shell:
 
 ```bash
 pnpm install
-compact update 0.31.1
+compact update 0.36.0
 ```
 
 The Nix development shell is the expected local environment. It provides the
@@ -59,7 +59,7 @@ integration remains opt-in through the full runner.
 Full validation:
 
 ```bash
-PROOF_SERVER_IMAGE=proof-server-bootstrap:8.0.3 ./run.sh --strict
+PROOF_SERVER_IMAGE=proof-server-bootstrap:9.0.1 ./run.sh --strict
 ```
 
 Prefer the bootstrapped proof-server image for local full validation when it is
@@ -82,11 +82,11 @@ Use it to inspect Compact entry points, generated `src/managed` outputs, TypeScr
 
 | Path                      | Package                                       | Responsibility                                                                                        |
 | ------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `packages/contract`       | `@midnight-ntwrk/midnight-did-contract`       | Compact contract for on-ledger DID state and circuit rules.                                           |
-| `packages/jubjub-schnorr` | `@midnight-ntwrk/midnight-did-jubjub-schnorr` | Shared Compact/TS JubJub Schnorr transcript, digest, signature, and verification helpers.             |
-| `packages/domain`         | `@midnight-ntwrk/midnight-did-domain`         | DID document schemas, validation, canonicalization, field encoding, and method-specific domain types. |
-| `packages/did`            | `@midnight-ntwrk/midnight-did`                | Ledger-to-domain mapping, DID resolution helpers, and method-specific conversion logic.               |
-| `packages/api`            | `@midnight-ntwrk/midnight-did-api`            | Runtime orchestration for wallets, providers, contracts, network profiles, and DID operations.        |
+| `packages/contract`       | `@midnightntwrk/midnight-did-contract`       | Compact contract for on-ledger DID state and circuit rules.                                           |
+| `packages/jubjub-schnorr` | `@midnightntwrk/midnight-did-jubjub-schnorr` | Shared Compact/TS JubJub Schnorr transcript, digest, signature, and verification helpers.             |
+| `packages/domain`         | `@midnightntwrk/midnight-did-domain`         | DID document schemas, validation, canonicalization, field encoding, and method-specific domain types. |
+| `packages/did`            | `@midnightntwrk/midnight-did`                | Ledger-to-domain mapping, DID resolution helpers, and method-specific conversion logic.               |
+| `packages/api`            | `@midnightntwrk/midnight-did-api`            | Runtime orchestration for wallets, providers, contracts, network profiles, and DID operations.        |
 | `docs-site`               | `docs-site`                                   | VitePress documentation site for DID-owned packages and specifications.                               |
 
 ## Architecture Boundaries
@@ -230,12 +230,16 @@ Commit form:
 git commit -S --signoff -m "<type>: <subject>"
 ```
 
-Before pushing, verify every commit in the PR range against repository policy.
-Each human-authored commit needs a valid GitHub-verifiable GPG or SSH signature
-and a terminal `Signed-off-by` trailer. Policy-listed dependency bots retain the
-signature requirement but are exempt from the human author/trailer match. After push, run the GitHub-backed
-all-commit verifier for the exact head; latest-commit-only checks are
-insufficient.
+Before pushing, check commits you authored or rewrote for a valid
+GitHub-verifiable GPG or SSH signature and a terminal `Signed-off-by` trailer.
+GitHub branch protection enforces verified signatures and the required DCO
+status on `main` and `develop`. GitHub's web **Update branch** action generates
+its own signed merge commit and manages its merge eligibility through those
+checks.
+
+Use the local all-commit verifier to diagnose source commit signing and
+sign-off problems. Its strict terminal-trailer check can flag GitHub-generated
+branch refresh commits even when GitHub's required DCO status passes.
 
 ```bash
 git log --show-signature --pretty=fuller origin/<actual-base>..HEAD
@@ -391,11 +395,11 @@ Refresh a downstream repo or vendor directory:
 
 Packed packages:
 
-- `@midnight-ntwrk/midnight-did-api`
-- `@midnight-ntwrk/midnight-did-domain`
-- `@midnight-ntwrk/midnight-did`
-- `@midnight-ntwrk/midnight-did-jubjub-schnorr`
-- `@midnight-ntwrk/midnight-did-contract`
+- `@midnightntwrk/midnight-did-api`
+- `@midnightntwrk/midnight-did-domain`
+- `@midnightntwrk/midnight-did`
+- `@midnightntwrk/midnight-did-jubjub-schnorr`
+- `@midnightntwrk/midnight-did-contract`
 
 The five DID packages are publishable to npmjs. Keep the repository root
 package and `docs-site` private, and keep package `publishConfig.registry`
@@ -407,7 +411,7 @@ npmjs package publication uses npm Trusted Publishing (GitHub Actions OIDC)
 with npm CLI `>=11.5.1`; no npm publication secret is required. Configure one
 npmjs Trusted Publisher for each of the five packages with organization
 `midnightntwrk`, repository `midnight-did`, workflow `publish.yml`, and GitHub
-environment `npm-release`. Build, dependency installation, packing, signing,
+environment `npm-publish-stable`. Build, dependency installation, packing, signing,
 and GHCR publication stay outside that environment; only the minimal npm job
 has its OIDC subject. That job sparsely checks out immutable publisher scripts,
 downloads the package artifact by ID, verifies producer and inventory digests,
@@ -417,7 +421,7 @@ npm minimum at the publication boundary, publishes prepacked tarballs with a
 narrowly allowlisted environment, disabled lifecycle scripts, provenance, and
 public access, and never runs
 npm access or dist-tag mutations. After a successful `npm publish`, exact-version
-metadata and the requested dist-tag are allowed up to five minutes to converge,
+metadata and the requested dist-tag are allowed up to fifteen minutes per package to converge,
 with read-only checks every 30 seconds; the mutation itself is never retried and
 the next dependent package remains blocked until immutable payload and tag
 verification succeeds. Existing exact versions are recoverable only when their
@@ -426,9 +430,15 @@ a separately authorized npm-administration process.
 
 The release workflow is on-demand only: pushes and merges never start
 publication. Manual `workflow_dispatch` runs may publish snapshot versions only
-from the exact ref `refs/heads/develop`, RC versions from the exact trusted
-branch refs `refs/heads/main` or `refs/heads/develop`, and final releases only
-from `refs/heads/main`. ZK artifacts are
+from the exact ref `refs/heads/develop`, RC versions from `refs/heads/main`,
+`refs/heads/develop`, or top-level `refs/heads/milestone-<nonempty>` branch refs
+(with no `/` in the suffix), and final releases only from `refs/heads/main`.
+Tags, bare `milestone-`, lookalikes, and nested milestone refs are ineligible.
+Before any milestone RC dispatch, an environment administrator must attest that
+`npm-publish-stable` permits the selected branch without weakening required reviewers;
+source eligibility alone does not grant environment access. See
+`docs-site/development/publishing.md` for the external prerequisites.
+ZK artifacts are
 distributed as a separate validated archive with the provider layout
 `keys/*.prover`, `keys/*.verifier`, and `zkir/*.bzkir`; do not rely on package
 consumers to discover proving keys by walking arbitrary generated directories.
@@ -527,4 +537,4 @@ Clean stale local Docker/test infra:
 Common fixes:
 
 - `EADDRINUSE`: stop the conflicting process or run cleanup script.
-- Slow proof server startup: use `PROOF_SERVER_IMAGE=proof-server-bootstrap:8.0.3` if available.
+- Slow proof server startup: use `PROOF_SERVER_IMAGE=proof-server-bootstrap:9.0.1` if available.

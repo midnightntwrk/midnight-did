@@ -1,6 +1,6 @@
 import "./polyfills.js";
 
-import { toHex } from "@midnight-ntwrk/midnight-js-utils";
+import { toHex } from "@midnightntwrk/midnight-js-utils";
 
 import { type Config } from "./config.js";
 import { randomBytes } from "./lightweight.js";
@@ -11,7 +11,11 @@ import {
 import { createWalletContext } from "./wallet-context.js";
 import { waitForWalletFunds, waitForWalletSync } from "./wallet-state.js";
 
-export { registerForDustGeneration } from "./wallet-dust.js";
+export {
+  createIndexerIndexedBlockTime,
+  type DustReadinessOptions,
+  registerForDustGeneration,
+} from "./wallet-dust.js";
 export {
   getWalletBalances,
   serializeWalletState,

@@ -22,6 +22,52 @@ Issue types:
 
 Please do not report suspected security vulnerabilities in public issues. Follow `SECURITY.md` and use GitHub private vulnerability reporting.
 
+## Developer Certificate of Origin (DCO)
+
+Sign off on each commit you author or rewrite to certify that you have the right to submit it under the project license. Add a `Signed-off-by` trailer with `git commit -s`. Use `-S` as well to add the verified commit signature required by this repository.
+
+```
+git commit -S -s -m "feat: your commit message"
+```
+
+This produces a commit message like:
+
+```
+feat: your commit message
+
+Signed-off-by: Your Name <your@email.com>
+```
+
+By signing off, you agree to the [Developer Certificate of Origin (version 1.1)](https://developercertificate.org/).
+
+If you have forgotten to sign off past commits in a PR, you can amend them:
+
+```bash
+# Amend the last commit
+git commit --amend -S -s --no-edit
+
+# Or rebase to sign off multiple commits (replace N with the number of commits)
+git rebase --gpg-sign --signoff HEAD~N
+```
+
+The DCO GitHub App reports the required DCO check on every pull request. It evaluates GitHub-generated branch refresh merges and bot commits under its own rules.
+
+### Automating sign-off
+
+To avoid having to remember `-s` on every commit, install a `prepare-commit-msg` hook in your clone of this repo that appends the sign-off automatically:
+
+```bash
+cat > .git/hooks/prepare-commit-msg <<'EOF'
+#!/bin/sh
+NAME=$(git config user.name)
+EMAIL=$(git config user.email)
+grep -qs "^Signed-off-by: " "$1" || printf "\nSigned-off-by: %s <%s>\n" "$NAME" "$EMAIL" >> "$1"
+EOF
+chmod +x .git/hooks/prepare-commit-msg
+```
+
+After installing the hook, every `git commit` in this repo will include a `Signed-off-by` trailer automatically. Make sure your `user.name` and `user.email` are set correctly, since the hook certifies the DCO on your behalf for every commit.
+
 ## Code Contribution Process
 
 - **Fork and branch:** Create a focused branch from `develop` unless a maintainer asks for a release or hotfix branch. When updating an existing PR, preserve its actual base.
@@ -29,7 +75,7 @@ Please do not report suspected security vulnerabilities in public issues. Follow
 - **Follow existing style:** Use the repository's TypeScript, Compact, linting, and formatting conventions.
 - **Write tests:** Include unit tests, integration tests, or documented validation evidence appropriate to the change.
 - **Use clear commits:** Prefer Conventional Commit style messages, for example `fix(api): handle invalid DID resolution`.
-- **Sign and sign off every commit:** Every human-authored PR commit must have a GitHub-verified GPG or SSH signature and a terminal DCO trailer matching the commit author (`Signed-off-by: Name <email>`). Repository-policy-listed dependency bots must still have a valid accepted signature, but are exempt from the human DCO author/trailer match because their GitHub-generated trailers do not consistently use the bot account email.
+- **Sign and sign off your commits:** Use a GitHub-verifiable GPG or SSH signature and a terminal DCO trailer matching the author (`Signed-off-by: Name <email>`) on every commit you author or rewrite. GitHub's protected branches require a verified signature and a passing DCO status. That DCO status handles GitHub-generated branch refresh merges and bot commits under the DCO app's own rules.
 - **Open a PR to the right branch:** Most PRs target `develop`; release-promotion PRs target `main`.
 - **Respond to review:** Maintainers may request changes, additional tests, documentation updates, or downstream-impact notes.
 

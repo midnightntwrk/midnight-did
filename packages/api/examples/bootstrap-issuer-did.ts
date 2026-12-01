@@ -41,7 +41,7 @@
 //!
 //! ## Determinism
 //!
-//! Wallet HD derivation comes from `@midnight-ntwrk/wallet-sdk-hd`
+//! Wallet HD derivation comes from `@midnightntwrk/wallet-sdk-hd`
 //! (the TS source of truth — Rust's wallet-core mirrors it; the
 //! 2026-05-29 standalone bootstrap confirmed empirical parity by
 //! pulling the genesis-mint DUST from the derived address).
@@ -59,7 +59,7 @@ import { existsSync, writeFileSync } from "node:fs";
 import {
   createMidnightDIDString,
   parseContractAddress,
-} from "@midnight-ntwrk/midnight-did/midnight";
+} from "@midnightntwrk/midnight-did/midnight";
 import {
   addSchnorrJubjubVerificationMethod,
   addVerificationMethod,
@@ -67,12 +67,13 @@ import {
   buildWalletAndWaitForFunds,
   configureProviders,
   createDID,
+  createIndexerIndexedBlockTime,
   getMidnightNetwork,
   initPrivateState,
   ProfileConfig,
   registerForDustGeneration,
   resolve,
-} from "@midnight-ntwrk/midnight-did-api";
+} from "@midnightntwrk/midnight-did-api";
 import {
   createVerificationMethod,
   CurveType,
@@ -80,8 +81,8 @@ import {
   KeyType,
   VerificationMethodRelationType,
   VerificationMethodType,
-} from "@midnight-ntwrk/midnight-did-domain";
-import { deriveJubjubPublicKeyFromSeed } from "@midnight-ntwrk/midnight-did-jubjub-schnorr";
+} from "@midnightntwrk/midnight-did-domain";
+import { deriveJubjubPublicKeyFromSeed } from "@midnightntwrk/midnight-did-jubjub-schnorr";
 import { ed25519 } from "@noble/curves/ed25519";
 
 // ── config from env ─────────────────────────────────────────────
@@ -186,6 +187,10 @@ try {
   await registerForDustGeneration(
     walletCtx.wallet,
     walletCtx.unshieldedKeystore,
+    {
+      indexedBlockTime: createIndexerIndexedBlockTime(dappConfig.indexer),
+      timeoutMs: 120_000,
+    },
   );
 
   console.error("[bootstrap] step 3/7 configure providers…");

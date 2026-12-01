@@ -684,7 +684,7 @@ test("uses OIDC Trusted Publishing without npm token secrets on the normal path"
   ]);
   const workflow = loadYaml(workflowText);
   const buildJob = workflow.jobs["build-release-assets"];
-  const npmReleaseJob = workflow.jobs["npm-release"];
+  const npmReleaseJob = workflow.jobs["npm-publish-stable"];
   const releaseJob = workflow.jobs["publish-release-assets"];
   const buildSteps = buildJob.steps;
   const npmSteps = npmReleaseJob.steps;
@@ -712,8 +712,8 @@ test("uses OIDC Trusted Publishing without npm token secrets on the normal path"
         ({ name }) => name === "Build packages and managed artifacts",
       ),
   );
-  assert.equal(npmReleaseJob.environment, "npm-release");
-  assert.equal(npmReleaseJob["timeout-minutes"], 75);
+  assert.equal(npmReleaseJob.environment, "npm-publish-stable");
+  assert.equal(npmReleaseJob["timeout-minutes"], 110);
   assert.deepEqual(npmReleaseJob.permissions, {
     actions: "read",
     contents: "read",
@@ -743,7 +743,7 @@ test("uses OIDC Trusted Publishing without npm token secrets on the normal path"
   );
   assert.equal(
     npmSteps[preflightIndex].env.NPM_TRUSTED_PUBLISHING_ENVIRONMENT,
-    "npm-release",
+    "npm-publish-stable",
   );
   assert.equal(
     npmSteps[preflightIndex].run,
@@ -776,6 +776,27 @@ test("uses OIDC Trusted Publishing without npm token secrets on the normal path"
   assert.match(checker, /ACTIONS_ID_TOKEN_REQUEST_TOKEN/u);
   assert.match(checker, /cannot be verified without an actual publish/iu);
   assert.doesNotMatch(checker, /(?:jwt|id_token).*decode/iu);
+});
+
+test("PR validation workflows include the milestone-1.0.0 base", async () => {
+  for (const workflow of [
+    ".github/workflows/quality.yml",
+    ".github/workflows/docs.yml",
+    ".github/workflows/fuzz.yml",
+  ]) {
+    const parsed = await text(workflow).then(loadYaml);
+    assert.deepEqual(parsed.on.pull_request.branches, [
+      "main",
+      "develop",
+      "milestone-1.0.0",
+    ]);
+  }
+  const ci = await text(".github/workflows/ci.yml").then(loadYaml);
+  assert.equal(
+    Object.hasOwn(ci.on, "pull_request"),
+    true,
+    "CI pull_request trigger must remain unfiltered",
+  );
 });
 
 test("shared setup freezes installs and Quality always runs the explicit audit", async () => {
@@ -831,8 +852,8 @@ test("allows only manual dispatch to reach publication jobs and protects Trusted
   assert.equal(Object.hasOwn(publish.on, "push"), false);
 
   const buildJob = publish.jobs["build-release-assets"];
-  const npmReleaseJob = publish.jobs["npm-release"];
-  assert.equal(npmReleaseJob.environment, "npm-release");
+  const npmReleaseJob = publish.jobs["npm-publish-stable"];
+  assert.equal(npmReleaseJob.environment, "npm-publish-stable");
   assert.deepEqual(npmReleaseJob.permissions, {
     actions: "read",
     contents: "read",
@@ -841,8 +862,8 @@ test("allows only manual dispatch to reach publication jobs and protects Trusted
   assert.equal(Object.hasOwn(buildJob, "environment"), false);
   assert.equal(Object.hasOwn(buildJob.permissions, "id-token"), false);
   for (const [jobName, job] of Object.entries(publish.jobs)) {
-    if (jobName === "npm-release") continue;
-    assert.notEqual(job.environment, "npm-release");
+    if (jobName === "npm-publish-stable") continue;
+    assert.notEqual(job.environment, "npm-publish-stable");
   }
   assert.deepEqual(buildJob.needs, ["validate-dispatch-ref"]);
 
@@ -861,6 +882,12 @@ test("allows only manual dispatch to reach publication jobs and protects Trusted
     publishCondition,
     /inputs\.channel == 'release' && github\.ref == 'refs\/heads\/main'/u,
   );
+  assert.match(
+    publishCondition,
+    /startsWith\(github\.ref, 'refs\/heads\/milestone-'\)/u,
+  );
+  assert.match(publishCondition, /github\.ref != 'refs\/heads\/milestone-'/u);
+  assert.match(publishCondition, /!contains\(github\.ref_name, '\/'\)/u);
   assert.doesNotMatch(publishCondition, /github\.event_name == 'push'/u);
 
   const gate = publish.jobs["validate-dispatch-ref"];
@@ -885,7 +912,7 @@ test("allows only manual dispatch to reach publication jobs and protects Trusted
   };
   for (const jobName of [
     "sign-release-assets",
-    "npm-release",
+    "npm-publish-stable",
     "publish-release-assets",
     "validate-github-release-context",
     "github-release-provenance",
@@ -927,11 +954,11 @@ test("allows only manual dispatch to reach publication jobs and protects Trusted
   assert.match(publishText, /Check npm Trusted Publishing prerequisites/u);
   assert.ok(
     publish.jobs["sign-release-assets"],
-    "signing must not share the npm-release job/environment",
+    "signing must not share the npm-publish-stable job/environment",
   );
   assert.ok(
     publish.jobs["publish-release-assets"],
-    "GHCR publication must not share the npm-release job/environment",
+    "GHCR publication must not share the npm-publish-stable job/environment",
   );
 });
 
@@ -950,6 +977,28 @@ test("release environment gate rejects every disallowed dispatch ref and channel
     ["snapshot develop", 0, "snapshot", "refs/heads/develop", "branch"],
     ["rc main", 0, "rc", "refs/heads/main", "branch"],
     ["rc develop", 0, "rc", "refs/heads/develop", "branch"],
+    ...["milestone-1.0.0", "milestone-2.0.0"].flatMap((branch) => [
+      [`rc ${branch}`, 0, "rc", `refs/heads/${branch}`, "branch"],
+      [`snapshot ${branch}`, 1, "snapshot", `refs/heads/${branch}`, "branch"],
+      [`release ${branch}`, 1, "release", `refs/heads/${branch}`, "branch"],
+    ]),
+    ...[
+      "milestone",
+      "milestone-",
+      "milestones-1.0.0",
+      "not-milestone-1.0.0",
+      "Milestone-1.0.0",
+      "feature/milestone-1.0.0",
+      "milestone-1.0.0/nested",
+      "milestone-/nested",
+    ].map((branch) => [
+      `rc ${branch}`,
+      1,
+      "rc",
+      `refs/heads/${branch}`,
+      "branch",
+    ]),
+    ["milestone tag", 1, "rc", "refs/tags/milestone-1.0.0", "tag"],
     ["release main", 0, "release", "refs/heads/main", "branch"],
     ["snapshot main", 1, "snapshot", "refs/heads/main", "branch"],
     ["rc feature", 1, "rc", "refs/heads/feature", "branch"],
@@ -1097,7 +1146,7 @@ test("revalidates release context at every privileged publication boundary", asy
     "./scripts/release-sign-assets.sh",
   );
   assertPrivilegedReleaseBoundary(
-    workflow.jobs["npm-release"].steps.find(
+    workflow.jobs["npm-publish-stable"].steps.find(
       ({ name }) => name === "Publish npm packages to npmjs",
     ),
     "./scripts/publish-npm-packages.sh",
@@ -1323,7 +1372,7 @@ test("pnpm supply-chain policy stays strict with only reviewed exact-version exc
   ]);
   const workspace = loadYaml(workspaceText);
 
-  assert.equal(packageJson.packageManager, "pnpm@10.34.5");
+  assert.equal(packageJson.packageManager, "pnpm@10.34.9");
   assert.equal(packageJson.engines.node, ">=24");
   assert.equal(packageJson.devDependencies["js-yaml"], "4.3.2");
   assert.equal(packageJson.pnpm.overrides["js-yaml"], "^4.3.2");
@@ -1334,12 +1383,17 @@ test("pnpm supply-chain policy stays strict with only reviewed exact-version exc
   assert.equal(workspace.minimumReleaseAge, 10080);
   assert.equal(workspace.trustPolicy, "no-downgrade");
   assert.deepEqual(workspace.minimumReleaseAgeExclude, [
+    "@midnightntwrk/wallet-sdk-address-format@4.0.0",
+    "@midnightntwrk/zkir-v2@2.2.0",
+    "cross-spawn@7.1.2",
     "brace-expansion@5.0.8",
     "mermaid@11.16.1",
     "pnpm@10.34.4",
     "js-yaml@4.3.2",
   ]);
   assert.deepEqual(workspace.trustPolicyExclude, [
+    "semver@6.3.1",
+    "undici-types@6.21.0",
     "tinyexec@1.2.2",
     "pino@9.14.0",
   ]);
@@ -1352,6 +1406,22 @@ test("pnpm supply-chain policy stays strict with only reviewed exact-version exc
     trustExclusions[1],
     /pino@9\.14\.0[\s\S]*already-locked[\s\S]*integrity matches npm[\s\S]*signed upstream tag commit 339f1d6c899fa584324e15c587fbd811664dd07c[\s\S]*lacks[\s\S]*trusted-publisher provenance used by pino@9\.13\.1/,
   );
+});
+
+test("Ledger 9 WASM bindings resolve to one version per package", async () => {
+  const lockfile = loadYaml(await text("pnpm-lock.yaml"));
+  const packageKeys = Object.keys(lockfile.packages);
+  for (const name of [
+    "@midnightntwrk/ledger-v9",
+    "@midnightntwrk/onchain-runtime-v4",
+  ]) {
+    const resolved = packageKeys.filter((key) => key.startsWith(`${name}@`));
+    assert.equal(
+      resolved.length,
+      1,
+      `expected one ${name} version so WASM objects can cross SDK package boundaries, found ${resolved.join(", ")}`,
+    );
+  }
 });
 
 test("the default Nix devshell provides GitHub CLI", async () => {
@@ -1375,9 +1445,9 @@ test("branch, runtime, local-validation, and exact-head review invariants stay d
   assert.match(agent, /existing PR.*actual base/i);
   assert.match(agent, /records only `requested`/);
   assert.match(agent, /audit-pr-feedback\.mjs/);
-  assert.match(agent, /verify every commit in the PR range/);
+  assert.match(agent, /check commits you authored or rewrote/);
   assert.match(agent, /GPG or SSH signature/);
-  assert.match(agent, /Policy-listed dependency bots/);
+  assert.match(agent, /GitHub branch protection enforces verified signatures and the required DCO/);
   assert.match(packageJson.scripts.verify, /coverage:all/);
   for (const runtimePath of [
     "/.pi-subagents/",

@@ -163,7 +163,9 @@ const publishedPackageNames = () =>
   publishWorkspaces.map((workspace) => {
     const manifest = packageManifestCatalog.get(workspace);
     if (!manifest) {
-      throw new Error(`Missing package manifest catalog entry for ${workspace}`);
+      throw new Error(
+        `Missing package manifest catalog entry for ${workspace}`,
+      );
     }
     return manifest.name;
   });
@@ -181,7 +183,12 @@ const writeNpmAuthConfig = ({ consumerRoot, registry, token }) => {
   );
 };
 
-const packageTarballUrl = ({ consumerRoot, packageName, registry, version }) => {
+const packageTarballUrl = ({
+  consumerRoot,
+  packageName,
+  registry,
+  version,
+}) => {
   const result = run(
     "npm",
     [
@@ -340,8 +347,7 @@ const mountReleaseZkAssetsForPublishedPackage = ({
   const contractPackageRoot = path.join(
     consumerRoot,
     "node_modules",
-    "@midnight-ntwrk",
-    "midnight-did-contract",
+    packageManifestCatalog.get("packages/contract").name,
   );
   if (!fs.existsSync(contractPackageRoot)) {
     throw new Error(
@@ -390,8 +396,8 @@ const writeConsumerStandaloneScript = (consumerRoot) => {
       "};",
       "",
       "const expectedVersion = requiredEnv('MIDNIGHT_DID_SMOKE_VERSION');",
-      "const api = await import('@midnight-ntwrk/midnight-did-api');",
-      "const domain = await import('@midnight-ntwrk/midnight-did-domain');",
+      "const api = await import('@midnightntwrk/midnight-did-api');",
+      "const domain = await import('@midnightntwrk/midnight-did-domain');",
       "",
       "if (api.MIDNIGHT_DID_API_VERSION !== expectedVersion) {",
       "  throw new Error(`API package version ${api.MIDNIGHT_DID_API_VERSION} did not match ${expectedVersion}`);",
@@ -420,6 +426,7 @@ const writeConsumerStandaloneScript = (consumerRoot) => {
       "  await api.registerForDustGeneration(",
       "    walletContext.wallet,",
       "    walletContext.unshieldedKeystore,",
+      "    { indexedBlockTime: api.createIndexerIndexedBlockTime(config.indexer) },",
       "  );",
       "  const providers = await api.configureProviders(walletContext, config);",
       "  const privateState = await api.initPrivateState(providers);",
@@ -685,11 +692,8 @@ const startStandalone = async (options) => {
     6300,
   );
   const indexerPort = parseMappedPort(
-    dockerCompose(projectName, options.composeFile, [
-      "port",
-      "indexer",
-      "8088",
-    ]).stdout,
+    dockerCompose(projectName, options.composeFile, ["port", "indexer", "8088"])
+      .stdout,
     "indexer",
     8088,
   );
@@ -797,7 +801,7 @@ try {
   );
 
   console.log(
-    `[smoke-published-standalone] installing @midnight-ntwrk packages ${options.version} from ${options.registry}`,
+    `[smoke-published-standalone] installing DID packages at ${options.version} from ${options.registry}`,
   );
   consumerRoot = await installPublishedPackages(options);
 
