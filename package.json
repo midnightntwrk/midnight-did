@@ -102,6 +102,7 @@
       "@vue/shared": "3.5.46",
       "markdown-it": "14.3.3",
       "zod": "4.6.7",
+      "eslint@9.39.5>cross-spawn": "7.1.2",
       "fast-copy": "4.1.0",
       "@midnight-ntwrk/compact-runtime@0.21.0>@midnightntwrk/onchain-runtime-v4": "4.0.2",
       "@midnight-ntwrk/platform-js@3.0.0>@effect/platform": "0.97.2",

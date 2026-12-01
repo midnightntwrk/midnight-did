@@ -65,3 +65,19 @@ records the committed rationale for the exact exceptions in
 repository's tests and docs. Native builds are run explicitly with
 `pnpm rebuild classic-level esbuild tree-sitter tree-sitter-bash unrs-resolver`;
 no build-all bypass is used.
+
+## Temporary cross-spawn release-age exception
+
+ESLint 9.39.5 resolved cross-spawn 7.0.6, which is affected by
+[GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m).
+The scoped override selects 7.1.2, which includes the security fix and the
+upstream Windows compatibility follow-ups. Its npm `gitHead`
+`9bfd202a902078177b7e80d5eed4514ee6efc2d0` matches the upstream `v7.1.2` tag,
+and its dependency and Node engine ranges match 7.0.6. The npm registry
+records SHA-512 `8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==`.
+
+The release was published at 2026-11-29 03:57:00.653 UTC. pnpm rejected the
+exact version with `ERR_PNPM_NO_MATURE_MATCHING_VERSION`. The exception applies
+only to `cross-spawn@7.1.2`. Remove this exception and its policy-test entry
+on or after 2026-12-06 03:57:01 UTC. The seven-day default and the
+`no-downgrade` trust policy stay in effect.
