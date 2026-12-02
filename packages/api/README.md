@@ -119,7 +119,7 @@ direct callers or concurrent updates.
 
 ## Finalized Deployment With Incomplete Private-State Setup
 
-`@midnightntwrk/midnight-js-contracts` 5.0.1 performs more work after the
+`@midnightntwrk/midnight-js-contracts` 5.0.3 performs more work after the
 ledger reports deployment success but before `deployContract` returns:
 `submitLedger9DeployTx` calls `forContract(target)` and awaits the returned
 view's `set(privateStateId, initialPrivateState)`, then awaits

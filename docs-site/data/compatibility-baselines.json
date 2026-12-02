@@ -154,7 +154,7 @@
       "compactRuntime": "0.21.0",
       "compactJs": "3.0.2",
       "ledger": "@midnightntwrk/ledger-v9@1.0.2",
-      "midnightJsFamily": "5.0.1",
+      "midnightJsFamily": "5.0.3",
       "walletSdkScope": "@midnightntwrk",
       "walletSdk": {
         "abstractions": "3.0.0",

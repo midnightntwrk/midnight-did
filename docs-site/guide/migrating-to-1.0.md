@@ -51,7 +51,7 @@ locations, and the evidence for each version.
 | `compact-runtime`                    | `0.21.0`                                                                    |
 | `compact-js`                         | `3.0.2`                                                                     |
 | Ledger package                       | `@midnightntwrk/ledger-v9@1.0.2`                                            |
-| Midnight JS family                   | `5.0.1`                                                                     |
+| Midnight JS family                   | `5.0.3`                                                                     |
 | Wallet SDK facade family             | facade `5.0.1`, hd `4.0.0`, shielded/unshielded/address-format `4.0.1`, dust `5.1.0` |
 | Proof server                         | `9.0.1`                                                                     |
 | Node / indexer (standalone topology) | `2.1.101` / `4.4.101`                                                       |
