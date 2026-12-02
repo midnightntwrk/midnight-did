@@ -86,7 +86,7 @@ test("extracts the current compatibility row from repository evidence", async ()
   assert.equal(evidence.compactRuntime, "0.21.0");
   assert.equal(evidence.compactJs, "3.0.2");
   assert.equal(evidence.ledger, "@midnightntwrk/ledger-v9@1.0.2");
-  assert.equal(evidence.midnightJsFamily, "5.0.1");
+  assert.equal(evidence.midnightJsFamily, "5.0.3");
   assert.equal(evidence.proofServer, "midnightntwrk/proof-server:9.0.1");
   assert.equal(evidence.nodeImage, "midnightntwrk/midnight-node:2.1.101");
   assert.equal(

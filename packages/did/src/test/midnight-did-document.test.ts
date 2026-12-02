@@ -13,6 +13,7 @@ import {
   createMidnightDIDDocument,
   parseMidnightDIDDocument,
 } from "../midnight-did-document.js";
+import { jubjubCoordinates } from "./jubjub-fixture.js";
 
 const exampleMidnightDid = MidnightDIDSchema.parse(
   "did:midnight:testnet:c569622e7f33d2d020ba1cae242e6077268941327846d62d8cbf0cc923ae41f6",
@@ -48,8 +49,7 @@ const exampleJubjubVerificationMethod = createVerificationMethod({
   publicKeyJwk: {
     kty: KeyType.EC,
     crv: CurveType.Jubjub,
-    x: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-    y: "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+    ...jubjubCoordinates,
   },
 });
 

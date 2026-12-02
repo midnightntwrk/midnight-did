@@ -31,6 +31,13 @@ then canonical unpadded base64url. Use the domain package's
 reusing Midnight's native little-endian field serialization or the
 minimal-width `FieldCodec`.
 
+Controller, recovery, and verification-method public keys must be on the
+Jubjub curve, belong to its prime-order subgroup, and differ from the
+identity. Schnorr announcement points follow the same rule. Resolution
+rejects invalid verification keys in ledger state. A historical MOD1 payload
+retains its encoded bytes and hash, and an invalid key in that payload prevents
+conversion to a DID Document.
+
 The `Jubjub` curve name remains Midnight-private and is not registered in the
 IANA JOSE curve registry. The 0.7 coordinate encoding follows RFC 7518's EC JWK
 `x`/`y` convention, but generic JOSE implementations can still reject the

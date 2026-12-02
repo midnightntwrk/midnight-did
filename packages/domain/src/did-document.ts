@@ -1,3 +1,4 @@
+import { isUsableJubjubPoint } from "@midnightntwrk/midnight-did-jubjub-schnorr";
 import { z } from "zod/v4-mini";
 
 import {
@@ -204,7 +205,12 @@ const isBase64UrlCoordinate = (
   }
 };
 
-export const PublicKeyJwkSchema = z
+/**
+ * Structural JWK encoding rules for the MOD1 wire codec.
+ * Use PublicKeyJwkSchema to validate a verification key for a DID Document.
+ * @internal
+ */
+export const PublicKeyJwkEncodingSchema = z
   .looseObject({
     kty: KeyTypeSchema,
     crv: CurveTypeSchema,
@@ -263,6 +269,21 @@ export const PublicKeyJwkSchema = z
       "publicKeyJwk.y must be canonical base64url for the supported curve length and value range",
     ),
   );
+
+export const PublicKeyJwkSchema = PublicKeyJwkEncodingSchema.check(
+  z.refine((value) => {
+    if (value.crv !== CurveType.Jubjub) return true;
+    if (value.y === undefined) return false;
+    try {
+      return isUsableJubjubPoint({
+        x: decodeJubjubJwkCoordinate(value.x),
+        y: decodeJubjubJwkCoordinate(value.y),
+      });
+    } catch {
+      return false;
+    }
+  }, "Jubjub public key must be a non-identity point in the prime-order subgroup"),
+);
 
 export type PublicKeyJwk = z.infer<typeof PublicKeyJwkSchema>;
 

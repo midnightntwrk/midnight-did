@@ -1,5 +1,4 @@
 import { ContractState } from "@midnight-ntwrk/compact-runtime";
-import { LedgerToDomain } from "@midnightntwrk/midnight-did";
 import {
   type ContractAddress,
   parseContractAddress,
@@ -28,7 +27,6 @@ export const getMidnightDIDLedgerState = async (
       });
       return DIDContract.ledger(contractState.data);
     });
-  if (state != null) getLogger().info(LedgerToDomain.toJSON(state));
   return state;
 };
 

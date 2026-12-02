@@ -4,11 +4,11 @@ This flow creates a DID in the standalone environment, publishes key material,
 resolves the DID Document, and verifies a SchnorrJubjub signature against the key
 stored in ledger state.
 
-External consumers should first follow [Adopt and migrate to
-0.6](/guide/migrating-to-0.6) to install the exact published `0.6.0` packages
-and bootstrap the matching ZK bundle. Check the exact release-tested toolchain
-and runtime pins in the [compatibility matrix](/guide/compatibility). The
-commands below otherwise assume a source checkout of this repository.
+External consumers should first [install the 1.0 packages and matching ZK
+bundle](/guide/migrating-to-1.0#install-the-packages-and-matching-zk-bundle).
+Use the [compatibility matrix](/guide/compatibility) to choose a published
+version and its tested runtime. Commands that refer to repository paths assume
+a source checkout.
 
 ## Prerequisites
 
@@ -175,8 +175,8 @@ Document state.
 
 ## Next Steps
 
-- Keep consumer packages and ZK artifacts coordinated with [Adopt and migrate
-  to 0.6](/guide/migrating-to-0.6).
+- See [Migrating to 1.0](/guide/migrating-to-1.0) for Ledger 8 replacement
+  deployments and wallet snapshot changes.
 - Review the [Key Model](/guide/key-model) before choosing key profiles.
 - Use [Network Endpoints](/guide/network-endpoints) when selecting a runtime
   profile.

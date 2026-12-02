@@ -19,6 +19,10 @@ export circuit schnorrVerifyDigest(
   Schnorr_schnorrVerifyDigest(digest, signature, pk);
 }
 
+export pure circuit assertUsableJubjubPoint(point: JubjubPoint): [] {
+  Schnorr_assertUsableJubjubPoint(point);
+}
+
 export pure circuit schnorrChallengeDigest(
   ann_x: Field,
   ann_y: Field,

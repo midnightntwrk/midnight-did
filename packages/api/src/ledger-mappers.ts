@@ -13,6 +13,7 @@ import {
   VerificationMethodRelationType,
   VerificationMethodType,
 } from "@midnightntwrk/midnight-did-domain";
+import { isUsableJubjubPoint } from "@midnightntwrk/midnight-did-jubjub-schnorr";
 
 import {
   getDidSubject,
@@ -183,15 +184,18 @@ export const schnorrJubjubVerificationMethodToLedger = (
   didContract: DeployedMidnightDIDContract,
   method: SchnorrJubjubVerificationMethod,
   network?: MidnightNetwork,
-): DIDContract.SchnorrJubjubVerificationMethod => ({
-  id: normalizeBoundFragmentId(
+): DIDContract.SchnorrJubjubVerificationMethod => {
+  const id = normalizeBoundFragmentId(
     didContract,
     method.id,
     "schnorrJubjubVerificationMethod.id",
     network,
-  ),
-  publicKey: method.publicKey,
-});
+  );
+  if (!isUsableJubjubPoint(method.publicKey)) {
+    throw new Error("Invalid SchnorrJubjub verification method public key");
+  }
+  return { id, publicKey: method.publicKey };
+};
 
 export const serviceToLedger = (
   didContract: DeployedMidnightDIDContract,
