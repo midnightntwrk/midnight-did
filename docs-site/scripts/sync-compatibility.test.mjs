@@ -211,13 +211,13 @@ test("loads the reviewed baseline from its repository-relative data file", async
   assert.equal(source.currentRelease, "1.0.0");
   assert.equal(source.baselines.at(-1).version, source.currentRelease);
   assert.equal(source.baselines[0].nodeTestedVersion, null);
-  assert.equal(source.baselines.at(-1).nodeTestedVersion, null);
-  assert.equal(source.baselines.at(-1).nodeTestedRun, null);
-  assert.equal(source.baselines.at(-1).sourceManifestVersion, "0.6.0");
-  assert.equal(
-    source.baselines.at(-1).status,
-    "Candidate — local Ledger9 integration validated; not published",
-  );
+  const stable = source.baselines.at(-1);
+  assert.equal(stable.releaseTag, "v1.0.0");
+  assert.equal(stable.sourceCommit, "1a8142ef572990c61235186f59d7820d74085501");
+  assert.equal(stable.nodeTestedVersion, "24.22.3");
+  assert.equal(stable.nodeTestedRun, "46899220184");
+  assert.equal(stable.sourceManifestVersion, "0.6.0");
+  assert.match(stable.status, /^Published stable release — /u);
   assert.equal(
     source.baselines.at(-1).nodeImage,
     "midnightntwrk/midnight-node:2.1.101",
@@ -228,10 +228,10 @@ test("loads the reviewed baseline from its repository-relative data file", async
   );
   assert.equal(
     source.baselines.at(-1).testedTopology,
-    "Disposable local standalone (node + indexer + proof server)",
+    "Disposable GitHub-hosted standalone (node + indexer + proof server)",
   );
   assert.equal(source.baselines.at(-1).testedNetwork, "undeployed");
-  assert.equal(source.baselines.at(-1).nodeLocalTestedVersion, "24.18.1");
+  assert.equal(stable.nodeLocalTestedVersion, null);
   assert.equal(source.baselines[0].nodeImage, null);
   assert.equal(source.baselines[0].indexerImage, null);
 });
@@ -279,9 +279,17 @@ test("generated compatibility page records status semantics and 0.5 manifest cav
   assert.match(content, /Node CI selector/u);
   assert.match(
     content,
-    /Candidate — local Ledger9 integration validated; not published/u,
+    /Published stable release — .*\/actions\/runs\/46899220184/u,
   );
-  assert.match(content, /Not published \(candidate artifacts only\)/u);
+  assert.match(content, /@midnightntwrk\/midnight-did@1\.0\.0`/u);
+  assert.match(
+    content,
+    /v1\.0\.0.*commit\/1a8142ef572990c61235186f59d7820d74085501/u,
+  );
+  assert.match(
+    content,
+    /releases\/download\/v1\.0\.0\/midnight-did-zk-artifacts-1\.0\.0\.tar\.gz/u,
+  );
   assert.match(content, /@midnightntwrk\/midnight-did@1\.0\.0-rc3/u);
   assert.match(
     content,
@@ -304,10 +312,9 @@ test("generated compatibility page records status semantics and 0.5 manifest cav
   assert.match(content, /Indexer source image/u);
   assert.match(content, /midnightntwrk\/indexer-standalone:4\.4\.101/u);
   assert.match(content, /Tested topology/u);
-  assert.match(content, /Disposable local standalone/u);
+  assert.match(content, /Disposable GitHub-hosted standalone/u);
   assert.match(content, /Tested network/u);
   assert.match(content, /Local Node runtime evidence/u);
-  assert.match(content, /24\.18\.1.*local/u);
   assert.match(content, /Not retained/u);
 });
 
