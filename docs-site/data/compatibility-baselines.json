@@ -141,12 +141,13 @@
     {
       "version": "1.0.0",
       "packageScope": "@midnightntwrk",
-      "status": "Candidate \u2014 local Ledger9 integration validated; not published",
-      "sourceRef": "Ledger9 migration for issue #520 (unreleased)",
+      "status": "Published stable release \u2014 [standalone deploy and update verified](https://github.com/midnightntwrk/midnight-did/actions/runs/46899220184)",
+      "releaseTag": "v1.0.0",
+      "sourceCommit": "1a8142ef572990c61235186f59d7820d74085501",
       "sourceManifestVersion": "0.6.0",
       "nodeMajor": "24",
-      "nodeTestedVersion": null,
-      "nodeTestedRun": null,
+      "nodeTestedVersion": "24.22.3",
+      "nodeTestedRun": "46899220184",
       "pnpm": "10.34.9",
       "compactCompiler": "0.36.0",
       "didLanguagePragma": ">= 0.20",
@@ -169,9 +170,9 @@
       "proofServer": "midnightntwrk/proof-server:9.0.1",
       "nodeImage": "midnightntwrk/midnight-node:2.1.101",
       "indexerImage": "midnightntwrk/indexer-standalone:4.4.101",
-      "testedTopology": "Disposable local standalone (node + indexer + proof server)",
+      "testedTopology": "Disposable GitHub-hosted standalone (node + indexer + proof server)",
       "testedNetwork": "undeployed",
-      "nodeLocalTestedVersion": "24.18.1"
+      "nodeLocalTestedVersion": null
     }
   ]
 }

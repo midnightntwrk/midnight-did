@@ -5,13 +5,14 @@ Ledger 8 DIDs require a replacement deployment under a new DID.
 
 ## Install the packages and matching ZK bundle
 
-Choose a published 1.0 version from the [compatibility matrix](./compatibility.md).
+Use stable [DID 1.0.0](https://github.com/midnightntwrk/midnight-did/releases/tag/v1.0.0)
+for all five packages and the ZK bundle. The
+[compatibility matrix](./compatibility.md) records the tested runtime.
 In your consumer project, [configure the SDK resolution](#temporary-sdk-resolution-for-consumer-applications)
-before installing. Set `DID_VERSION` to the chosen version and use it for all
-DID packages and the ZK bundle.
+before installing.
 
 ```bash
-: "${DID_VERSION:?Set DID_VERSION to a published 1.0 version}"
+DID_VERSION=1.0.0
 pnpm add --save-exact "@midnightntwrk/midnight-did-api@$DID_VERSION" \
   "@midnightntwrk/midnight-did-domain@$DID_VERSION" \
   "@midnightntwrk/midnight-did@$DID_VERSION" \
