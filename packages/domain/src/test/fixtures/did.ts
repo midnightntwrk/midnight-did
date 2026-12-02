@@ -1,3 +1,6 @@
+import { deriveJubjubPublicKey } from "@midnightntwrk/midnight-did-jubjub-schnorr";
+
+import { encodeJubjubJwkCoordinate } from "../../crypto-codecs.js";
 import {
   CurveType,
   KeyType,
@@ -14,11 +17,13 @@ export const exampleJsonWebKey = {
   x: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
 } as const;
 
+const exampleJubjubPoint = deriveJubjubPublicKey(1n);
+
 export const exampleEcJsonWebKey = {
   kty: KeyType.EC,
   crv: CurveType.Jubjub,
-  x: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-  y: "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+  x: encodeJubjubJwkCoordinate(exampleJubjubPoint.x),
+  y: encodeJubjubJwkCoordinate(exampleJubjubPoint.y),
 } as const;
 
 export const exampleP256JsonWebKey = {

@@ -7,6 +7,7 @@ import {
   VerificationMethodRelationType,
   VerificationMethodType,
 } from "@midnightntwrk/midnight-did-domain";
+import { deriveJubjubPublicKey } from "@midnightntwrk/midnight-did-jubjub-schnorr";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("../ledger-state.js", () => ({
@@ -105,7 +106,8 @@ const opaque = (id = "#key") =>
     type: VerificationMethodType.JsonWebKey,
     publicKeyJwk: jwk,
   });
-const jubjub = (id = "#key") => ({ id, publicKey: { x: 1n, y: 2n } });
+const jubjubPoint = deriveJubjubPublicKey(1n);
+const jubjub = (id = "#key") => ({ id, publicKey: jubjubPoint });
 const service = (id = "#service") => ({
   id,
   type: "LinkedDomains",
@@ -114,6 +116,8 @@ const service = (id = "#service") => ({
 const state = (id?: string, kind = "opaque", related = false): any => ({
   id: { bytes: new Uint8Array(32).fill(0xaa) },
   version: 1n,
+  controllerPublicKey: jubjubPoint,
+  recoveryAuthorityPublicKey: deriveJubjubPublicKey(2n),
   active: true,
   created: 1n,
   updated: 2n,
@@ -125,7 +129,7 @@ const state = (id?: string, kind = "opaque", related = false): any => ({
       : [],
   ),
   schnorrJubjubVerificationMethods: map(
-    id && kind === "schnorrJubjub" ? [[id, jubjub().publicKey]] : [],
+    id && kind === "schnorrJubjub" ? [[id, jubjub(id)]] : [],
   ),
   services: map(
     id && kind === "service"
@@ -359,7 +363,7 @@ describe("captured provider network after construction-default changes", () => {
         state(key, "schnorrJubjub"),
       );
       const digest = [1n, 2n, 3n, 4n] as [bigint, bigint, bigint, bigint];
-      const signature = { announcement: { x: 1n, y: 2n }, response: 3n };
+      const signature = { announcement: jubjubPoint, response: 3n };
       await verifySchnorrJubjubDigestSignature(
         contract,
         providers,
@@ -451,7 +455,7 @@ describe("captured provider network after construction-default changes", () => {
       registerContractProviders(contract, invalid);
       await expect(
         verifySchnorrJubjubDigestSignature(contract, "#key", [1n, 2n, 3n, 4n], {
-          announcement: { x: 1n, y: 2n },
+          announcement: jubjubPoint,
           response: 3n,
         }),
       ).rejects.toThrow(/network/i);

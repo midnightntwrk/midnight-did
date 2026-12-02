@@ -5,6 +5,13 @@ Shared Jubjub Schnorr transcript and signature helpers for `midnight-did`.
 This package exists to keep Compact verification and TypeScript signing on the
 same protocol surface.
 
+Public keys and signature announcement points must be on the curve, in the
+prime-order subgroup, and distinct from the identity. The wire encoding
+contains the announcement coordinates followed by the response, each as a
+32-byte unsigned big-endian value. The response range is
+`0 <= response < JUBJUB_ORDER`. The decoder and both verifiers reject values
+outside this range.
+
 ## Purpose
 
 This package keeps Jubjub Schnorr transcript semantics in one reusable place.

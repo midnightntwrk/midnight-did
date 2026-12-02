@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { jubjubCoordinates, jubjubPoint } from "./jubjub-fixture.js";
+
 type ContractModule = typeof import("@midnightntwrk/midnight-did-contract");
 
 vi.mock("@midnightntwrk/midnight-did-contract", () => {
@@ -153,6 +155,8 @@ const makeIterable = <T>(items: T[]) => ({
 const resolverLedgerState = () => ({
   id: { bytes: new Uint8Array(32).fill(0xaa) },
   version: 7n,
+  controllerPublicKey: jubjubPoint,
+  recoveryAuthorityPublicKey: jubjubPoint,
   active: true,
   created: 1n,
   updated: 2n,
@@ -250,8 +254,7 @@ describe("Midnight DID Document JSON-LD conformance", () => {
           publicKeyJwk: {
             kty: KeyType.EC,
             crv: CurveType.Jubjub,
-            x: encodeZeros(32),
-            y: encodeZeros(32),
+            ...jubjubCoordinates,
           },
         }),
         createVerificationMethod({

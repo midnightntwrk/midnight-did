@@ -11,6 +11,7 @@ on:
       - "packages/domain/package.json"
       - "packages/domain/src/**"
       - "packages/domain/fuzz/**"
+      - "packages/jubjub-schnorr/**"
       - "pnpm-lock.yaml"
   workflow_dispatch:
     inputs:
@@ -40,10 +41,14 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Node.js and pnpm
+      - name: Set up Node.js, pnpm, and Compact
         uses: ./.github/actions/setup-node-pnpm
         with:
+          compact-version: "0.36.0"
           github-token: ${{ github.token }}
+
+      - name: Build the shared Jubjub validator
+        run: pnpm --filter ./packages/jubjub-schnorr build
 
       - name: Run domain parser fuzz suite
         env:

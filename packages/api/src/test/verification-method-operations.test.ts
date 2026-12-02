@@ -1,4 +1,8 @@
 import { VerificationMethodRelationType } from "@midnightntwrk/midnight-did-domain";
+import {
+  deriveJubjubPublicKey,
+  JUBJUB_ORDER,
+} from "@midnightntwrk/midnight-did-jubjub-schnorr";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -154,6 +158,7 @@ const didContract = {
 } as unknown as DeployedMidnightDIDContract;
 const providers = { config: { networkId: "undeployed" } } as any;
 const emptySet = { member: () => false };
+const jubjubPoint = deriveJubjubPublicKey(1n);
 const stateWithMethod = (
   methodId: string,
   kind: "opaque" | "schnorrJubjub" = "schnorrJubjub",
@@ -168,6 +173,7 @@ const stateWithMethod = (
     schnorrJubjubVerificationMethods: {
       member: (candidate: string) =>
         kind === "schnorrJubjub" && candidate === methodId,
+      lookup: () => ({ publicKey: jubjubPoint }),
     },
     authenticationRelation: emptySet,
     assertionMethodRelation: emptySet,
@@ -679,7 +685,7 @@ describe("verification method operations", () => {
       const didSubject = getDidSubject(didContract);
       const digest = [1n, 2n, 3n, 4n] as [bigint, bigint, bigint, bigint];
       const signature = {
-        announcement: { x: 5n, y: 6n },
+        announcement: jubjubPoint,
         response: 7n,
       };
 
@@ -713,7 +719,7 @@ describe("verification method operations", () => {
       const didSubject = getDidSubject(didContract);
       const digest = [1n, 2n, 3n, 4n] as [bigint, bigint, bigint, bigint];
       const signature = {
-        announcement: { x: 5n, y: 6n },
+        announcement: jubjubPoint,
         response: 7n,
       };
       const ledgerMethodId = existingMethodId(didSubject);
@@ -753,7 +759,7 @@ describe("verification method operations", () => {
         didContract,
         `${didSubject}#key-1`,
         [1n, 2n, 3n, 4n],
-        { announcement: { x: 5n, y: 6n }, response: 7n },
+        { announcement: jubjubPoint, response: 7n },
       ),
     ).rejects.toThrow(/verification method .* does not exist/);
 
@@ -778,7 +784,7 @@ describe("verification method operations", () => {
         didContract,
         `${didSubject}#key-1`,
         [1n, 2n, 3n, 4n],
-        { announcement: { x: 5n, y: 6n }, response: 7n },
+        { announcement: jubjubPoint, response: 7n },
       ),
     ).rejects.toThrow(/Ambiguous verification method identifier/);
 
@@ -787,11 +793,56 @@ describe("verification method operations", () => {
     ).not.toHaveBeenCalled();
   });
 
-  it("preserves the historical four-argument fallback for unregistered handles", async () => {
+  it("rejects an unusable stored Jubjub key without submitting a call", async () => {
+    const ledgerState = stateWithMethod("#key-1");
+    ledgerState.schnorrJubjubVerificationMethods.lookup = () => ({
+      publicKey: { x: 0n, y: 1n },
+    });
+    mocks.requireDeployedMidnightDIDLedgerState.mockResolvedValue(ledgerState);
+
+    await expect(
+      verifySchnorrJubjubDigestSignature(
+        didContract,
+        providers,
+        "#key-1",
+        [1n, 2n, 3n, 4n],
+        { announcement: jubjubPoint, response: 7n },
+      ),
+    ).rejects.toThrow(/Invalid on-ledger SchnorrJubjub public key/);
+    expect(
+      didContract.callTx.verifySchnorrJubjubDigestSignature,
+    ).not.toHaveBeenCalled();
+  });
+
+  it("rejects malformed signatures before submitting a call", async () => {
+    mocks.requireDeployedMidnightDIDLedgerState.mockResolvedValue(
+      stateWithMethod("#key-1"),
+    );
+    const digest = [1n, 2n, 3n, 4n] as [bigint, bigint, bigint, bigint];
+    for (const [signature, error] of [
+      [{ announcement: { x: 0n, y: 1n }, response: 1n }, /announcement/],
+      [{ announcement: jubjubPoint, response: JUBJUB_ORDER }, /Non-canonical/],
+    ] as const) {
+      await expect(
+        verifySchnorrJubjubDigestSignature(
+          didContract,
+          providers,
+          "#key-1",
+          digest,
+          signature,
+        ),
+      ).rejects.toThrow(error);
+    }
+    expect(
+      didContract.callTx.verifySchnorrJubjubDigestSignature,
+    ).not.toHaveBeenCalled();
+  });
+
+  it("requires explicit providers for unregistered handles", async () => {
     const didSubject = getDidSubject(didContract);
     const digest = [1n, 2n, 3n, 4n] as [bigint, bigint, bigint, bigint];
     const signature = {
-      announcement: { x: 5n, y: 6n },
+      announcement: jubjubPoint,
       response: 7n,
     };
 
@@ -802,11 +853,11 @@ describe("verification method operations", () => {
         digest,
         signature,
       ),
-    ).resolves.toEqual({ txId: "0x1" });
+    ).rejects.toThrow(/Pass providers/);
 
     expect(mocks.requireDeployedMidnightDIDLedgerState).not.toHaveBeenCalled();
     expect(
       didContract.callTx.verifySchnorrJubjubDigestSignature,
-    ).toHaveBeenCalledWith("#key-1", digest, signature);
+    ).not.toHaveBeenCalled();
   });
 });

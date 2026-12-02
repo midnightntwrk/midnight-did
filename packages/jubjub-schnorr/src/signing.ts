@@ -71,11 +71,37 @@ const hashToScalar = (input: Uint8Array): bigint =>
 export const normalizeScalar = (value: bigint): bigint =>
   ((value % JUBJUB_ORDER) + JUBJUB_ORDER) % JUBJUB_ORDER;
 
+export const isUsableJubjubPoint = (point: JubjubPoint): boolean => {
+  try {
+    pureCircuits.assertUsableJubjubPoint(point);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+export const isCanonicalJubjubResponse = (response: bigint): boolean =>
+  typeof response === "bigint" && response >= 0n && response < JUBJUB_ORDER;
+
+const assertCanonicalJubjubSignature = (
+  signature: JubjubSchnorrSignature,
+): void => {
+  if (!isUsableJubjubPoint(signature.announcement)) {
+    throw new Error("Invalid Jubjub Schnorr announcement point");
+  }
+  if (!isCanonicalJubjubResponse(signature.response)) {
+    throw new Error("Non-canonical Jubjub Schnorr response");
+  }
+};
+
 export const seedBytesToJubjubSecretScalar = (seedBytes: Uint8Array): bigint =>
   hashToScalar(ensure32Bytes(seedBytes));
 
-export const deriveJubjubPublicKey = (secretScalar: bigint): JubjubPoint =>
-  ecMulGenerator(normalizeScalar(secretScalar));
+export const deriveJubjubPublicKey = (secretScalar: bigint): JubjubPoint => {
+  const scalar = normalizeScalar(secretScalar);
+  if (scalar === 0n) throw new Error("Jubjub secret scalar must be nonzero");
+  return ecMulGenerator(scalar);
+};
 
 export const deriveJubjubPublicKeyFromSeed = (
   seedBytes: Uint8Array,
@@ -94,12 +120,14 @@ export const payloadToJubjubDigest = (payload: Uint8Array): JubjubDigest => {
 
 export const encodeJubjubSignature = (
   signature: JubjubSchnorrSignature,
-): Uint8Array =>
-  concatBytes([
+): Uint8Array => {
+  assertCanonicalJubjubSignature(signature);
+  return concatBytes([
     bigintTo32Be(signature.announcement.x),
     bigintTo32Be(signature.announcement.y),
     bigintTo32Be(signature.response),
   ]);
+};
 
 export const decodeJubjubSignature = (
   signature: Uint8Array,
@@ -109,13 +137,15 @@ export const decodeJubjubSignature = (
       `Jubjub signature must be exactly ${JUBJUB_SIGNATURE_LENGTH_BYTES} bytes`,
     );
   }
-  return {
+  const decoded = {
     announcement: {
       x: bufferToBigint(signature.subarray(0, 32)),
       y: bufferToBigint(signature.subarray(32, 64)),
     },
     response: bufferToBigint(signature.subarray(64, 96)),
   };
+  assertCanonicalJubjubSignature(decoded);
+  return decoded;
 };
 
 export const computeJubjubDigestChallenge = (
@@ -144,6 +174,7 @@ export const signJubjubDigest = (
     nonceSeed ??
     concatBytes([bigintTo32Be(sk), randomBytes(32), serializeDigest(digest)]);
   const nonce = hashToScalar(seedMaterial);
+  if (nonce === 0n) throw new Error("Jubjub Schnorr nonce must be nonzero");
   const announcement = ecMulGenerator(nonce);
   const challenge = computeJubjubDigestChallenge(
     announcement,
@@ -181,12 +212,20 @@ export const verifyJubjubDigest = (
   digest: JubjubDigest,
   signature: JubjubSchnorrSignature,
 ): boolean => {
+  if (
+    !isUsableJubjubPoint(publicKey) ||
+    !isUsableJubjubPoint(signature.announcement) ||
+    !isCanonicalJubjubResponse(signature.response)
+  ) {
+    return false;
+  }
+
   const challenge = computeJubjubDigestChallenge(
     signature.announcement,
     publicKey,
     digest,
   );
-  const lhs = ecMulGenerator(normalizeScalar(signature.response));
+  const lhs = ecMulGenerator(signature.response);
   const rhs = ecAdd(signature.announcement, ecMul(publicKey, challenge));
   return lhs.x === rhs.x && lhs.y === rhs.y;
 };

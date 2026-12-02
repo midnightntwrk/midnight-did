@@ -9,61 +9,65 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0] - Unreleased
 
-Midnight DID 1.0.0 moves to Ledger 9 and publishes all five packages
-under `@midnightntwrk`. Upgrade all five DID packages and the matching ZK
-archive together.
+Midnight DID 1.0.0 moves to Ledger 9 with Compact compiler 0.36.0,
+Ledger v9 package 1.0.2, and Midnight JS 5.0.3. Upgrade all five DID
+packages and the matching ZK archive together. The
+[1.0.0-rc4 release](https://github.com/midnightntwrk/midnight-did/releases/tag/v1.0.0-rc4)
+contains the verified candidate package and artifact set.
 
 ### Changed
 
-- BREAKING: Move Midnight DID public operation to Ledger9 with Compact 0.36
-  artifacts and the Midnight JS 5 / wallet SDK 5 runtime. The public API is
-  Ledger9-only; hypothetical Ledger8 DIDs require replacement deployment with a
-  new DID/address and no on-chain history transfer. There is no dual-era
-  compatibility path or CMA migration.
-- BREAKING: Require the indexed-block-time readiness argument for
-  `registerForDustGeneration(wallet, keystore, readinessOptions)`. The
-  `createIndexerIndexedBlockTime(indexerUrl)` adapter supplies SDK5's indexed
-  Dust valuation time; there is no wall-clock or existing-coin fallback.
-- BREAKING: Require opaque `transactionLifecycleState` in every supplied wallet
-  snapshot, including apparently settled older backups. Serialize and restore the
-  SDK lifecycle store before startup; reject incomplete legacy snapshots without
-  reconstruction or empty-store fallback. Fresh no-snapshot creation is unchanged.
-- Adopt SDK5 wallet/facade, provider, private-state, network-snapshot,
-  transaction balancing/signing/finalization, and wallet state serialization
-  behavior, including real recovery and restored-wallet integration coverage.
-- Publish all five DID packages under `@midnightntwrk` only. Update internal
-  package dependencies and imports to the new scope. The Midnight JS and Wallet
-  SDK dependencies also use `@midnightntwrk`. Compact Runtime, Compact JS,
-  Platform JS, and the transitive on-chain runtime v3 retain their published
-  `@midnight-ntwrk` coordinates.
-- Allow RC publication from `main`, `develop`, and top-level `milestone-*`
-  branches with a nonempty slash-free suffix. Snapshots remain `develop`-only
-  and final releases `main`-only; milestone publication still requires separately
-  authorized `npm-publish-stable` branch and reviewer controls and all five npm Trusted
-  Publisher mappings.
+- **Breaking.** Public DID operations now use Ledger 9. Plan a fresh
+  deployment and a new address for any Ledger 8 DID. Update application
+  references to the new DID through your migration workflow.
+- **Breaking.** Supply the indexed-block-time readiness argument to
+  `registerForDustGeneration(wallet, keystore, readinessOptions)`. Use
+  `createIndexerIndexedBlockTime(indexerUrl)` to provide the valuation
+  time for spendable Dust.
+- **Breaking.** Restoring a wallet snapshot requires the opaque
+  `transactionLifecycleState`, including for older backups of settled
+  wallets. Export a complete snapshot before upgrading.
+- Adopt the current wallet SDK facade, provider, private-state, network
+  snapshot, transaction balancing, signing, finality, and wallet
+  serialization APIs.
+- Publish all five DID packages under `@midnightntwrk`. DID imports and
+  package dependencies use the new scope, as do Midnight JS and Wallet
+  SDK packages. Compact Runtime, Compact JS, Platform JS, and the
+  transitive on-chain runtime v3 use their upstream `@midnight-ntwrk`
+  package coordinates.
+- Require the protected npm Trusted Publishing environment for release
+  publication. Dispatch stable releases from `main`, snapshots from
+  `develop`, and RCs from `main`, `develop`, or an approved top-level
+  `milestone-*` branch.
 
 ### Fixed
 
-- Bind provider-backed DID resolution, identifier mapping, mutations, relations
-  and signature lookup to one captured provider network rather than a later
-  construction default. Preserve live wallet input reservations across snapshot
-  restore through the SDK lifecycle store; backups remain sensitive and are not
-  atomic with concurrent operations.
-- Include the Compact compiler metadata manifest in local ZK artifact archives
-  so SDK5 integrity verification and archive consumers can validate prover,
-  verifier, and ZKIR files.
-- Replace the proof-server image's invalid curl-based healthcheck with a native
-  HTTP `/version` status probe, and wait for a fresh node block before starting
-  the dependent standalone indexer's SPO client.
-- Keep published docs link checks alive while Linkinator services delayed queue
-  work, fail incomplete crawls within a bounded deadline, and correct the
-  historical source-commit and access-restricted artifact guidance links.
+- Validate non-identity prime-subgroup Jubjub points for controller,
+  recovery, verification-method, and Schnorr announcement keys. Require a
+  canonical Schnorr response in the SDK and contract. Pass explicit providers
+  to signature verification for handles created outside the DID API so it
+  can validate the current ledger key.
+- Bind provider-backed DID resolution, identifier mapping, mutations,
+  relations, and signature lookup to the network captured by the provider.
+  Restore the SDK lifecycle store so pending wallet input reservations
+  survive snapshot restore. Treat backups as sensitive and coordinate
+  snapshots with concurrent operations.
+- Include Compact compiler metadata in the ZK archive so consumers can
+  validate proving keys, verification keys, and ZKIR.
+- Probe proof-server readiness with HTTP `/version` and wait for a fresh
+  node block before starting the standalone indexer's SPO client.
+- Use patched `minimatch` 11.0.8 on the affected tooling paths. Bound
+  published documentation link checks and correct historical release links.
 
-### Known limitations
+### Migration and limitations
 
-- Strict downstream TypeScript checks encounter existing upstream SDK,
-  Polkadot, and supporting dependency declaration errors. Consumer checks
-  pass with `skipLibCheck`, which skips checking those declarations.
+Follow the
+[Ledger 9 migration guide](https://github.com/midnightntwrk/midnight-did/blob/main/docs-site/guide/migrating-to-1.0.md)
+for package upgrades, wallet snapshots, and proving artifacts.
+
+Strict downstream TypeScript checks encounter upstream SDK, Polkadot, and
+supporting dependency declaration errors. The candidate consumer checks
+passed with `skipLibCheck`.
 
 ## [0.7.0] - 2026-09-21
 

@@ -31,12 +31,38 @@ module schnorr {
 
   witness getSchnorrReduction(challengeHash: Field): [Uint<7>, Uint<248>];
 
+  // Same prime-subgroup projection as the Ledger 9 VC proof validator.
+  // The multiplication constrains the curve equation. Project onto the
+  // prime-order subgroup and compare coordinates to reject torsion.
+  export pure circuit assertUsableJubjubPoint(point: JubjubPoint): [] {
+    assert(
+      jubjubPointX(point) != (0 as Field) || jubjubPointY(point) != (1 as Field),
+      "Jubjub point must not be the identity point"
+    );
+    const projected: JubjubPoint = ecMul(
+      ecMul(
+        point,
+        (819310549611346726241370945440405716213240158234039660170669895299022906775 as Field) as JubjubScalar
+      ),
+      8 as JubjubScalar
+    );
+    assert(
+      jubjubPointX(point) == jubjubPointX(projected) &&
+        jubjubPointY(point) == jubjubPointY(projected),
+      "Jubjub point must be in the prime-order subgroup"
+    );
+  }
+
   export circuit schnorrVerify<#n>(
     msg: Vector<n, Field>,
     signature: SchnorrSignature,
     pk: JubjubPoint
   ): [] {
     const { announcement, response } = signature;
+    assertUsableJubjubPoint(pk);
+    assertUsableJubjubPoint(announcement);
+    const responseScalar: JubjubScalar = response as JubjubScalar;
+    assert((responseScalar as Field) == response, "Non-canonical Jubjub Schnorr response");
     const cFull: Field = transientHash<SchnorrHashInput<n>>(
       SchnorrHashInput<n> {
         ann_x: jubjubPointX(announcement),
@@ -57,7 +83,7 @@ module schnorr {
     );
 
     const c: Field = disclose(cTruncated) as Field;
-    const lhs: JubjubPoint = ecMulGenerator(response as JubjubScalar);
+    const lhs: JubjubPoint = ecMulGenerator(responseScalar);
     const rhs: JubjubPoint = ecAdd(announcement, ecMul(pk, c as JubjubScalar));
     assert(
       jubjubPointX(lhs) == jubjubPointX(rhs) &&

@@ -17,6 +17,7 @@ import {
   VerificationMethod,
   VerificationMethodType,
 } from "@midnightntwrk/midnight-did-domain";
+import { isUsableJubjubPoint } from "@midnightntwrk/midnight-did-jubjub-schnorr";
 
 import {
   createMidnightDIDString,
@@ -321,7 +322,20 @@ export class LedgerToDomain {
     });
   }
 
+  private static assertAuthorizationKeys(ledger: Ledger): void {
+    if (
+      !isUsableJubjubPoint(ledger.controllerPublicKey) ||
+      !isUsableJubjubPoint(ledger.recoveryAuthorityPublicKey)
+    ) {
+      throw new LedgerDocumentValidationError(
+        new Error("Invalid DID controller or recovery authority public key"),
+        "invalidPublicKey",
+      );
+    }
+  }
+
   static toJSON(ledger: Ledger): object {
+    this.assertAuthorizationKeys(ledger);
     const created = this.timestampToIsoString(ledger.created);
     const updated = this.timestampToIsoString(ledger.updated);
     const opaqueVerificationMethods = Array.from(
@@ -384,6 +398,7 @@ export class LedgerToDomain {
     network: MidnightNetwork,
     contractAddress: ReturnType<typeof parseContractAddress>,
   ): MidnightDIDDocument {
+    this.assertAuthorizationKeys(ledger);
     const did = createMidnightDIDString(contractAddress, network);
 
     const verificationMethod: VerificationMethod[] = [];
