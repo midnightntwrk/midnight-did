@@ -21,3 +21,19 @@ publication and readback. Track promotion in
 The draft gate caught a gap for later historical and prerelease rows. A
 missing or malformed npm package scope now stops generation, with regression
 coverage on a historical release and RC3.
+
+## Published 1.0.0 baseline
+
+[Release v1.0.0](https://github.com/midnightntwrk/midnight-did/releases/tag/v1.0.0)
+shipped from `main` at `1a8142ef572990c61235186f59d7820d74085501` on
+2026-12-02. Release verification matched five npm tarballs, verified SLSA
+provenance for the 24 release subjects, and matched the GHCR archive and
+manifest to the GitHub Release. All 36 circuit file hashes matched RC4.
+
+The [published-input standalone run](https://github.com/midnightntwrk/midnight-did/actions/runs/46899220184)
+passed deploy and update with Node 24.22.3. An unauthenticated GHCR lookup
+confirmed that the GitHub Release archive is the public download path.
+The earlier candidate wording and missing release coordinates made the
+current matrix stale. The stable row and install guide now use verified
+publication evidence. Keep candidate and historical rows on their recorded
+package and runtime versions for future updates tracked in #520.

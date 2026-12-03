@@ -487,8 +487,9 @@ const generateCompatibilityMarkdown = (baselines, currentRelease) => {
 
   return `# Compatibility and Release Baselines
 
-Use one row's exact DID package versions and matching ZK artifacts together.
-A **published release candidate** records an installable prerelease and its
+Use the exact DID package versions and matching ZK artifacts in one version's
+column together. A **published stable release** records the final npm and ZK
+artifacts with its validation evidence. A **published release candidate** records an installable prerelease and its
 validation evidence. A **Candidate** row records the repository pins and local
 validation for a planned stable version. A **published historical baseline**
 records the exact DID package and ZK artifact set this repository release-tested
@@ -504,7 +505,7 @@ runtime claim. Re-test the complete integration before moving any component
 beyond its recorded baseline or selector below.
 
 This page is generated from
-[\`docs-site/data/compatibility-baselines.json\`](https://github.com/midnightntwrk/midnight-did/blob/main/docs-site/data/compatibility-baselines.json)
+[\`docs-site/data/compatibility-baselines.json\`](https://github.com/midnightntwrk/midnight-did/blob/develop/docs-site/data/compatibility-baselines.json)
 and current repository pins. Edit the source data or owning manifests and run
 \`pnpm --filter docs-site docs:sync-compatibility\`; do not edit this page by
 hand.

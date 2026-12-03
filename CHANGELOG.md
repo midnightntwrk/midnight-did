@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-12-02
 
 Midnight DID 1.0.0 moves to Ledger 9 with Compact compiler 0.36.0,
 Ledger v9 package 1.0.2, and Midnight JS 5.0.3. Upgrade all five DID
