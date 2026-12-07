@@ -129,7 +129,7 @@
     "@eslint/js": "9.39.5",
     "@midnightntwrk/midnight-js-fetch-zk-config-provider": "5.0.3",
     "@playwright/test": "1.65.1",
-    "@types/node": "24.19.2",
+    "@types/node": "24.19.4",
     "@types/ws": "8.18.2",
     "@typescript-eslint/eslint-plugin": "8.74.0",
     "@typescript-eslint/parser": "8.74.0",
