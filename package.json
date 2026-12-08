@@ -109,7 +109,7 @@
       "archiver-utils@5.0.2>glob": "14.0.6",
       "glob@14.0.6>minimatch": "11.0.8",
       "typedoc@0.28.20>minimatch": "11.0.8",
-      "@typescript-eslint/typescript-estree@8.74.0>minimatch": "11.0.8",
+      "@typescript-eslint/typescript-estree@8.74.0>minimatch": "11.0.10",
       "mermaid@12.3.0>katex": "0.18.2"
     },
     "patchedDependencies": {
