@@ -129,15 +129,6 @@ run_common_parse_args() {
   done
 }
 
-run_common_cleanup_test_infra() {
-  ./scripts/cleanup-test-infra.sh || true
-}
-
-run_common_setup_cleanup_trap() {
-  run_common_cleanup_test_infra
-  trap 'run_common_cleanup_test_infra' EXIT INT TERM
-}
-
 run_common_ensure_node() {
   node ./scripts/ensure-node-24.mjs
 }

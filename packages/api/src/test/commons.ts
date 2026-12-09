@@ -1,5 +1,7 @@
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import * as path from "node:path";
 
 import { unshieldedToken } from "@midnightntwrk/ledger-v9";
@@ -101,6 +103,7 @@ export class TestEnvironment {
   private composeFile = "standalone.yml";
   private composeProjectName = "";
   private composeResolved = path.join(currentDir, "standalone.yml");
+  private privateStateRoot: string | undefined;
 
   constructor(logger: Logger) {
     this.logger = logger;
@@ -110,7 +113,6 @@ export class TestEnvironment {
   start = async (): Promise<TestConfiguration> => {
     if (process.env.RUN_ENV_TESTS === "true") {
       this.testConfig = parseArgs(["seed", "env"]);
-      this.logger.info(`Test wallet seed: ${this.testConfig.seed}`);
       this.logger.info("Proof server starting...");
       this.container = await TestEnvironment.getProofServerContainer(
         this.testConfig.psMode,
@@ -125,8 +127,14 @@ export class TestEnvironment {
       const resolvedCompose = this.resolveComposeFile(process.env.COMPOSE_FILE);
       this.composeFile = resolvedCompose.relativePath;
       this.composeResolved = resolvedCompose.absolutePath;
-      this.composeProjectName = `did-api-test-${Date.now()}`;
-      this.logger.info(`Using compose file: ${this.composeFile}`);
+      this.composeProjectName = `did-api-test-${randomUUID()}`;
+      this.logger.info(
+        {
+          projectName: this.composeProjectName,
+          composeFile: this.composeResolved,
+        },
+        "Starting isolated DID API test project",
+      );
       if (this.composeResolved !== path.resolve(currentDir, this.composeFile)) {
         this.logger.warn(
           {
@@ -143,13 +151,24 @@ export class TestEnvironment {
       )
         .withProjectName(this.composeProjectName)
         .withWaitStrategy(
-          "did-proof-server",
+          "proof-server-1",
           Wait.forHttp("/version", 6300).withStartupTimeout(180000),
         )
         .withWaitStrategy(
-          "did-indexer",
+          "indexer-1",
           Wait.forHealthCheck().withStartupTimeout(180000),
         );
+      if (process.env.COMPOSE_FILE) {
+        dockerEnv
+          .withWaitStrategy(
+            "did-proof-server",
+            Wait.forHttp("/version", 6300).withStartupTimeout(180000),
+          )
+          .withWaitStrategy(
+            "did-indexer",
+            Wait.forHealthCheck().withStartupTimeout(180000),
+          );
+      }
       this.env = await dockerEnv.up();
 
       this.testConfig.dappConfig = {
@@ -157,26 +176,32 @@ export class TestEnvironment {
         indexer: TestEnvironment.mapContainerPort(
           this.env,
           this.testConfig.dappConfig.indexer,
-          "did-indexer",
+          "indexer",
         ),
         indexerWS: TestEnvironment.mapContainerPort(
           this.env,
           this.testConfig.dappConfig.indexerWS,
-          "did-indexer",
+          "indexer",
         ),
         node: TestEnvironment.mapContainerPort(
           this.env,
           this.testConfig.dappConfig.node,
-          "did-node",
+          "node",
         ),
         proofServer: TestEnvironment.mapContainerPort(
           this.env,
           this.testConfig.dappConfig.proofServer,
-          "did-proof-server",
+          "proof-server",
         ),
       };
     }
-    this.logger.info(`Configuration:${JSON.stringify(this.testConfig)}`);
+    this.privateStateRoot = mkdtempSync(
+      path.join(tmpdir(), "midnight-did-api-"),
+    );
+    this.testConfig.dappConfig = {
+      ...this.testConfig.dappConfig,
+      midnightDbName: path.join(this.privateStateRoot, "state"),
+    };
     this.logger.info("Test containers started");
     return this.testConfig;
   };
@@ -184,10 +209,16 @@ export class TestEnvironment {
   static mapContainerPort = (
     env: StartedDockerComposeEnvironment,
     url: string,
-    containerName: string,
+    serviceName: string,
   ) => {
     const mappedUrl = new URL(url);
-    const container = env.getContainer(containerName);
+    let container: StartedTestContainer;
+    try {
+      container = env.getContainer(`${serviceName}-1`);
+    } catch (error) {
+      if (!process.env.COMPOSE_FILE) throw error;
+      container = env.getContainer(`did-${serviceName}`);
+    }
     mappedUrl.port = String(container.getFirstMappedPort());
     return mappedUrl.toString().replace(/\/+$/, "");
   };
@@ -209,7 +240,8 @@ export class TestEnvironment {
       }
       if (this.env !== undefined) {
         this.logger.info("Test containers closing");
-        await this.env.down({ removeVolumes: true, timeout: 30_000 });
+        await this.env.down({ removeVolumes: false, timeout: 30_000 });
+        this.composeProjectName = "";
       }
       if (this.container !== undefined) {
         this.logger.info("Test container closing");
@@ -218,16 +250,11 @@ export class TestEnvironment {
     } finally {
       if (this.composeProjectName !== "") {
         const result = spawnSync(
-          "docker",
+          "bash",
           [
-            "compose",
-            "-p",
+            path.resolve(currentDir, "../../scripts/cleanup-test-infra.sh"),
             this.composeProjectName,
-            "-f",
             this.composeResolved,
-            "down",
-            "--volumes",
-            "--remove-orphans",
           ],
           {
             cwd: currentDir,
@@ -249,6 +276,10 @@ export class TestEnvironment {
             "Best-effort docker compose cleanup failed",
           );
         }
+      }
+      if (this.privateStateRoot !== undefined) {
+        rmSync(this.privateStateRoot, { recursive: true, force: true });
+        this.privateStateRoot = undefined;
       }
     }
   };

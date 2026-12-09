@@ -10,6 +10,13 @@ Use this before opening or updating a PR:
 
 `pnpm run ci` is an alias for the same local PR validation contract. The light pipeline runs the core and API lanes while skipping long-running API integration work. Use `pnpm run ci:packages` only when you need the legacy package-only lint/build/test lane.
 
+The full API integration lane starts its own Docker Compose project and logs
+the project name and file. Each run also has a temporary private-state store.
+The built-in Compose files use project-scoped container names and Docker-assigned
+loopback ports. For an abandoned run you own, use
+`./scripts/cleanup-test-infra.sh PROJECT COMPOSE_FILE` with the values from
+the launcher log. This preserves Docker volumes.
+
 ## Focused Lanes
 
 ```bash

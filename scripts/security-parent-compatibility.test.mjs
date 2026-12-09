@@ -39,7 +39,6 @@ test("coordinated parent versions and unchanged legacy matcher lines", () => {
     scripts["ci:core"],
     /pnpm run test:security-parent-compatibility/u,
   );
-  assert.match(scripts.verify, /\.\/run\.sh core --strict/u);
   assert.equal(version(utilsRequire, "glob"), "14.0.6");
   assert.equal(
     version(createRequire(utilsRequire.resolve("glob")), "minimatch"),

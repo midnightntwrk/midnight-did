@@ -11,7 +11,7 @@ Target branch: usually `develop`; release-promotion PRs target `main`.
 - [ ] Useful pull request description
 - [ ] Tests are provided (if possible)
 - [ ] Mandatory local source-change gate passed with `nix develop --command pnpm run verify`
-  - This includes strict light/core, integration-report, and `pnpm run coverage:all`. Explain any unavailable command in the PR body.
+  - This includes the strict light core and API lanes, integration-report, and `pnpm run coverage:all`. Explain any unavailable command in the PR body.
 - [ ] Commits I authored or rewrote use a GitHub-verifiable signature and a matching terminal DCO trailer
 - [ ] Any history rewrite reverified every commit, tree identity, and `git range-diff` where applicable
 - [ ] Key commits have useful messages

@@ -407,7 +407,6 @@ test("package scripts retain the on-demand verifier and its tests", async () => 
   );
   assert.match(packageJson.scripts["ci:core"], /test:pr-commit-integrity/);
   assert.match(packageJson.scripts.verify, /\.\/run\.sh --light --strict/);
-  assert.match(packageJson.scripts.verify, /\.\/run\.sh core --strict/);
   assert.match(packageJson.scripts.verify, /\.\/run\.sh integration-report/);
   assert.match(packageJson.scripts.verify, /pnpm run coverage:all/);
   assert.equal(packageJson.scripts.ci, "pnpm run verify");

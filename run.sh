@@ -87,7 +87,6 @@ case "${RUN_COMMON_TARGET}" in
 esac
 
 if [[ "${RUN_COMMON_DRY_RUN}" != "1" ]]; then
-  run_common_setup_cleanup_trap
   run_common_ensure_node
   run_common_ensure_runtime_helpers
   run_common_auto_proof_server_image "run"

@@ -211,8 +211,8 @@ node .pi/npm/node_modules/@input-output-hk/agent-review/dist/cli/index.js init -
 5. Keep public behavior, package exports, documentation, and tests in the same
    PR when they describe one change.
 6. Run `pnpm run verify` as the mandatory local source-change gate. It runs
-   `./run.sh --light --strict`, `./run.sh core --strict`,
-   `./run.sh integration-report`, and `pnpm run coverage:all`.
+   the core and API lanes through `./run.sh --light --strict`, then runs
+   `./run.sh integration-report` and `pnpm run coverage:all`.
 7. Run full `./run.sh --strict` for release-facing or integration-heavy changes.
 8. Use clear conventional commit and PR titles, for example
    `fix: omit empty DID relations` or `docs: clarify release artifacts`.
@@ -528,13 +528,16 @@ When a DID package change is needed downstream, land it in DID first, pack artif
 
 ## Troubleshooting
 
-Clean stale local Docker/test infra:
+The API integration launcher logs its Compose project and file. To clean up
+an abandoned run you own, pass that project and its Compose file. Omit the
+file argument for the default `packages/api/standalone.yml`.
 
 ```bash
-./scripts/cleanup-test-infra.sh
+./scripts/cleanup-test-infra.sh PROJECT COMPOSE_FILE
 ```
 
 Common fixes:
 
-- `EADDRINUSE`: stop the conflicting process or run cleanup script.
+- `EADDRINUSE`: identify the conflicting process or Compose project and
+  coordinate with its owner before stopping it.
 - Slow proof server startup: use `PROOF_SERVER_IMAGE=proof-server-bootstrap:9.0.1` if available.
