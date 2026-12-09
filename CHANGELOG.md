@@ -26,6 +26,8 @@ to use the 1.0.0 signature profile.
   GHSA-3924-r96c-gp9w.
 - Link published specification pages to the exact source revision and check
   conformance wording as part of local documentation verification.
+- Isolate local API test projects so parallel worktrees can use the same
+  Docker host. Run the core suite once in the local verification gate.
 
 ## [1.0.0] - 2026-12-02
 

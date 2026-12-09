@@ -106,7 +106,7 @@ For every source-changing PR, run the mandatory local gate:
 nix develop --command pnpm run verify
 ```
 
-This runs strict light and core lanes, the integration report, and
+This runs the core and API lanes in strict light mode, the integration report, and
 `pnpm run coverage:all`, including protected API module thresholds.
 
 For release-facing, contract/API, or integration-sensitive changes, run a broader gate such as:

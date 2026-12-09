@@ -39,7 +39,7 @@ Mandatory local source-change validation:
 nix develop --command pnpm run verify
 ```
 
-`pnpm run ci` aliases the same gate. It runs strict light and core lanes, the integration report, and `pnpm run coverage:all`, including protected API module thresholds. Use `pnpm run ci:packages` only for a documented focused fallback; it is not the PR gate.
+`pnpm run ci` aliases the same gate. It runs the core and API lanes in strict light mode, the integration report, and `pnpm run coverage:all`, including protected API module thresholds. `pnpm run ci:packages` is the package-only fallback.
 
 Focused lanes:
 

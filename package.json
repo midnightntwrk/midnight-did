@@ -77,7 +77,7 @@
     "check:engine-agnostic-imports": "node scripts/check-engine-agnostic-imports.mjs",
     "test:engine-agnostic-imports": "node scripts/check-engine-agnostic-imports.test.mjs",
     "packages-smoke-tests": "pnpm run build:all && node scripts/packages-smoke-tests.mjs && pnpm run packages:check-contents",
-    "verify": "./run.sh --light --strict && ./run.sh core --strict && ./run.sh integration-report && pnpm run coverage:all",
+    "verify": "./run.sh --light --strict && ./run.sh integration-report && pnpm run coverage:all",
     "test:pr-commit-integrity": "node --test scripts/review/verify-pr-commits.test.mjs",
     "check:pr-commits": "node scripts/review/verify-pr-commits.mjs",
     "test:harness-contracts": "node --test scripts/check-agent-skills.test.mjs scripts/conformance-banner.test.mjs scripts/run-conformance.test.mjs scripts/conformance/external-conformance.test.mjs scripts/harness/*.test.mjs",

@@ -59,7 +59,7 @@ assert.equal(
 );
 assert.equal(
   rootPackage.scripts?.verify,
-  "./run.sh --light --strict && ./run.sh core --strict && ./run.sh integration-report && pnpm run coverage:all",
+  "./run.sh --light --strict && ./run.sh integration-report && pnpm run coverage:all",
   "pnpm run verify must preserve local/CI parity including protected coverage thresholds",
 );
 assert.equal(
@@ -166,6 +166,11 @@ assert.deepEqual(
   metrics.steps.map((step) => step.label),
   stepsForTarget("full").map((step) => step.label),
   "run.sh pipeline step labels must match the catalog",
+);
+assert.equal(
+  metrics.steps.filter(({ label }) => label === "Core pipeline").length,
+  1,
+  "strict light verification must run the core lane once",
 );
 
 rmSync(metricsDir, { recursive: true, force: true });

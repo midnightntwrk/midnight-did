@@ -155,7 +155,7 @@ Local validation:
 
 Runner notes:
 
-- Mandatory local source-change validation is `nix develop --command pnpm run verify` (or `pnpm run ci` inside Nix). It includes strict light/core lanes, the integration report, and `coverage:all`.
+- Mandatory local source-change validation is `nix develop --command pnpm run verify` (or `pnpm run ci` inside Nix). It includes the strict light core and API lanes, the integration report, and `coverage:all`.
 - `pnpm run ci:packages` keeps the legacy package-only lint/build/test lane.
 - `./run.sh` and `./run.sh full` validate DID core and API lanes.
 - `./run.sh docs` validates the documentation site. The Nix shell provides the
