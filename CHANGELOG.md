@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - Unreleased
+
+Midnight DID 1.1.0 adds historical resolution for Ledger 9 DIDs. Install
+all five `@midnightntwrk` DID packages and the matching ZK bundle from
+the same release. Existing DID addresses and controller keys can continue
+to use the 1.0.0 signature profile.
+
 ### Added
 
 - Resolve a DID at a specific indexed block by hash or height with
