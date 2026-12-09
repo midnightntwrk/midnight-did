@@ -4,8 +4,15 @@ import { dirname, join, relative, resolve } from "node:path";
 
 const repoRoot = resolve(new URL("..", import.meta.url).pathname, "..");
 const docsRoot = resolve(repoRoot, "docs-site");
-const githubBlobBase =
-  "https://github.com/midnightntwrk/midnight-did/blob/main/";
+const checkedOutRevision = process.env.GITHUB_SHA;
+if (
+  checkedOutRevision !== undefined &&
+  !/^[a-f0-9]{40}$/u.test(checkedOutRevision)
+) {
+  throw new Error("GITHUB_SHA must be a full Git commit SHA");
+}
+// GitHub Pages builds from develop. Hosted builds link to the source they rendered.
+const githubBlobBase = `https://github.com/midnightntwrk/midnight-did/blob/${checkedOutRevision ?? "develop"}/`;
 
 const specs = [
   {
@@ -48,7 +55,9 @@ const rewriteLinks = (content, fromSource) =>
     if (shouldPreserveLink(target)) return `[${label}](${target})`;
 
     const [rawPath, rawAnchor] = target.split("#");
-    const repoPath = rawPath ? resolveRepoPath(fromSource, rawPath) : fromSource;
+    const repoPath = rawPath
+      ? resolveRepoPath(fromSource, rawPath)
+      : fromSource;
     const mapped = routeMap[repoPath];
     const anchor = rawAnchor ? `#${rawAnchor}` : "";
 
@@ -71,8 +80,7 @@ const demoteHeadingsAfterTitle = (content) => {
 };
 
 const trimTrailingWhitespace = (content) => content.replace(/[ \t]+$/gmu, "");
-const preserveHardBreaks = (content) =>
-  content.replace(/ {2,}$/gmu, "<br>");
+const preserveHardBreaks = (content) => content.replace(/ {2,}$/gmu, "<br>");
 const insertLeadAfterTitle = (content, lead) => {
   if (!lead) return content;
 

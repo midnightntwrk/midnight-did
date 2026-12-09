@@ -271,7 +271,9 @@ test("validateConformanceClaim rejects the legacy CCG and unqualified wording", 
     );
     assert.ok(
       failures.some(({ message }) =>
-        message.includes("unqualified DID Core conformance claim is forbidden"),
+        message.includes(
+          "unqualified DID Core or DID Resolution conformance claim is forbidden",
+        ),
       ),
     );
     assert.ok(
@@ -283,6 +285,9 @@ test("validateConformanceClaim rejects the legacy CCG and unqualified wording", 
     for (const claim of [
       "Version 0.6 conforms to [W3C Decentralized Identifiers (DID) v1.0 Recommendation](https://www.w3.org/TR/2022/REC-did-core-20220719/).",
       "Midnight DID is generated in conformity with [W3C-DID].",
+      "Midnight DID is conformant to DID Core 1.1.",
+      "Midnight DID complies with DID Resolution.",
+      "Midnight DID claims conformance to [the DID Resolution Candidate Recommendation](https://www.w3.org/TR/did-resolution/).",
     ]) {
       await writeFile(
         resolve(root, "w3c-spec", "midnight-method.md"),
@@ -292,7 +297,7 @@ test("validateConformanceClaim rejects the legacy CCG and unqualified wording", 
       assert.ok(
         rephrasedFailures.some(({ message }) =>
           message.includes(
-            "unqualified DID Core conformance claim is forbidden",
+            "unqualified DID Core or DID Resolution conformance claim is forbidden",
           ),
         ),
       );
@@ -300,14 +305,14 @@ test("validateConformanceClaim rejects the legacy CCG and unqualified wording", 
 
     await writeFile(
       resolve(root, "w3c-spec", "midnight-method.md"),
-      "The external fixture harness complies with repository policy and documents DID Core limitations.\n",
+      "The external fixture harness complies with repository policy and documents DID Core limitations. Midnight DID is not conformant to DID Resolution.\n",
     );
     const unrelatedComplianceFailures = await validateConformanceClaim(root);
     assert.ok(
       unrelatedComplianceFailures.every(
         ({ message }) =>
           !message.includes(
-            "unqualified DID Core conformance claim is forbidden",
+            "unqualified DID Core or DID Resolution conformance claim is forbidden",
           ),
       ),
     );
@@ -319,7 +324,11 @@ test("validateConformanceClaim rejects the legacy CCG and unqualified wording", 
 test("Midnight DID 0.6 claim stays bounded in source and generated docs", async () => {
   assert.deepEqual(await validateConformanceClaim(), []);
 
-  execFileSync(process.execPath, ["docs-site/scripts/sync-spec-docs.mjs"]);
+  const localBuildEnv = { ...process.env };
+  delete localBuildEnv.GITHUB_SHA;
+  execFileSync(process.execPath, ["docs-site/scripts/sync-spec-docs.mjs"], {
+    env: localBuildEnv,
+  });
   const [source, generated] = await Promise.all([
     readFile(resolve("w3c-spec/midnight-method.md"), "utf8"),
     readFile(resolve("docs-site/spec/midnight-method.md"), "utf8"),
@@ -362,16 +371,46 @@ test("Midnight DID 0.6 claim stays bounded in source and generated docs", async 
   assert.match(source, /\.\/conformance\/did-resolution\.md/iu);
   assert.match(
     generated,
-    /github\.com\/midnightntwrk\/midnight-did\/blob\/main\/w3c-spec\/conformance\/did-core-1\.0\.md/iu,
+    /github\.com\/midnightntwrk\/midnight-did\/blob\/develop\/w3c-spec\/conformance\/did-core-1\.0\.md/iu,
   );
   assert.match(
     generated,
-    /github\.com\/midnightntwrk\/midnight-did\/blob\/main\/w3c-spec\/conformance\/did-core-1\.1\.md/iu,
+    /github\.com\/midnightntwrk\/midnight-did\/blob\/develop\/w3c-spec\/conformance\/did-core-1\.1\.md/iu,
   );
   assert.match(
     generated,
-    /github\.com\/midnightntwrk\/midnight-did\/blob\/main\/w3c-spec\/conformance\/did-resolution\.md/iu,
+    /github\.com\/midnightntwrk\/midnight-did\/blob\/develop\/w3c-spec\/conformance\/did-resolution\.md/iu,
   );
+});
+
+test("hosted spec links use the checkout SHA", async () => {
+  const script = ["docs-site/scripts/sync-spec-docs.mjs"];
+  const sha = "a".repeat(40);
+  try {
+    execFileSync(process.execPath, script, {
+      env: { ...process.env, GITHUB_SHA: sha },
+    });
+    const generated = await readFile(
+      resolve("docs-site/spec/midnight-method.md"),
+      "utf8",
+    );
+    for (const file of [
+      "did-core-1.0.md",
+      "did-core-1.1.md",
+      "did-resolution.md",
+    ]) {
+      assert.ok(
+        generated.includes(
+          "https://github.com/midnightntwrk/midnight-did/blob/" +
+            sha +
+            "/w3c-spec/conformance/" +
+            file,
+        ),
+      );
+    }
+  } finally {
+    execFileSync(process.execPath, script);
+  }
 });
 
 test("validateAccessRequiredLinks requires a caveat for private repo links", async () => {

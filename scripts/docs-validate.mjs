@@ -293,8 +293,9 @@ const forbiddenConformanceClaims = [
   },
   {
     pattern:
-      /(?<!not )\b(?:(?:conforms?|claims? conformance)\s+to|(?:is\s+)?(?:conformant|compliant)\s+with|complies\s+with|in\s+conformity\s+with)\s+(?:(?:the|all)\s+requirements\s+(?:specified\s+in|of)\s+)?(?:the\s+)?(?:\[W3C-DID\]|(?:W3C\s+)?DID Core|W3C Decentralized Identifiers|\[[^\]\n]*(?:DID Core|Decentralized Identifiers \(DID\))[^\]\n]*\]\(https:\/\/www\.w3\.org\/TR\/[^)\n]*did[^)\n]*\))/iu,
-    message: "unqualified DID Core conformance claim is forbidden",
+      /(?<!not )\b(?:(?:conforms?|claims? conformance)\s+to|(?:is\s+)?(?:conformant|compliant)\s+(?:to|with)|complies\s+with|in\s+conformity\s+with)\s+(?:(?:the|all)\s+requirements\s+(?:specified\s+in|of)\s+)?(?:the\s+)?(?:\[W3C-DID\]|(?:W3C\s+)?DID (?:Core|Resolution)|W3C Decentralized Identifiers|\[[^\]\n]*(?:DID Core|DID Resolution|Decentralized Identifiers \(DID\))[^\]\n]*\]\(https:\/\/www\.w3\.org\/TR\/[^)\n]*did[^)\n]*\))/iu,
+    message:
+      "unqualified DID Core or DID Resolution conformance claim is forbidden",
   },
 ];
 
