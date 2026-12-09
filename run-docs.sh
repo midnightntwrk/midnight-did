@@ -5,6 +5,7 @@ node ./scripts/ensure-node-24.mjs
 
 echo "[docs] Validate docs"
 pnpm run docs:validate
+pnpm run test:docs-validate
 
 echo "[docs] Build VitePress site"
 pnpm run docs:build

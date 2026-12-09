@@ -284,6 +284,30 @@ options)`. It delegates to the shared `MidnightDIDResolver` and returns
 codes, while this package owns ledger access, representation selection, and DID
 resolution errors.
 
+### Read at a specific block
+
+`resolveAt(providers, did, { blockHash })` returns the DID Resolution Result at
+the requested indexed block. It needs the provider's network configuration and
+its public-data methods `queryBlock` and `queryContractState`. No wallet or
+deployed-contract handle is required.
+
+```ts
+const result = await resolveAt(providers, did, { blockHash });
+```
+
+Alternatively, pass `{ blockHeight }`. The resolver looks up that height and
+reads the contract state by the returned hash. `resolvedBlock` reports the
+observed hash and height once the state read completes. An unavailable or
+inconsistent block returns `internalError`. A confirmed indexed block with no
+contract state returns `notFound`. Both selectors use the configured provider
+and never fall back to the latest block.
+
+For applications requiring finality, obtain the finalized hash from a trusted
+node and pass it explicitly. The resolver trusts the configured provider's
+state and provides no independent proof or finality check. Indexer lag and
+historical availability depend on the provider. See [resolver and indexer
+trust](../../SECURITY.md#resolver-and-indexer-trust).
+
 ## Build & Test
 
 - Build: `pnpm --filter ./packages/api build`

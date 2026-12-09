@@ -66,6 +66,13 @@ security, and prefer finalized/pinned reads when those provider capabilities are
 available. Resolver failures or indexer outages are availability failures, not
 proof that a DID does not exist or is deactivated.
 
+The SDK's `resolveAt` supports a block hash or height. To enforce a finality
+policy, obtain a finalized hash from a trusted node, then use that hash with
+a trusted indexer. A height selects the block observed by that indexer and
+can identify a different block after a reorganization. The SDK performs no
+independent state or consensus verification. No universal availability bound
+is defined for indexer lag or access to historical state.
+
 ### Client-asserted timestamps
 
 `created` and `updated` metadata are supplied by controller/prover witnesses and

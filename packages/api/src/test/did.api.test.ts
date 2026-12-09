@@ -309,6 +309,23 @@ describeApi("Midnight DID method API", () => {
     expect(didLedger?.capabilityDelegationRelation.isEmpty()).toBe(true);
     expect(didLedger?.capabilityInvocationRelation.isEmpty()).toBe(true);
     expect(didLedger?.services.isEmpty()).toBe(true);
+
+    const { blockHash, blockHeight } = contract.deployTxData.public;
+    const atDeployment = await api.resolveAt(providers, didString, {
+      blockHash,
+    });
+    expect(atDeployment.didDocument?.id).toBe(didString);
+    expect(atDeployment.didResolutionMetadata).toEqual({});
+    expect(atDeployment.resolvedBlock).toEqual({
+      hash: blockHash.replace(/^0x/iu, "").toLowerCase(),
+      height: blockHeight,
+    });
+
+    const beforeDeployment = await api.resolveAt(providers, didString, {
+      blockHeight: blockHeight - 1,
+    });
+    expect(beforeDeployment.didResolutionMetadata.error).toBe("notFound");
+    expect(beforeDeployment.resolvedBlock?.height).toBe(blockHeight - 1);
   });
 
   it("should rotate the controller key and keep subsequent updates authorized", async () => {

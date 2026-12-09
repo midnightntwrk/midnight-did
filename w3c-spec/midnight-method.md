@@ -1283,6 +1283,8 @@ Applications that delegate proving still trust the proof server and its transpor
 
 Resolution reads are indexer-backed in the reference implementation, and the configured indexer/public-data provider is trusted. A compromised, rogue, stale, or unfinalized response can produce a forged or stale DID Document or an incorrect `notFound` result. Indexer and resolver operators SHOULD protect endpoint transport, monitor freshness, and use finalized or explicitly pinned reads when their trusted provider exposes block-height or block-hash constraints.
 
+When a caller supplies a block height, the reference SDK reads the DID state by the hash observed at that height and reports the observed block. Consumers requiring finality SHOULD obtain the finalized block hash from a trusted node and query by that hash. An unavailable block response is inconclusive. The method defines no upper bound for indexer lag or the availability of historical state.
+
 Resolvers and consumers MUST treat unavailable, failed, stale, or untrusted reads as inconclusive. They do not prove that a DID is absent or deactivated, and they do not prove transaction finality. A provider-returned `null` maps to `notFound` only inside the configured provider's trust boundary. Version 0.6 supplies no light client, independent indexer state-proof verification, or independent consensus/finality check. Applications requiring those assurances MUST define and implement them above this resolver profile; selecting a block height or hash alone is not proof verification.
 
 ## 8.4. Client-asserted metadata
