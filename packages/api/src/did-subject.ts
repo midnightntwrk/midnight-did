@@ -21,7 +21,7 @@ export const getMidnightNetwork = (): MidnightNetwork =>
 
 /** Capture and validate initialized provider configuration; never use the default. */
 export const getProviderMidnightNetwork = (
-  providers: MidnightDIDProviders,
+  providers: Pick<MidnightDIDProviders, "config">,
 ): MidnightNetwork => {
   const networkId = providers.config?.networkId;
   if (

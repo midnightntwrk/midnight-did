@@ -42,7 +42,10 @@ export {
   createWalletAndMidnightProvider,
 } from "./providers.js";
 export {
+  type MidnightDIDBlockSelector,
+  type MidnightDIDResolutionAtResult,
   resolve,
+  resolveAt,
   resolveDIDResolutionResult,
   resolveRepresentation,
 } from "./resolution.js";

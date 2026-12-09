@@ -4,6 +4,7 @@ import {
   parseContractAddress,
 } from "@midnightntwrk/midnight-did/midnight";
 import { DIDContract } from "@midnightntwrk/midnight-did-contract";
+import type { BlockHashConfig } from "@midnightntwrk/midnight-js-types";
 import { assertIsContractAddress } from "@midnightntwrk/midnight-js-utils";
 
 import { getLogger } from "./api-logger.js";
@@ -13,21 +14,27 @@ import {
 } from "./types.js";
 
 export const getMidnightDIDLedgerState = async (
-  providers: MidnightDIDProviders,
+  providers: {
+    readonly publicDataProvider: Pick<
+      MidnightDIDProviders["publicDataProvider"],
+      "queryContractState"
+    >;
+  },
   contractAddress: ContractAddress,
+  block?: BlockHashConfig,
 ): Promise<DIDContract.Ledger | null> => {
   assertIsContractAddress(contractAddress);
   getLogger().info("Checking MidnightDID contract ledger state...");
-  const state = await providers.publicDataProvider
-    .queryContractState(contractAddress)
-    .then((read) => {
-      if (read == null) return null;
-      const contractState = read.contractState.deserialize({
-        v9: ContractState,
-      });
-      return DIDContract.ledger(contractState.data);
-    });
-  return state;
+  const read =
+    block === undefined
+      ? await providers.publicDataProvider.queryContractState(contractAddress)
+      : await providers.publicDataProvider.queryContractState(
+          contractAddress,
+          block,
+        );
+  if (read == null) return null;
+  const contractState = read.contractState.deserialize({ v9: ContractState });
+  return DIDContract.ledger(contractState.data);
 };
 
 export const requireMidnightDIDLedgerState = async (
