@@ -43,16 +43,16 @@ test("coordinated parent versions and unchanged legacy matcher lines", () => {
   assert.equal(version(utilsRequire, "glob"), "14.0.6");
   assert.equal(
     version(createRequire(utilsRequire.resolve("glob")), "minimatch"),
-    "11.0.8",
+    "11.0.10",
   );
-  assert.equal(version(typedocRequire, "minimatch"), "11.0.8");
+  assert.equal(version(typedocRequire, "minimatch"), "11.0.10");
   const parserRequire = createRequire(
     require.resolve("@typescript-eslint/parser"),
   );
   const estreeRequire = createRequire(
     parserRequire.resolve("@typescript-eslint/typescript-estree"),
   );
-  assert.equal(version(estreeRequire, "minimatch"), "11.0.8");
+  assert.equal(version(estreeRequire, "minimatch"), "11.0.10");
   const { load } = require("js-yaml");
   const lock = load(readFileSync(join(root, "pnpm-lock.yaml"), "utf8"));
   const legacyMatcherKeys = Object.keys(lock.packages).filter(
