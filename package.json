@@ -138,7 +138,7 @@
     "eslint-import-resolver-typescript": "4.4.5",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-simple-import-sort": "12.1.1",
-    "js-yaml": "4.3.2",
+    "js-yaml": "4.3.3",
     "prettier": "3.10.1",
     "testcontainers": "12.2.2",
     "tree-sitter": "0.25.1",
